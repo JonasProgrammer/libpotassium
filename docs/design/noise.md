@@ -1,23 +1,24 @@
 <!-- SPDX-FileCopyrightText: 2026 libpotassium team -->
 <!-- SPDX-License-Identifier: BSL-1.0 -->
 
-# Proposal for potassium.contrib.noise
+# Experimental Noise protocol framework
 
+Call `potassium::init()` once before starting a handshake.
 An application chooses a Noise pattern to express what its peers already know and which party must prove possession of which key.
-The proposed C++ API requires that choice explicitly and supplies an interoperable default algorithm suite, `25519_ChaChaPoly_SHA256`.
+The C++ API requires that choice explicitly and supplies an interoperable default algorithm suite, `25519_ChaChaPoly_SHA256`.
 For example, selecting `XX` gives both parties a way to learn the other's static public key during the exchange.
 The application decides whether each learned key belongs to its intended peer.
 The protocol baseline is [The Noise Protocol Framework, revision 34](https://noiseprotocol.org/noise_rev34.pdf).
 
 ## Module and build boundary
 
-Put the public API in the named module `potassium.contrib.noise`, namespace `potassium::contrib::noise`, with sources under `src/contrib/noise/`.
-Give the module its own `potassium_noise` CMake library with a public `CXX_MODULES` file set, public C++26 compile feature, and `target_link_libraries(potassium_noise PUBLIC potassium)`.
+The public API is in the named module `potassium.contrib.noise`, namespace `potassium::contrib::noise`, with sources under `src/contrib/noise/`.
+The module has its own `potassium_noise` CMake library with a public `CXX_MODULES` file set, public C++26 compile feature, and `target_link_libraries(potassium_noise PUBLIC potassium)`.
 A consumer links `potassium_noise` and writes `import potassium.contrib.noise;`.
 Keep imports from `potassium` and `potassium.contrib` to Noise out of the dependency graph so the existing target can build alone and Noise can build against its public interfaces.
 Noise imports `std` and public potassium primitive modules by name.
 Only libpotassium's primitive implementations call the backend.
-An extraction test should build a downstream executable linking just the Noise target and exercise a handshake using its public import.
+A downstream target needs only `target_link_libraries(app PRIVATE potassium_noise)` to consume the module.
 Moving this source directory and target to a separate project would require a discoverable libpotassium target and compatible module toolchain.
 
 ## Message boundary
@@ -125,8 +126,8 @@ Use RFC 5869 extract with the current chaining key as salt and Noise input key m
 `MixKey` and `Split` use two blocks, including empty IKM for `Split`, while `MixKeyAndHash` uses three blocks for PSK patterns.
 The state copies the first 32 bytes of cipher-key blocks into the cipher key and retains the full length of chaining keys and transcript digests.
 Write pseudorandom keys and derived blocks into confidential storage and wipe temporary material as soon as the state has consumed it.
-The existing HMAC-SHA-256 stream already accepts explicit variable-length keys, but the library has no public `extract` or `expand` API and the stream's finalizers return ordinary copyable tag values.
-Add reusable extract and expand `_into` operations in a public `potassium.kdf` module whose implementation wraps libsodium's `crypto_kdf_hkdf_sha256_extract` and `crypto_kdf_hkdf_sha256_expand` to place outputs directly in confidential storage. [RFC 5869](https://www.rfc-editor.org/rfc/rfc5869.html), [libsodium HKDF](https://doc.libsodium.org/key_derivation/hkdf)
+The Noise SHA providers use `kdf::extract_into` and `kdf::expand_into` for their matching HMAC-based derivation.
+The public `potassium.kdf` module wraps the SHA-256 and SHA-512 HKDF families and writes outputs directly into caller-owned storage. [RFC 5869](https://www.rfc-editor.org/rfc/rfc5869.html), [libsodium HKDF](https://doc.libsodium.org/key_derivation/hkdf)
 
 A reusable raw X25519 wrapper can own key generation, public-key derivation for imported private keys, and raw shared-material derivation with separate private-key and shared-material purposes.
 Reuse `public_key<A>` and `public_key_ref<A>` by defining `algorithm_traits<A>::public_key_size`, which is their only dimension requirement.
@@ -138,14 +139,16 @@ Derive the protocol name from the pattern and the providers' canonical wire name
 Validate names and the 255-byte limit against the specification, and bind the exact case-sensitive ASCII bytes with no terminating NUL into `InitializeSymmetric`.
 An alternative provider may claim an existing wire name only if it implements the same wire algorithm, including nonce encoding and derivation semantics. [Noise protocol names](https://noiseprotocol.org/noise.html#protocol-names-and-modifiers)
 
-The proposed suite declaration is `protocol<Pattern, Dh, Cipher, Hash>`.
+The suite declaration is `protocol<Pattern, Dh, Cipher, Hash>`.
 Only the last three arguments have defaults.
+The supplied hash providers accept `potassium::hash::sha256` and `potassium::hash::sha512`, each with its matching HKDF.
 The algorithm arguments are identity tags.
 The public customization points are `dh_traits<Dh>`, `cipher_traits<Cipher>`, and `hash_traits<Hash>` in the Noise namespace.
 Put the `DhFunction`, `CipherFunction` and `HashFunction` concepts beside their consuming suite.
 A downstream module can make a trait specialization reachable for its own tag and instantiate the suite without editing the interpreter or registering the tag in libpotassium.
 
-Each specialization supplies a constant wire name and a fixed-size, correctly aligned scratch type that can live inside session storage.
+Each specialization supplies a constexpr `wire_name` and a trivial `scratch_type` whose zeroed representation is ready for use.
+The storage owner supplies the alignment and wipes scratch on close and before storage reuse.
 In the following expressions, `out` denotes a disjoint writable destination of the required extent, and each fallible expression must be `noexcept` and return `std::expected<void, potassium::errc>`.
 
 | Concept | Operations required on the trait for tag `A` |
@@ -230,7 +233,7 @@ Moves transfer handles, and destruction and replacement wipe released confidenti
 After split or terminal failure, the closed handle still supports `close_for_reuse()` so the caller can recover its wiped allocation.
 With supplied state and I/O spans, start, message processing and split are allocation-free.
 
-Every fallible operation has a throwing overload and a `noexcept` overload ending in `std::nothrow_t` and returning `std::expected<T, errc>`.
+Every fallible operation has a throwing overload and a `noexcept` overload ending in `std::nothrow_t const&` and returning `std::expected<T, errc>`.
 Operations that only write into spans return `std::expected<void, errc>` in the nonthrowing form.
 The throwing overload delegates and translates the error through `throw_error`.
 Preflight checks the turn, field count, exact sizes and total lengths before any mutation.
@@ -244,6 +247,7 @@ Owning paths translate `std::bad_alloc` to `errc::allocation_failed` and catch o
 ## Example with caller-owned storage
 
 This `XX` initiator uses a 25519 and ChaChaPoly suite with empty handshake payloads.
+For this pattern, pass `initiator_parameters<Protocol>{.local_static = {static_public, static_private}, .prologue = prologue}` with matching static key spans.
 The application callbacks send wire fields in order and return a correctly framed inbound field list whose bytes remain alive through the read.
 The caller sizes the transport ciphertext destination to the message length plus 16 bytes.
 
@@ -287,7 +291,7 @@ bool run_xx(auto const& parameters, auto const& expected_responder, auto send_fi
 ## Interoperability and acceptance
 
 - Compare each side against fixed, independently produced vectors for the advertised patterns and suite, including every handshake field, the final handshake hash, and transport ciphertext in each permitted direction.
-  Select fixtures by the full protocol name from the [Cacophony vectors](https://github.com/haskell-cryptography/cacophony/tree/master/vectors) and pin the revision and provenance when importing them.
+  The test fixtures select the full protocol name from the [pinned Cacophony vectors](https://github.com/haskell-cryptography/cacophony/blob/8ee9d41e34a1a596cfa3ab12aa4069ff87dc1247/vectors/cacophony.txt).
   Supply fixed ephemeral secrets through a test provider retaining the standard primitive semantics and protocol name.
 - Exercise a second conforming provider through the public import in a downstream translation unit, including a 64-byte hash suite that checks cipher-key truncation.
   Confirm a custom pattern with its own name yields a distinct transcript even when its token sequence matches a standard pattern.
@@ -299,9 +303,9 @@ bool run_xx(auto const& parameters, auto const& expected_responder, auto send_fi
   Inspect borrowed storage after success, abort, move assignment and destruction, and count allocations across close and reuse.
   Verify that a failure in a late field cannot publish a successful step or leave recoverable plaintext in the destination.
 
-## Decisions for review
+## Design decisions
 
-| ID | Proposed choice | Reason and cost |
+| ID | Choice | Reason and cost |
 | --- | --- | --- |
 | D1 | Give Noise a separate target and explicit import from the outset. | Extraction preserves the import path and existing consumers do not acquire a reverse dependency, at the cost of an extra link target. |
 | D2 | Require an explicit pattern and default the three algorithms. | Choosing a pattern determines peer authentication and the safety of early payloads, while the exact suite can have a stable interoperable default. |
@@ -311,3 +315,4 @@ bool run_xx(auto const& parameters, auto const& expected_responder, auto send_fi
 | D6 | Add raw DH and HKDF at the potassium primitive boundary and keep Noise naming, nonce formatting and the key schedule in contrib. | Both operations can serve other protocols without imposing Noise semantics on potassium users. |
 | D7 | Give each live transport direction exclusive storage and its own counter. | Split can hand the directions to independent owners without sharing a nonce allocator, at the cost of reserving storage for each live direction. |
 | D8 | Abort and wipe on handshake cryptographic failure. | A partially consumed step cannot accidentally reuse an ephemeral or nonce, while a retry after that point costs a fresh handshake. |
+| D9 | Pass the nothrow tag by const reference across the primitive and provider interfaces. | This preserves the `std::nothrow` call syntax and avoids a GCC 16.2 optimized tail call that overwrote a caller's saved payload pointer when forwarding the empty tag by value. |

@@ -94,7 +94,7 @@ See [HMAC authentication](docs/design/hash.md#hmac-authentication).
 | --- | --- | --- |
 | Password hashing | ❌ Unwrapped | No Argon2 password-based key derivation, encoded password hashes, verification or rehash checks. |
 | Key derivation | ❌ Unwrapped | No `crypto_kdf` context and subkey-ID API. |
-| HKDF | ❌ Unwrapped | No extract or expand API. |
+| HKDF | 🟡 Partial | `potassium.kdf` provides one-shot extract and expand with SHA-256 and SHA-512. |
 | Key exchange | ❌ Unwrapped | No `crypto_kx` client/server directional session keys. |
 
 ## Advanced
@@ -108,7 +108,7 @@ The [hash design](docs/design/hash.md#choosing-the-construction) lists the suppo
 | ML-KEM768 | ❌ Unwrapped | No standalone post-quantum KEM. |
 | HMAC-SHA-2 | ✅ Supported | HMAC-SHA-256, HMAC-SHA-512 and HMAC-SHA-512 truncated to 256 bits, one-shot and streaming. |
 | Scrypt | ❌ Unwrapped | No high-level password interface or low-level scrypt derivation. |
-| Point/scalar multiplication | ❌ Unwrapped | Box uses Curve25519 internally, with no standalone X25519 scalar multiplication API. |
+| Point/scalar multiplication | ✅ Supported | `potassium.dh` generates X25519 key pairs, derives public keys and writes raw shared material into typed caller storage. |
 | One-time authentication | ❌ Unwrapped | No standalone Poly1305 computation or verification. |
 | Stream ciphers | ❌ Unwrapped | No raw keystream or XOR operations for ChaCha20, XChaCha20, Salsa20 or XSalsa20. |
 | Ed25519 to Curve25519 | ❌ Unwrapped | No public or secret key conversion. |

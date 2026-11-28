@@ -15,6 +15,8 @@ export import potassium.aead;
 export import potassium.auth;
 export import potassium.box;
 export import potassium.contrib;
+export import potassium.dh;
+export import potassium.kdf;
 export import potassium.kem;
 export import potassium.secretbox;
 export import potassium.secretstream;

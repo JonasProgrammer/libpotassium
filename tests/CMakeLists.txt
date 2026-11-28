@@ -35,3 +35,14 @@ target_link_libraries(potassium_tests PRIVATE potassium Catch2::Catch2)
 
 include(Catch)
 catch_discover_tests(potassium_tests TEST_PREFIX "potassium.")
+
+add_executable(potassium_noise_tests main.cpp noise.cpp noise_primitives.cpp)
+target_link_libraries(potassium_noise_tests PRIVATE potassium_noise Catch2::Catch2)
+catch_discover_tests(potassium_noise_tests TEST_PREFIX "potassium.noise.")
+
+if (NOT BUILD_SHARED_LIBS AND CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|Clang)$")
+    add_executable(potassium_noise_allocation_tests main.cpp noise_allocation.cpp)
+    target_link_libraries(potassium_noise_allocation_tests PRIVATE potassium_noise Catch2::Catch2)
+    target_link_options(potassium_noise_allocation_tests PRIVATE "LINKER:--wrap=sodium_malloc" "LINKER:--wrap=sodium_allocarray")
+    catch_discover_tests(potassium_noise_allocation_tests TEST_PREFIX "potassium.noise.")
+endif ()

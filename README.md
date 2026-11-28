@@ -8,7 +8,7 @@ libpotassium is an opinionated C++ wrapper for [libsodium](https://libsodium.org
 
 For a supported libsodium family named `crypto_x_*`, import `potassium.x` and use the `potassium::x` namespace.
 For example, `crypto_box_*` and `crypto_secretbox_*` map to `potassium.box` and `potassium.secretbox`, respectively.
-Import `potassium` for the complete public API.
+Import `potassium` for the public API of the main library.
 See the [libsodium coverage comparison](COMPARISON.md) for support by operation, gaps, and deliberate API differences.
 
 | Libsodium family                                                   | libpotassium mapping                                                                                                                                                |
@@ -16,6 +16,8 @@ See the [libsodium coverage comparison](COMPARISON.md) for support by operation,
 | `crypto_box_*` | `potassium.box` supports random and seeded key pairs, direct and precomputed combined and detached encryption, and anonymous sealed boxes with both Box algorithms. |
 | `crypto_sign_*` | `potassium.sign` provides Ed25519 key operations, signed messages, detached signatures, and multipart Ed25519ph with reusable state. |
 | `crypto_kem_*` | `potassium.kem` provides X-Wing key generation, encapsulation and decapsulation, with guarded shared secrets. |
+| `crypto_scalarmult_curve25519_*` | `potassium.dh` provides raw X25519 agreement and public-key derivation. |
+| `crypto_kdf_hkdf_*` | `potassium.kdf` provides HKDF-SHA-256 and HKDF-SHA-512 extract and expand into caller-owned storage. |
 | `crypto_hash_*` and `crypto_generichash_*`                         | `potassium.hash` provides SHA digests and both unkeyed and keyed BLAKE2b under `potassium::hash`.                                                                   |
 | `crypto_auth_*`                                                    | Use `potassium::auth` for HMAC tags, one-shot authentication, and verification, and `potassium::hash::keyed_hasher<A>` for streaming.                               |
 | `crypto_aead_chacha20poly1305_*` and `crypto_aead_xchacha20poly1305_ietf_*` | `potassium.aead` provides combined and detached ChaCha authenticated encryption with associated data. |
@@ -29,6 +31,11 @@ For compatibility with libsodium's `crypto_hash()`, select `potassium::hash::sha
 `potassium::hash::default_algorithm` selects 32-byte BLAKE2b.
 
 ## Contrib
+
+Link `potassium_noise` and import `potassium.contrib.noise` for experimental Noise handshakes and ordered transport.
+Choose a pattern such as `potassium::contrib::noise::xx` explicitly and supply one span per public-key or payload field.
+The default suite is `25519_ChaChaPoly_SHA256`.
+The [Noise design](docs/design/noise.md) describes custom patterns, provider contracts, peer identity checks and storage reuse.
 
 Import `potassium.contrib` for constructions that extend the libsodium API.
 `potassium::contrib::scram_sha256` implements credential derivation and mutual authentication for SCRAM-SHA-256 and SCRAM-SHA-256-PLUS.

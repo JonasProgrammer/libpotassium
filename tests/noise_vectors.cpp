@@ -1,10 +1,14 @@
 // SPDX-FileCopyrightText: 2026 libpotassium team
 // SPDX-License-Identifier: BSL-1.0
 
+export module potassium.tests.noise_vectors;
+
+import std;
+
 // Values selected from Cacophony's public-domain test vectors.
 // https://github.com/haskell-cryptography/cacophony/blob/8ee9d41e34a1a596cfa3ab12aa4069ff87dc1247/vectors/cacophony.txt
 
-namespace noise_vectors
+export namespace noise_vectors
 {
 inline constexpr std::string_view initiator_ephemeral_key = "893e28b9dc6ca8d611ab664754b8ceb7bac5117349a4439a6b0569da977c464a";
 inline constexpr std::string_view responder_ephemeral_key = "bbdb4cdbd309f1a1f2e1456967fe288cadd6f712d65dc7b7793d5e63da6b375b";

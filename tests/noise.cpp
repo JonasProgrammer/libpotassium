@@ -9,9 +9,8 @@ import potassium.aead;
 import potassium.contrib.noise;
 import potassium.dh;
 import potassium.hash;
+import potassium.tests.noise_vectors;
 import std;
-
-#include "noise_vectors.hpp"
 
 namespace
 {

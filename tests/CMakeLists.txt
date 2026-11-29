@@ -37,6 +37,7 @@ include(Catch)
 catch_discover_tests(potassium_tests TEST_PREFIX "potassium.")
 
 add_executable(potassium_noise_tests main.cpp noise.cpp noise_primitives.cpp)
+target_sources(potassium_noise_tests PRIVATE FILE_SET CXX_MODULES FILES noise_vectors.cpp)
 target_link_libraries(potassium_noise_tests PRIVATE potassium_noise Catch2::Catch2)
 catch_discover_tests(potassium_noise_tests TEST_PREFIX "potassium.noise.")
 

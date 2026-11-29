@@ -51,8 +51,7 @@ consteval std::expected<std::span<std::byte>, errc> hex2bin_consteval(std::strin
         auto high = hex_digit(hex.front());
         if (high < 0)
         {
-            // libsodium 1.0.22 also matches the terminator of a supplied ignore string.
-            if (ignore && (hex.front() == '\0' || ignored.contains(hex.front())))
+            if (ignored.contains(hex.front()))
             {
                 hex.remove_prefix(1);
                 continue;
@@ -98,6 +97,7 @@ constexpr std::string_view bin2hex(std::span<std::byte const> bin, std::span<cha
 /// @ingroup potassium_core
 /// Decode hexadecimal into caller-owned storage, accepting either case.
 /// @param ignore Null or a null-terminated set of characters to skip between bytes and at either end.
+/// An embedded null in the input is never skipped.
 /// @param[out] hex_end Optional stopping position. Pass null to require the entire input to be consumed.
 /// @pre The destination does not overlap the input or the ignore string.
 /// @return A span of the bytes written, or errc::crypto_failed on an incomplete byte, insufficient space,

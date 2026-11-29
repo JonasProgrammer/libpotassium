@@ -40,6 +40,15 @@ constexpr bool hex_parse_boundaries()
     if (incomplete != std::unexpected(potassium::errc::crypto_failed) || end != split_byte.data()) return false;
     if (potassium::hex2bin("ff", {}, std::nothrow) != std::unexpected(potassium::errc::crypto_failed)) return false;
 
+    constexpr std::string_view embedded_null{"ab\0cd", 5};
+    auto stopped = potassium::hex2bin(embedded_null, bin, "", &end, std::nothrow);
+    if (!stopped || stopped->size() != 1 || (*stopped)[0] != std::byte{0xab} || end != embedded_null.data() + 2) return false;
+    if (potassium::hex2bin(embedded_null, bin, ":", std::nothrow) != std::unexpected(potassium::errc::crypto_failed)) return false;
+
+    constexpr std::string_view null_midbyte{"a\0b", 3};
+    auto incomplete_at_null = potassium::hex2bin(null_midbyte, bin, ":", &end, std::nothrow);
+    if (incomplete_at_null != std::unexpected(potassium::errc::crypto_failed) || end != null_midbyte.data()) return false;
+
     char terminator = '!';
     if (!potassium::bin2hex({}, std::span{&terminator, 1}).empty() || terminator != '\0') return false;
     auto empty = potassium::hex2bin({}, {}, nullptr, &end, std::nothrow);

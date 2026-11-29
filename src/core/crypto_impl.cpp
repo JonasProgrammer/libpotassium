@@ -61,10 +61,12 @@ std::expected<std::span<std::byte>, errc> hex2bin_runtime(std::string_view hex, 
     unsigned char unused;
     auto* out = bin.empty() ? &unused : reinterpret_cast<unsigned char*>(bin.data());
     auto* input = hex.data() ? hex.data() : "";
+    // Some libsodium versions treat the terminator of the ignore string as an ignored byte.
+    auto const prefix = ignore ? hex.substr(0, hex.find('\0')) : hex;
     std::size_t written;
-    auto status = sodium_hex2bin(out, bin.size(), input, hex.size(), ignore, &written, hex_end);
+    auto status = sodium_hex2bin(out, bin.size(), input, prefix.size(), ignore, &written, hex_end);
     if (hex_end && !hex.data()) *hex_end = nullptr;
-    if (status != 0) return std::unexpected(errc::crypto_failed);
+    if (status != 0 || (!hex_end && prefix.size() != hex.size())) return std::unexpected(errc::crypto_failed);
     return bin.first(written);
 }
 }  // namespace potassium::detail

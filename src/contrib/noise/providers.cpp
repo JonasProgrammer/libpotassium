@@ -98,7 +98,7 @@ struct sha_provider
         key_buffer_storage<kdf::prk_tag<KdfAlgorithm>> prk{for_overwrite};
         auto extracted = kdf::extract_into<KdfAlgorithm>(chaining_key, input, prk, std::nothrow);
         if (!extracted) return extracted;
-        return kdf::expand_into<KdfAlgorithm>(prk, {}, blocks, std::nothrow);
+        return kdf::expand_into<KdfAlgorithm>(prk, std::span<char const>{}, blocks, std::nothrow);
     }
 };
 }  // namespace potassium::contrib::noise::detail

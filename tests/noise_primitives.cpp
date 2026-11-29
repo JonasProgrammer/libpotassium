@@ -72,7 +72,8 @@ TEST_CASE("HKDF-SHA-256 matches RFC 5869 with explicit salt and info", "[kdf][in
     auto input = std::array<std::byte, 22>{};
     input.fill(std::byte{0x0b});
     constexpr auto salt = hex_bytes("000102030405060708090a0b0c");
-    constexpr auto info = hex_bytes("f0f1f2f3f4f5f6f7f8f9");
+    using namespace std::string_view_literals;
+    constexpr auto info = "\xf0\xf1\xf2\xf3\xf4\xf5\xf6\xf7\xf8\xf9"sv;
     constexpr auto expected_prk = hex_bytes("077709362c2e32df0ddc3f0dc47bba6390b6c73bb50f9c3122ec844ad7c2b3e5");
     constexpr auto expected_output = hex_bytes("3cb25f25faacd57a90434f64d0362f2a2d2d0a90cf1a5a4c5db02d56ecc4c5bf34007208d5b887185865");
 
@@ -81,7 +82,10 @@ TEST_CASE("HKDF-SHA-256 matches RFC 5869 with explicit salt and info", "[kdf][in
     CHECK(std::ranges::equal(prk.ref().bytes(), expected_prk));
 
     std::array<std::byte, expected_output.size()> output{};
-    kdf::expand_into<algorithm>(prk, info, output);
+    kdf::expand_into<algorithm>(prk, std::span{info}, output);
+    CHECK(output == expected_output);
+    output.fill(std::byte{});
+    REQUIRE(kdf::expand_into<algorithm>(prk, info, output, std::nothrow).has_value());
     CHECK(output == expected_output);
 
     SECTION("Expanding past the maximum preserves the caller's destination")

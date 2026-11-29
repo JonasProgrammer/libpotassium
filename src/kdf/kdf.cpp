@@ -60,14 +60,32 @@ void extract_into(std::span<std::byte const> salt, std::span<std::byte const> in
 }
 
 /// Expand the pseudorandom key into a caller-selected amount of keying material.
+/// @param info RFC 5869 context and application-specific information, which may be empty.
+/// @note Info deliberately uses char as an exception to the std::byte-first API, matching libsodium's HKDF context parameter.
+/// Both views pass the full sequence of octets, including any embedded zeros.
 /// @pre The destination is disjoint from the pseudorandom key and info.
 /// @note An output length beyond hkdf_traits<A>::output_size_max returns errc::crypto_failed without modifying output.
 template <hkdf_algorithm A>
-std::expected<void, errc> expand_into(key_ref<prk_tag<A>> prk, std::span<std::byte const> info, std::span<std::byte> out, std::nothrow_t const&) noexcept;
+std::expected<void, errc> expand_into(key_ref<prk_tag<A>> prk, std::span<char const> info, std::span<std::byte> out, std::nothrow_t const&) noexcept;
 
 /// @overload
 template <hkdf_algorithm A>
-void expand_into(key_ref<prk_tag<A>> prk, std::span<std::byte const> info, std::span<std::byte> out)
+std::expected<void, errc> expand_into(key_ref<prk_tag<A>> prk, std::string_view info, std::span<std::byte> out, std::nothrow_t const&) noexcept
+{
+    return expand_into<A>(prk, std::span{info}, out, std::nothrow);
+}
+
+/// @overload
+template <hkdf_algorithm A>
+void expand_into(key_ref<prk_tag<A>> prk, std::span<char const> info, std::span<std::byte> out)
+{
+    auto result = expand_into<A>(prk, info, out, std::nothrow);
+    if (!result) throw_error(result.error());
+}
+
+/// @overload
+template <hkdf_algorithm A>
+void expand_into(key_ref<prk_tag<A>> prk, std::string_view info, std::span<std::byte> out)
 {
     auto result = expand_into<A>(prk, info, out, std::nothrow);
     if (!result) throw_error(result.error());

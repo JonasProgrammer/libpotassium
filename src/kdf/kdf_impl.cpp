@@ -45,14 +45,14 @@ std::expected<void, errc> extract_into(std::span<std::byte const> salt, std::spa
 }
 
 template <hkdf_algorithm A>
-std::expected<void, errc> expand_into(key_ref<prk_tag<A>> prk, std::span<std::byte const> info, std::span<std::byte> out, std::nothrow_t const&) noexcept
+std::expected<void, errc> expand_into(key_ref<prk_tag<A>> prk, std::span<char const> info, std::span<std::byte> out, std::nothrow_t const&) noexcept
 {
     if (out.size() > hkdf_traits<A>::output_size_max) return std::unexpected(errc::crypto_failed);
     assert(disjoint_bytes(out, prk.bytes()));
-    assert(disjoint_bytes(out, info));
+    assert(disjoint_bytes(out, std::as_bytes(info)));
     if (out.empty()) return {};
 
-    char const* context = info.empty() ? "" : reinterpret_cast<char const*>(info.data());
+    char const* context = info.empty() ? "" : info.data();
     if (expand<A>(sodium_bytes(out.data()), out.size(), context, info.size(), sodium_bytes(prk.bytes().data())) != 0)
     {
         wipe(out);
@@ -63,6 +63,6 @@ std::expected<void, errc> expand_into(key_ref<prk_tag<A>> prk, std::span<std::by
 
 template std::expected<void, errc> extract_into<hkdf_sha256>(std::span<std::byte const>, std::span<std::byte const>, key_out<prk_tag<hkdf_sha256>>, std::nothrow_t const&) noexcept;
 template std::expected<void, errc> extract_into<hkdf_sha512>(std::span<std::byte const>, std::span<std::byte const>, key_out<prk_tag<hkdf_sha512>>, std::nothrow_t const&) noexcept;
-template std::expected<void, errc> expand_into<hkdf_sha256>(key_ref<prk_tag<hkdf_sha256>>, std::span<std::byte const>, std::span<std::byte>, std::nothrow_t const&) noexcept;
-template std::expected<void, errc> expand_into<hkdf_sha512>(key_ref<prk_tag<hkdf_sha512>>, std::span<std::byte const>, std::span<std::byte>, std::nothrow_t const&) noexcept;
+template std::expected<void, errc> expand_into<hkdf_sha256>(key_ref<prk_tag<hkdf_sha256>>, std::span<char const>, std::span<std::byte>, std::nothrow_t const&) noexcept;
+template std::expected<void, errc> expand_into<hkdf_sha512>(key_ref<prk_tag<hkdf_sha512>>, std::span<char const>, std::span<std::byte>, std::nothrow_t const&) noexcept;
 }  // namespace potassium::kdf

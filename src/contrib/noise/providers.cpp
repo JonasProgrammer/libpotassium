@@ -246,23 +246,31 @@ concept DhFunction = detail::provider_traits<dh_traits<A>> && requires(typename 
     requires(dh_traits<A>::public_key_size >= 32);
     requires(dh_traits<A>::public_key_size == dh_traits<A>::shared_secret_size);
     requires(dh_traits<A>::private_key_size > 0);
-    { dh_traits<A>::generate_into(scratch, public_out, private_out, std::nothrow) } noexcept -> std::same_as<detail::provider_result>;
+    { dh_traits<A>::generate_into(scratch, std::span{public_out}, std::span{private_out}, std::nothrow) } noexcept -> std::same_as<detail::provider_result>;
     {
-        dh_traits<A>::agree_into(
-                scratch, std::span<std::byte const, dh_traits<A>::private_key_size>{private_out}, std::span<std::byte const, dh_traits<A>::public_key_size>{public_out}, shared_out, std::nothrow)
+        dh_traits<A>::agree_into(scratch,
+                                 std::span<std::byte const, dh_traits<A>::private_key_size>{private_out},
+                                 std::span<std::byte const, dh_traits<A>::public_key_size>{public_out},
+                                 std::span{shared_out},
+                                 std::nothrow)
     } noexcept -> std::same_as<detail::provider_result>;
 };
 
 /// A provider for a 32-byte cipher key and a 16-byte authentication tag.
 /// @pre Scratch must support initialization and reuse after its bytes are cleared.
 template <class A>
-concept CipherFunction = detail::provider_traits<cipher_traits<A>> &&
-                         requires(typename cipher_traits<A>::scratch_type& scratch, std::span<std::byte const, 32> key, std::uint64_t counter, detail::input_bytes input, detail::output_bytes out) {
-                             requires(cipher_traits<A>::key_size == 32);
-                             requires(cipher_traits<A>::tag_size == 16);
-                             { cipher_traits<A>::seal_into(scratch, key, counter, input, input, out, std::nothrow) } noexcept -> std::same_as<detail::provider_result>;
-                             { cipher_traits<A>::open_into(scratch, key, counter, input, input, out, std::nothrow) } noexcept -> std::same_as<detail::provider_result>;
-                         };
+concept CipherFunction =
+        detail::provider_traits<cipher_traits<A>> &&
+        requires(typename cipher_traits<A>::scratch_type& scratch, std::span<std::byte const, 32> key, std::uint64_t counter, detail::input_bytes input, detail::output_bytes out) {
+            requires(cipher_traits<A>::key_size == 32);
+            requires(cipher_traits<A>::tag_size == 16);
+            {
+                cipher_traits<A>::seal_into(scratch, std::span{key}, std::uint64_t{counter}, detail::input_bytes{}, detail::input_bytes{input}, detail::output_bytes{out}, std::nothrow)
+            } noexcept -> std::same_as<detail::provider_result>;
+            {
+                cipher_traits<A>::open_into(scratch, std::span{key}, std::uint64_t{counter}, detail::input_bytes{}, detail::input_bytes{input}, detail::output_bytes{out}, std::nothrow)
+            } noexcept -> std::same_as<detail::provider_result>;
+        };
 
 /// A provider for a 32- or 64-byte digest and that hash's HMAC-based HKDF.
 /// @pre Scratch must support initialization and reuse after its bytes are cleared.
@@ -275,8 +283,8 @@ concept HashFunction = detail::provider_traits<hash_traits<A>> && requires(typen
                                                                            detail::output_bytes blocks) {
     requires(hash_traits<A>::digest_size == 32 || hash_traits<A>::digest_size == 64);
     requires(hash_traits<A>::block_size >= hash_traits<A>::digest_size);
-    { hash_traits<A>::digest_into(scratch, parts, digest, std::nothrow) } noexcept -> std::same_as<detail::provider_result>;
-    { hash_traits<A>::hkdf_into(scratch, chaining_key, input, blocks, std::nothrow) } noexcept -> std::same_as<detail::provider_result>;
+    { hash_traits<A>::digest_into(scratch, detail::input_spans{parts}, std::span{digest}, std::nothrow) } noexcept -> std::same_as<detail::provider_result>;
+    { hash_traits<A>::hkdf_into(scratch, std::span{chaining_key}, detail::input_bytes{input}, detail::output_bytes{blocks}, std::nothrow) } noexcept -> std::same_as<detail::provider_result>;
 };
 
 /// Combine a validated pattern with the algorithms bound into its transcript.

@@ -39,7 +39,8 @@ struct fixture_dh_tag;
 template <bool Initiator>
 struct fixture_dh : noise::dh_traits<dh::x25519>
 {
-    static std::expected<void, errc> generate_into(scratch_type&, std::span<std::byte, 32> public_out, std::span<std::byte, 32> private_out, std::nothrow_t const&) noexcept
+    template <std::size_t Extent>
+    static std::expected<void, errc> generate_into(scratch_type&, std::span<std::byte, Extent> public_out, std::span<std::byte, Extent> private_out, std::nothrow_t const&) noexcept
     {
         auto const& key = Initiator ? noise_vectors::initiator_ephemeral_key : noise_vectors::responder_ephemeral_key;
         std::ranges::copy(key, private_out.begin());

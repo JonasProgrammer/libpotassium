@@ -237,7 +237,13 @@ public:
     {
         if (closed() || !valid_lengths(ciphertext.size(), plaintext.size())) return std::unexpected(errc::crypto_failed);
         auto& state = storage_.get();
-        if (!cipher::seal_into(state.scratch_, state.key_, state.counter_, {}, plaintext, ciphertext, std::nothrow))
+        if (!cipher::seal_into(state.scratch_,
+                               fixed_bytes<std::byte const, cipher::key_size>{state.key_},
+                               std::uint64_t{state.counter_},
+                               input_bytes{},
+                               input_bytes{plaintext},
+                               output_bytes{ciphertext},
+                               std::nothrow))
         {
             wipe(ciphertext);
             storage_.clear();
@@ -268,7 +274,13 @@ public:
     {
         if (closed() || !valid_lengths(ciphertext.size(), plaintext.size())) return std::unexpected(errc::crypto_failed);
         auto& state = storage_.get();
-        if (!cipher::open_into(state.scratch_, state.key_, state.counter_, {}, ciphertext, plaintext, std::nothrow))
+        if (!cipher::open_into(state.scratch_,
+                               fixed_bytes<std::byte const, cipher::key_size>{state.key_},
+                               std::uint64_t{state.counter_},
+                               input_bytes{},
+                               input_bytes{ciphertext},
+                               output_bytes{plaintext},
+                               std::nothrow))
         {
             wipe(plaintext);
             wipe_state(state.scratch_);

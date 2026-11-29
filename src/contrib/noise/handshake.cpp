@@ -438,7 +438,7 @@ private:
     {
         auto& work = current.working_;
         auto const inputs = std::array<read_bytes, 2>{current.transcript_, bytes};
-        if (!P::hash::digest_into(work.hash_scratch, inputs, work.next_hash, std::nothrow)) return false;
+        if (!P::hash::digest_into(work.hash_scratch, input_spans{inputs}, std::span{work.next_hash}, std::nothrow)) return false;
         current.transcript_ = work.next_hash;
         return true;
     }
@@ -467,7 +467,7 @@ private:
         else
         {
             auto const input = std::array<read_bytes, 1>{name};
-            if (!P::hash::digest_into(work.hash_scratch, input, current.transcript_, std::nothrow)) return false;
+            if (!P::hash::digest_into(work.hash_scratch, input_spans{input}, std::span{current.transcript_}, std::nothrow)) return false;
         }
         work.chaining_key = current.transcript_;
         if (!mix_hash(current, parameters.prologue)) return false;
@@ -491,8 +491,9 @@ private:
         bool const responder_static = token == pattern_token::es || token == pattern_token::ss;
         auto const& local = (Initiator ? initiator_static : responder_static) ? work.local_static : work.local_ephemeral;
         auto const& peer = (Initiator ? responder_static : initiator_static) ? current.remote_static_.storage : work.remote_ephemeral;
-        if (!P::dh::agree_into(work.dh_scratch, local.private_key, peer, work.shared_secret, std::nothrow)) return false;
-        auto const derived = P::hash::hkdf_into(work.hash_scratch, work.chaining_key, work.shared_secret, work.key_blocks, std::nothrow);
+        if (!P::dh::agree_into(work.dh_scratch, std::span{local.private_key}, std::span{peer}, std::span{work.shared_secret}, std::nothrow)) return false;
+        auto const derived =
+                P::hash::hkdf_into(work.hash_scratch, fixed_bytes<std::byte const, hash_size>{work.chaining_key}, read_bytes{work.shared_secret}, write_bytes{work.key_blocks}, std::nothrow);
         wipe(work.shared_secret);
         if (!derived) return false;
         std::copy_n(work.key_blocks.begin(), hash_size, work.chaining_key.begin());
@@ -516,7 +517,7 @@ private:
         if constexpr (Writing)
         {
             auto& ephemeral = work.local_ephemeral;
-            if (!P::dh::generate_into(work.dh_scratch, ephemeral.public_key, ephemeral.private_key, std::nothrow)) return false;
+            if (!P::dh::generate_into(work.dh_scratch, std::span{ephemeral.public_key}, std::span{ephemeral.private_key}, std::nothrow)) return false;
             std::ranges::copy(ephemeral.public_key, wire.begin());
         }
         else
@@ -533,11 +534,25 @@ private:
             if (work.counter == std::numeric_limits<std::uint64_t>::max()) return false;
             if constexpr (Writing)
             {
-                if (!P::cipher::seal_into(work.cipher_scratch, work.cipher_key, work.counter, current.transcript_, plain, wire, std::nothrow)) return false;
+                if (!P::cipher::seal_into(work.cipher_scratch,
+                                          fixed_bytes<std::byte const, key_size>{work.cipher_key},
+                                          std::uint64_t{work.counter},
+                                          read_bytes{current.transcript_},
+                                          read_bytes{plain},
+                                          write_bytes{wire},
+                                          std::nothrow))
+                    return false;
             }
             else
             {
-                if (!P::cipher::open_into(work.cipher_scratch, work.cipher_key, work.counter, current.transcript_, wire, plain, std::nothrow)) return false;
+                if (!P::cipher::open_into(work.cipher_scratch,
+                                          fixed_bytes<std::byte const, key_size>{work.cipher_key},
+                                          std::uint64_t{work.counter},
+                                          read_bytes{current.transcript_},
+                                          read_bytes{wire},
+                                          write_bytes{plain},
+                                          std::nothrow))
+                    return false;
             }
             ++work.counter;
         }
@@ -564,7 +579,7 @@ private:
     static bool finish(state& current) noexcept
     {
         auto& work = current.working_;
-        if (!P::hash::hkdf_into(work.hash_scratch, work.chaining_key, {}, work.key_blocks, std::nothrow)) return false;
+        if (!P::hash::hkdf_into(work.hash_scratch, fixed_bytes<std::byte const, hash_size>{work.chaining_key}, read_bytes{}, write_bytes{work.key_blocks}, std::nothrow)) return false;
         std::copy_n(work.key_blocks.begin(), key_size, current.initiator_to_responder_.begin());
         if constexpr (!one_way) std::copy_n(work.key_blocks.begin() + hash_size, key_size, current.responder_to_initiator_.begin());
         wipe(std::as_writable_bytes(std::span{&work, 1}));

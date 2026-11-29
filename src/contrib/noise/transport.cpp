@@ -1,7 +1,6 @@
 // SPDX-FileCopyrightText: 2026 libpotassium team
 // SPDX-License-Identifier: BSL-1.0
 
-/// @brief Caller-controlled state storage and directional Noise transport.
 export module potassium.contrib.noise:transport;
 
 export import :providers;
@@ -10,6 +9,7 @@ import std;
 
 namespace potassium::contrib::noise::detail
 {
+/// @cond INTERNAL
 /// Wipe every byte of a state before it is reused or its storage is released.
 template <class State>
 void wipe_state(State& state) noexcept
@@ -17,6 +17,8 @@ void wipe_state(State& state) noexcept
     static_assert(std::is_trivially_copyable_v<State>);
     wipe(std::as_writable_bytes(std::span{&state, 1}));
 }
+
+/// @endcond
 
 /// Exclusive access to either guarded or borrowed state.
 template <class State>
@@ -71,6 +73,7 @@ public:
     /// @pre This handle has storage.
     State const& get() const& noexcept { return *state_; }
 
+    /// Borrowing requires an lvalue storage handle.
     State const& get() const&& = delete ("A state reference can dangle when borrowed from a temporary handle");
 
     /// Wipe any stored state while retaining the storage.
@@ -93,19 +96,33 @@ public:
     /// Wipe the state before its storage is released.
     ~inplace_state() { wipe_state(state_); }
 
+    /// In-place state cannot move or be copied.
     inplace_state(inplace_state const&) = delete;
+    /// In-place state cannot be replaced.
     inplace_state& operator=(inplace_state const&) = delete;
 
     /// Borrow storage while this object remains alive.
     State& get() & noexcept { return state_; }
 };
 
+/// @cond INTERNAL
 template <class P, bool Sending>
 class transport_direction;
+/// @endcond
 }  // namespace potassium::contrib::noise::detail
 
 export namespace potassium::contrib::noise
 {
+/// @defgroup potassium_noise_transport Ordered transport
+/// @ingroup potassium_noise
+/// @brief Send and receive authenticated records after the handshake.
+/// @details Each direction obtained from the handshake maintains its own record counter.
+/// Deliver the records in the order sent, with boundaries provided by your transport.
+/// A record includes a 16-byte tag and must fit in 65,535 bytes including that tag.
+/// The @ref detail::transport_direction "transport operations" are available through the role's sender or receiver.
+/// The direction wipes its key on closure or counter exhaustion.
+/// @{
+
 /// Dedicated storage for one keyed Noise transport direction.
 template <class P>
 class transport_state_type
@@ -133,10 +150,12 @@ using transport_state_storage = detail::state_storage<transport_state_type<P>>;
 /// In-place transport storage at a stable address.
 template <class P>
 using inplace_transport_state = detail::inplace_state<transport_state_type<P>>;
+/// @}
 }  // namespace potassium::contrib::noise
 
 namespace potassium::contrib::noise::detail
 {
+/// @cond INTERNAL
 inline constexpr auto reserved_transport_nonce = std::numeric_limits<std::uint64_t>::max();
 
 constexpr bool advance_transport_counter(std::uint64_t& counter) noexcept
@@ -157,6 +176,9 @@ static_assert(
 template <class P, bool Sending>
 transport_direction<P, Sending> make_direction(transport_state_storage<P>&& storage, std::span<std::byte const, 32> key) noexcept;
 
+/// @endcond
+
+/// Common interface behind @ref transport_sender and @ref transport_receiver.
 template <class P, bool Sending>
 class transport_direction
 {
@@ -193,7 +215,7 @@ public:
     /// Wipe and release the current direction, then take ownership of the source.
     transport_direction& operator=(transport_direction&&) noexcept = default;
 
-    /// Whether this direction has been closed, exhausted, or moved from.
+    /// Return true if this direction has been closed, exhausted, or moved from.
     [[nodiscard]] bool closed() const noexcept { return !storage_.has_value() || !storage_.get().active_; }
 
     /// Wipe the direction and return its storage for reuse.
@@ -204,6 +226,11 @@ public:
     }
 
     /// Seal one ordered Noise transport record into the caller's buffer.
+    /// @anchor potassium_noise_seal
+    /// @param plaintext Application payload for this record.
+    /// @param[out] ciphertext Destination of plaintext size plus tag size.
+    /// @return `errc::crypto_failed` if the direction is closed, the lengths are invalid, or encryption fails.
+    /// @note Invalid lengths leave the direction unchanged. Encryption failure wipes the output and closes the sender.
     /// @pre The output and input are disjoint and the operation has exclusive access to its state.
     std::expected<void, errc> seal_into(std::span<std::byte const> plaintext, std::span<std::byte> ciphertext, std::nothrow_t const&) noexcept
         requires Sending
@@ -220,7 +247,8 @@ public:
         return {};
     }
 
-    /// @overload
+    /// Seal one ordered Noise transport record or throw.
+    /// @see @ref potassium_noise_seal "Sealing a transport record"
     void seal_into(std::span<std::byte const> plaintext, std::span<std::byte> ciphertext)
         requires Sending
     {
@@ -229,6 +257,10 @@ public:
     }
 
     /// Open one ordered Noise transport record into the caller's buffer.
+    /// @anchor potassium_noise_open
+    /// @param ciphertext Complete received record, including its authentication tag.
+    /// @param[out] plaintext Destination of record size minus tag size.
+    /// @return `errc::crypto_failed` if the direction is closed, the lengths are invalid, or authentication fails.
     /// @pre The output and input are disjoint and the operation has exclusive access to its state.
     /// @note Authentication failure wipes the output and leaves the receive counter unchanged.
     std::expected<void, errc> open_into(std::span<std::byte const> ciphertext, std::span<std::byte> plaintext, std::nothrow_t const&) noexcept
@@ -246,7 +278,8 @@ public:
         return {};
     }
 
-    /// @overload
+    /// Open one ordered Noise transport record or throw.
+    /// @see @ref potassium_noise_open "Opening a transport record"
     void open_into(std::span<std::byte const> ciphertext, std::span<std::byte> plaintext)
         requires(!Sending)
     {
@@ -255,20 +288,28 @@ public:
     }
 };
 
+/// @cond INTERNAL
 template <class P, bool Sending>
 transport_direction<P, Sending> make_direction(transport_state_storage<P>&& storage, std::span<std::byte const, 32> key) noexcept
 {
     return transport_direction<P, Sending>{std::move(storage), key};
 }
+
+/// @endcond
 }  // namespace potassium::contrib::noise::detail
 
 export namespace potassium::contrib::noise
 {
+/// @addtogroup potassium_noise_transport
+/// @{
+
 /// Move-only sender for one Noise transport direction.
+/// @see @ref detail::transport_direction "Transport operations"
 template <class P>
 using transport_sender = detail::transport_direction<P, true>;
 
 /// Move-only receiver for one Noise transport direction.
+/// @see @ref detail::transport_direction "Transport operations"
 template <class P>
 using transport_receiver = detail::transport_direction<P, false>;
 
@@ -276,8 +317,11 @@ using transport_receiver = detail::transport_direction<P, false>;
 template <class P>
 struct transport_pair
 {
+    /// Local sending direction.
     transport_sender<P> send;
+    /// Local receiving direction.
     transport_receiver<P> receive;
+    /// Final handshake hash for use as channel binding.
     std::array<std::byte, P::hash::digest_size> handshake_hash;
 };
 
@@ -285,7 +329,9 @@ struct transport_pair
 template <class P>
 struct transport_send_result
 {
+    /// Local sending direction.
     transport_sender<P> send;
+    /// Final handshake hash for use as channel binding.
     std::array<std::byte, P::hash::digest_size> handshake_hash;
 };
 
@@ -293,7 +339,11 @@ struct transport_send_result
 template <class P>
 struct transport_receive_result
 {
+    /// Local receiving direction.
     transport_receiver<P> receive;
+    /// Final handshake hash for use as channel binding.
     std::array<std::byte, P::hash::digest_size> handshake_hash;
 };
+
+/// @}
 }  // namespace potassium::contrib::noise

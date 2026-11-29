@@ -5,6 +5,10 @@ export module potassium.core:memory;
 
 import std;
 
+/// @defgroup potassium_memory Secure memory
+/// @ingroup potassium_core
+/// @brief Guarded allocations, memory locking, and explicit wiping.
+
 namespace potassium
 {
 
@@ -13,6 +17,7 @@ namespace detail
 inline constexpr std::size_t safe_alignment = 1024;
 }
 
+/// @ingroup potassium_memory
 /// @brief Guarded heap storage for sensitive data.
 /// Libsodium attempts to lock pages and wipes the storage on release.
 /// Each allocation has page-level overhead.
@@ -28,12 +33,14 @@ export struct raw_allocator
     /// @brief Allocates raw storage.
     /// @throws std::bad_alloc If allocation fails.
     /// @see allocate_raw(size_type, std::nothrow_t const&)
-    /// @see deallocate_raw(void*)
+    /// @param bytes Number of bytes to allocate.
+    /// @see deallocate(void*, size_type)
     [[nodiscard]] static void* allocate_raw(size_type bytes);
 
     /// @brief Allocates raw storage, returning nullptr on failure.
     /// @see allocate_raw(size_type)
-    /// @see deallocate_raw(void*)
+    /// @param bytes Number of bytes to allocate.
+    /// @see deallocate(void*, size_type)
     [[nodiscard]] static void* allocate_raw(size_type bytes, std::nothrow_t const&) noexcept;
 
     /// @brief Allocates raw storage for an array.
@@ -41,12 +48,14 @@ export struct raw_allocator
     /// @param element_size Number of bytes per element.
     /// @throws std::bad_alloc If the total byte count overflows or allocation fails.
     /// @see allocate_raw(size_type, size_type, std::nothrow_t const&)
-    /// @see deallocate_raw(void*)
+    /// @see deallocate(void*, size_type)
     [[nodiscard]] static void* allocate_raw(size_type count, size_type element_size);
 
     /// @brief Allocates array storage, returning nullptr on overflow or failure.
     /// @see allocate_raw(size_type, size_type)
-    /// @see deallocate_raw(void*)
+    /// @param count Number of array elements.
+    /// @param element_size Number of bytes per element.
+    /// @see deallocate(void*, size_type)
     [[nodiscard]] static void* allocate_raw(size_type count, size_type element_size, std::nothrow_t const&) noexcept;
 
     /// @brief Wipes and releases storage.
@@ -56,6 +65,7 @@ export struct raw_allocator
     static void deallocate(void* ptr, size_type count) noexcept;
 };
 
+/// @ingroup potassium_memory
 /// @brief Stateless standard-container allocator for sensitive elements.
 /// Page-backed allocations support alignments that divide the page size.
 export template <typename T>
@@ -74,6 +84,7 @@ struct allocator : raw_allocator
     }
 
     /// @brief Allocates storage for elements without constructing them.
+    /// @param count Number of elements to allocate.
     /// @throws std::bad_alloc If the total byte count overflows or aligned allocation fails.
     [[nodiscard]] static T* allocate(size_type count)
     {
@@ -110,8 +121,9 @@ struct allocator : raw_allocator
     }
 };
 
+/// @ingroup potassium_memory
 /// @brief Move-only guard for a lock on caller-owned memory.
-/// Disjoint byte ranges can share a page and its lock.
+/// The lock applies to every page touched by the byte range.
 ///
 /// @code{.cpp}
 /// import potassium.core;
@@ -133,6 +145,8 @@ export class mlock_guard final
 
 public:
     /// @brief Locks a region of writable memory.
+    /// @param address Start of the region.
+    /// @param len Length of the region in bytes.
     /// @pre @p address is non-null and points to a writable region of at least @p len bytes.
     /// @pre @p len is greater than zero.
     /// @pre The region remains alive, writable, and at the same address until the lock is released.
@@ -167,6 +181,7 @@ public:
     [[nodiscard]] void* address() const noexcept { return addr_; }
 };
 
+/// @ingroup potassium_memory
 /// @brief Guarded heap resource for PMR containers and other byte allocations.
 /// Allocation sizes are rounded up to the requested alignment.
 /// Supports alignments up to 1024 bytes.

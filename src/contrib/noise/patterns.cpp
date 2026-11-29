@@ -7,12 +7,27 @@ import std;
 
 export namespace potassium::contrib::noise
 {
-/// Public key exchange and Diffie-Hellman tokens in canonical role order.
+/// @defgroup potassium_noise_patterns Handshake patterns
+/// @ingroup potassium_noise
+/// @brief Select a built-in pattern or define a custom one.
+/// @details Built-in one-way patterns are `n`, `k`, and `x`.
+/// Built-in interactive patterns are `nn`, `nk`, `nx`, `kn`, `kk`, `kx`, `xn`, `xk`, `xx`, `in`, `ik`, and `ix`.
+/// The initiator sends the first handshake message and the sender alternates.
+/// Choose the pattern based on which public keys are already known and which party must prove possession of a static key.
+/// Each built-in tag already has a @ref pattern_traits specialization.
+/// @{
+
+/// Send the sender's ephemeral public key.
 struct e;
+/// Send the sender's static public key.
 struct s;
+/// Mix DH between both ephemeral keys.
 struct ee;
+/// Mix DH between the initiator's ephemeral key and responder's static key.
 struct es;
+/// Mix DH between the initiator's static key and responder's ephemeral key.
 struct se;
+/// Mix DH between both static keys.
 struct ss;
 
 /// Public keys shared out of band by one role, in transcript order.
@@ -42,6 +57,9 @@ enum class pattern_token
     ss,
 };
 
+/// @}
+
+/// @cond INTERNAL
 struct n;
 struct k;
 struct x;
@@ -57,8 +75,10 @@ struct xx;
 struct in;
 struct ik;
 struct ix;
+/// @endcond
 }  // namespace potassium::contrib::noise
 
+/// @cond INTERNAL
 namespace potassium::contrib::noise::detail
 {
 template <std::size_t Size>
@@ -258,14 +278,23 @@ constexpr pattern_diagnostic validate(compiled_pattern<Count>& compiled)
 }
 }  // namespace potassium::contrib::noise::detail
 
+/// @endcond
+
 export namespace potassium::contrib::noise
 {
-/// Compile-time Noise wire name, two ordered pre-messages, and handshake messages.
+/// Compile-time definition for a custom Noise pattern.
+/// @ingroup potassium_noise_patterns
+/// @tparam Name Unique, nonempty uppercase ASCII alphanumeric wire name.
+/// @tparam Initiator Initiator pre-message, including an empty pre-message if none.
+/// @tparam Responder Responder pre-message, including an empty pre-message if none.
+/// @tparam Messages One or more alternating handshake messages in wire order.
 template <detail::pattern_name Name, typename Initiator, typename Responder, typename... Messages>
 struct pattern_definition
 {
+    /// Wire name without a terminating NUL.
     static constexpr auto name = Name.view();
 
+    /// Compiled tokens, role key requirements, and validation result.
     static constexpr auto description = []
     {
         detail::compiled_pattern<sizeof...(Messages)> result{
@@ -277,6 +306,7 @@ struct pattern_definition
     }();
 };
 
+/// @cond INTERNAL
 template <>
 struct pattern_traits<n>
 {
@@ -366,8 +396,11 @@ struct pattern_traits<ix>
 {
     using definition = pattern_definition<"IX", pre_message<>, pre_message<>, message<e, s>, message<e, ee, se, s, es>>;
 };
+
+/// @endcond
 }  // namespace potassium::contrib::noise
 
+/// @cond INTERNAL
 namespace potassium::contrib::noise::detail
 {
 template <typename Definition>
@@ -436,9 +469,12 @@ template <pattern_diagnostic Diagnostic>
 concept valid_pattern_diagnostic = Diagnostic.error == pattern_error::none;
 }  // namespace potassium::contrib::noise::detail
 
+/// @endcond
+
 export namespace potassium::contrib::noise
 {
 /// A registered Noise pattern with a valid transcript and an available wire name.
+/// @ingroup potassium_noise_patterns
 template <typename Pattern>
 concept valid_pattern = requires { typename pattern_traits<Pattern>::definition; } && detail::is_pattern_definition<typename pattern_traits<Pattern>::definition> &&
                         detail::valid_pattern_diagnostic<detail::diagnose_pattern<Pattern>()>;

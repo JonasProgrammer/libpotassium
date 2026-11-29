@@ -1,7 +1,6 @@
 // SPDX-FileCopyrightText: 2026 libpotassium team
 // SPDX-License-Identifier: BSL-1.0
 
-/// @brief Noise primitive contracts and protocol suites.
 export module potassium.contrib.noise:providers;
 
 export import :patterns;
@@ -13,6 +12,15 @@ import std;
 
 export namespace potassium::contrib::noise
 {
+/// @defgroup potassium_noise_suite Suites and providers
+/// @ingroup potassium_noise
+/// @brief Combine a pattern with interoperable cryptographic providers.
+/// @details @ref protocol combines a pattern with DH, cipher, and hash providers.
+/// Its default suite is `25519_ChaChaPoly_SHA256`.
+/// Both peers must use the same wire name and algorithms.
+/// Provider scratch must be usable after zeroing and may be reused across calls.
+/// @{
+
 /// Specialize for a DH algorithm with the required sizes and operations.
 template <class A>
 struct dh_traits;
@@ -24,10 +32,12 @@ struct cipher_traits;
 /// Specialize for a digest and its matching HMAC-based HKDF.
 template <class A>
 struct hash_traits;
+/// @}
 }  // namespace potassium::contrib::noise
 
 namespace potassium::contrib::noise::detail
 {
+/// @cond INTERNAL
 constexpr bool valid_algorithm_name(std::string_view name) noexcept
 {
     return !name.empty() && std::ranges::all_of(name, [](char c) { return (c >= '0' && c <= '9') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c == '/'; });
@@ -66,17 +76,24 @@ consteval auto make_protocol_name(std::array<std::string_view, 4> sections)
     return name;
 }
 
+/// @endcond
+
+/// Common operations behind the built-in SHA-256 and SHA-512 providers.
 template <class HashAlgorithm, class KdfAlgorithm, std::size_t BlockSize>
 struct sha_provider
 {
+    /// No persistent scratch is needed.
     struct scratch_type
     {
     };
 
+    /// Digest length in bytes.
     static constexpr std::size_t digest_size = potassium::hash::hash_traits<HashAlgorithm>::digest_size;
+    /// Hash compression block length in bytes.
     static constexpr std::size_t block_size = BlockSize;
     static_assert(kdf::hkdf_traits<KdfAlgorithm>::prk_size == digest_size);
 
+    /// Hash the concatenated input spans into a disjoint digest buffer.
     static provider_result digest_into(scratch_type&, input_spans parts, fixed_bytes<std::byte, digest_size> out, std::nothrow_t const&) noexcept
     {
         if (parts.size() == 1)
@@ -92,6 +109,8 @@ struct sha_provider
         return {};
     }
 
+    /// Extract using the chaining key as salt, then expand with empty info.
+    /// The output holds two or three consecutive digest-sized blocks.
     static provider_result hkdf_into(scratch_type&, fixed_bytes<std::byte const, digest_size> chaining_key, input_bytes input, output_bytes blocks, std::nothrow_t const&) noexcept
     {
         if (blocks.size() != 2 * digest_size && blocks.size() != 3 * digest_size) return std::unexpected(errc::crypto_failed);
@@ -105,6 +124,9 @@ struct sha_provider
 
 export namespace potassium::contrib::noise
 {
+/// @addtogroup potassium_noise_suite
+/// @{
+
 /// Noise's 25519 Diffie-Hellman functions.
 template <>
 struct dh_traits<potassium::dh::x25519>
@@ -116,8 +138,11 @@ struct dh_traits<potassium::dh::x25519>
 
     /// Canonical protocol name section.
     static constexpr std::string_view wire_name = "25519";
+    /// Encoded public key length in bytes.
     static constexpr std::size_t public_key_size = algorithm_traits<potassium::dh::x25519>::public_key_size;
+    /// Encoded private key length in bytes.
     static constexpr std::size_t private_key_size = algorithm_traits<potassium::dh::x25519>::secret_key_size;
+    /// Raw DH output length in bytes.
     static constexpr std::size_t shared_secret_size = algorithm_traits<potassium::dh::x25519>::shared_secret_size;
 
     /// Write a fresh public and private key pair into the supplied destinations.
@@ -149,7 +174,9 @@ struct cipher_traits<potassium::aead::chacha20poly1305_ietf>
 
     /// Canonical protocol name section.
     static constexpr std::string_view wire_name = "ChaChaPoly";
+    /// Cipher key length in bytes.
     static constexpr std::size_t key_size = algorithm_traits<potassium::aead::chacha20poly1305_ietf>::key_size;
+    /// Authentication tag length in bytes.
     static constexpr std::size_t tag_size = algorithm_traits<potassium::aead::chacha20poly1305_ietf>::mac_size;
 
     /// Encrypt a record under the supplied Noise nonce.
@@ -209,7 +236,7 @@ struct hash_traits<potassium::hash::sha512> : detail::sha_provider<potassium::ha
     static constexpr std::string_view wire_name = "SHA512";
 };
 
-/// A provider for a common encoded public key and DH output size.
+/// A provider whose encoded public key and raw DH output have the same length of at least 32 bytes.
 /// @pre Scratch must support initialization and reuse after its bytes are cleared.
 template <class A>
 concept DhFunction = detail::provider_traits<dh_traits<A>> && requires(typename dh_traits<A>::scratch_type& scratch,
@@ -253,17 +280,30 @@ concept HashFunction = detail::provider_traits<hash_traits<A>> && requires(typen
 };
 
 /// Combine a validated pattern with the algorithms bound into its transcript.
+/// @tparam Pattern Pattern tag such as `xx`.
+/// @tparam Dh Diffie-Hellman algorithm tag.
+/// @tparam Cipher Authenticated encryption algorithm tag.
+/// @tparam Hash Digest algorithm tag.
 template <valid_pattern Pattern, DhFunction Dh = potassium::dh::x25519, CipherFunction Cipher = potassium::aead::chacha20poly1305_ietf, HashFunction Hash = potassium::hash::sha256>
 struct protocol
 {
+    /// Selected pattern tag.
     using pattern = Pattern;
+    /// Alias for the selected pattern tag.
     using pattern_type = Pattern;
+    /// Compile-time definition of the pattern.
     using definition = typename pattern_traits<Pattern>::definition;
+    /// Selected Diffie-Hellman algorithm tag.
     using dh_algorithm = Dh;
+    /// Selected AEAD algorithm tag.
     using cipher_algorithm = Cipher;
+    /// Selected digest algorithm tag.
     using hash_algorithm = Hash;
+    /// Diffie-Hellman provider.
     using dh = dh_traits<Dh>;
+    /// AEAD provider.
     using cipher = cipher_traits<Cipher>;
+    /// Digest and HKDF provider.
     using hash = hash_traits<Hash>;
 
 private:
@@ -277,4 +317,6 @@ public:
     /// Exact ASCII bytes used to initialize the transcript, excluding a terminating NUL.
     static constexpr std::string_view name{name_storage.data(), name_storage.size()};
 };
+
+/// @}
 }  // namespace potassium::contrib::noise

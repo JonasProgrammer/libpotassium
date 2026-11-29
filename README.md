@@ -82,7 +82,7 @@ cmake --build --preset docs
 
 Open `build/docs/docs/html/index.html` to browse the documentation.
 The documentation option defaults to `OFF`.
-If enabled while Doxygen is missing, CMake warns and skips the documentation target.
+If enabled, Doxygen is required at configure time.
 
 ## Contributing
 

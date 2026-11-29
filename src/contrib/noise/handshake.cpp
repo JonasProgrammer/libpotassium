@@ -7,10 +7,12 @@ export import :transport;
 import potassium.core;
 import std;
 
+/// @brief Experimental Noise handshakes and ordered transport.
 namespace potassium::contrib::noise
 {
 namespace detail
 {
+/// @cond INTERNAL
 template <class P>
 using protocol_description = typename P::definition;
 
@@ -26,17 +28,39 @@ struct absent_key
 
 template <class P, bool Initiator>
 class handshake;
+/// @endcond
 }  // namespace detail
 
+/// @defgroup potassium_noise_handshake Handshake messages and state
+/// @ingroup potassium_noise
+/// @brief Set up the local role, exchange messages, and split into transport directions.
+/// @details Start the local role with its required key views and the prologue shared by both peers.
+/// For each message, use the @ref detail::handshake "handshake operations" to obtain the layout,
+/// then read or write one span per public-key field and one final payload span.
+/// Supply the payload span even when it is empty.
+/// The spans must total at most 65,535 bytes.
+/// The application owns message boundaries and buffers.
+///
+/// Once every message has been processed, call split() for the available transport directions.
+/// Use close_for_reuse() to recover wiped handshake storage after completion or abandonment.
+/// @{
+
 /// Borrow matching public and private keys for handshake initialization.
+/// @pre Both spans remain alive until the startup call returns.
 export template <class P>
 struct handshake_keypair_ref
 {
+    /// Encoded public key for this role.
     std::span<std::byte const, P::dh::public_key_size> public_key;
+    /// Matching private key for this role.
     std::span<std::byte const, P::dh::private_key_size> private_key;
 };
 
 /// Parameter views for one role of a validated handshake pattern.
+/// @tparam P Protocol suite.
+/// @tparam Initiator True for the initiator and false for the responder.
+/// @details Key members unused by this role are empty placeholders.
+/// @pre All supplied views remain valid until startup returns.
 export template <class P, bool Initiator>
 struct handshake_parameters
 {
@@ -45,10 +69,15 @@ private:
     using public_key_view = std::span<std::byte const, P::dh::public_key_size>;
 
 public:
+    /// Fresh local key pair for an ephemeral pre-message, when required.
     [[no_unique_address]] std::conditional_t<requirements.local_ephemeral, handshake_keypair_ref<P>, detail::absent_key> local_ephemeral;
+    /// Local static key pair, when required by the pattern.
     [[no_unique_address]] std::conditional_t<requirements.local_static, handshake_keypair_ref<P>, detail::absent_key> local_static;
+    /// Peer ephemeral public key known in advance, when required by a pre-message.
     [[no_unique_address]] std::conditional_t<requirements.remote_ephemeral, public_key_view, detail::absent_key> remote_ephemeral;
+    /// Peer static public key known in advance, when required by a pre-message.
     [[no_unique_address]] std::conditional_t<requirements.remote_static, public_key_view, detail::absent_key> remote_static;
+    /// Bytes agreed out of band and bound to the transcript by both peers.
     std::span<std::byte const> prologue{};
 };
 
@@ -64,30 +93,38 @@ using responder_parameters = handshake_parameters<P, false>;
 export template <class P>
 struct peer_public_key
 {
+    /// Encoded key bytes owned by this snapshot.
     std::array<std::byte, P::dh::public_key_size> storage{};
 
-    /// @return The public key bytes, borrowed from this value.
+    /// Borrow the public key bytes from this value.
     std::span<std::byte const, P::dh::public_key_size> bytes() const& noexcept { return storage; }
 
+    /// Borrowing requires an lvalue key snapshot.
     std::span<std::byte const, P::dh::public_key_size> bytes() const&& = delete ("A key view can dangle when borrowed from a temporary value");
 };
 
 /// Direction of a message from the perspective of the local role.
 export enum class message_direction {
+    /// Send the next message.
     write,
+    /// Receive the next message.
     read,
 };
 
 /// Type of public-key wire field, in message token order.
 export enum class field_kind {
+    /// The sender's ephemeral key.
     ephemeral,
+    /// The sender's static key.
     static_key,
 };
 
 /// Complete wire extent of one public-key field.
 export struct public_key_field
 {
+    /// Whether this field carries an ephemeral or static key.
     field_kind kind;
+    /// Wire length in bytes, including the authentication tag when present.
     std::size_t size;
 };
 
@@ -95,12 +132,15 @@ export struct public_key_field
 export class message_layout
 {
 public:
+    /// Whether the local role sends or receives this message.
     message_direction direction;
+    /// Bytes added to the plaintext payload, zero for a clear payload.
     std::size_t payload_overhead{};
 
     /// @return Key fields in wire order, with the authentication tag included where present.
     std::span<public_key_field const> public_key_fields() const& noexcept { return {public_keys_.data(), key_count_}; }
 
+    /// Borrowing requires an lvalue layout.
     std::span<public_key_field const> public_key_fields() const&& = delete ("A field view can dangle when borrowed from a temporary layout");
 
     /// @return Total fields, including the final payload even when it is empty.
@@ -119,6 +159,9 @@ private:
     std::size_t key_count_{};
 };
 
+/// @}
+
+/// @cond INTERNAL
 namespace detail
 {
 template <class P>
@@ -146,11 +189,17 @@ struct handshake_working_state
 };
 }  // namespace detail
 
+/// @endcond
+
+/// @addtogroup potassium_noise_handshake
+/// @{
+
 /// Stable-address backing storage for one handshake.
 export template <class P>
 class handshake_state_type
 {
 public:
+    /// Initialize caller-managed storage for a handshake.
     handshake_state_type() noexcept = default;
 
 private:
@@ -176,10 +225,19 @@ using handshake_state_storage = detail::state_storage<handshake_state_type<P>>;
 export template <class P>
 using inplace_handshake_state = detail::inplace_state<handshake_state_type<P>>;
 
+/// @}
+
 namespace detail
 {
+/// @cond INTERNAL
 struct handshake_factory;
 
+/// @endcond
+
+/// @brief Common interface behind @ref initiator_handshake and @ref responder_handshake.
+/// @details A successful read or write advances the handshake to the next message.
+/// Invalid direction, field lengths, or message size leave the handshake unchanged.
+/// A cryptographic processing failure wipes the written output and closes the handshake.
 template <class P, bool Initiator>
 class handshake
 {
@@ -196,9 +254,12 @@ class handshake
     using work_state = handshake_working_state<P>;
 
 public:
+    /// One-way sender or receiver for the local role, or both directions for an interactive pattern.
     using split_result = std::conditional_t<one_way, std::conditional_t<Initiator, transport_send_result<P>, transport_receive_result<P>>, transport_pair<P>>;
 
+    /// Transfer the current handshake and its state.
     handshake(handshake&&) noexcept = default;
+    /// Wipe the current state and take over the source handshake.
     handshake& operator=(handshake&&) noexcept = default;
 
     /// @return The next message layout, or an empty optional after completion or closure.
@@ -222,35 +283,45 @@ public:
     }
 
     /// @return The peer's preconfigured or successfully received static public key, if known.
+    /// @note Match this key to the intended peer before relying on that identity.
     std::optional<peer_public_key<P>> remote_static() const noexcept
     {
         if (!is_open() || !storage_.get().has_remote_static_) return std::nullopt;
         return storage_.get().remote_static_;
     }
 
-    /// Write one message into exact wire-field spans, in wire order.
-    /// @pre Output spans are disjoint from all inputs and from each other.
+    /// Write one message into the supplied fields or throw.
+    /// @see @ref potassium_noise_write_message "Writing a handshake message"
     void write_message_into(read_bytes payload, std::span<write_bytes const> fields)
     {
         if (auto result = write_message_into(payload, fields, std::nothrow); !result) throw_error(result.error());
     }
 
-    /// Write one message into exact wire-field spans, in wire order.
+    /// Write one handshake message into exact wire-field spans.
+    /// @anchor potassium_noise_write_message
+    /// @param payload Plaintext bytes for the final field.
+    /// @param[out] fields Public-key fields in layout order, then a span of payload size plus payload overhead.
+    /// @return `errc::crypto_failed` for an invalid layout or processing failure.
     /// @pre Output spans are disjoint from all inputs and from each other.
     std::expected<void, errc> write_message_into(read_bytes payload, std::span<write_bytes const> fields, std::nothrow_t const&) noexcept { return process_message<true>(fields, payload); }
 
-    /// Read one message from exact wire-field spans, in wire order.
-    /// @pre The payload output is disjoint from all inputs.
+    /// Read one message from the supplied fields or throw.
+    /// @see @ref potassium_noise_read_message "Reading a handshake message"
     void read_message_into(std::span<read_bytes const> fields, write_bytes payload)
     {
         if (auto result = read_message_into(fields, payload, std::nothrow); !result) throw_error(result.error());
     }
 
-    /// Read one message from exact wire-field spans, in wire order.
+    /// Read one handshake message from exact wire-field spans.
+    /// @anchor potassium_noise_read_message
+    /// @param fields Received public-key fields in layout order, then the complete wire payload field.
+    /// @param[out] payload Destination of wire payload size minus payload overhead.
+    /// @return `errc::crypto_failed` for an invalid layout or processing failure.
     /// @pre The payload output is disjoint from all inputs.
     std::expected<void, errc> read_message_into(std::span<read_bytes const> fields, write_bytes payload, std::nothrow_t const&) noexcept { return process_message<false>(fields, payload); }
 
-    /// Release the permitted transport directions in guarded storage.
+    /// Complete the handshake and return transport directions in guarded storage or throw.
+    /// @see @ref potassium_noise_split_guarded "Splitting with guarded storage"
     split_result split() &&
     {
         auto result = std::move(*this).split(std::nothrow);
@@ -258,7 +329,12 @@ public:
         return std::move(*result);
     }
 
-    /// Acquire all required transport state before transferring the directional keys.
+    /// Complete the handshake and return transport directions in guarded storage.
+    /// @anchor potassium_noise_split_guarded
+    /// @return Local transport directions and the final handshake hash.
+    /// An incomplete or closed handshake yields `errc::crypto_failed`.
+    /// A storage allocation failure yields `errc::allocation_failed`.
+    /// @note The handshake closes only on success. Its wiped storage can still be recovered with close_for_reuse().
     std::expected<split_result, errc> split(std::nothrow_t const&) && noexcept
     try
     {
@@ -277,7 +353,8 @@ public:
         return std::unexpected(errc::allocation_failed);
     }
 
-    /// Release the permitted one-way transport direction in supplied storage.
+    /// Complete a one-way handshake using caller-supplied transport storage or throw.
+    /// @see @ref potassium_noise_split_one_way "Splitting a one-way handshake"
     split_result split(transport_state_storage<P>&& direction) &&
         requires one_way
     {
@@ -286,7 +363,12 @@ public:
         return std::move(*result);
     }
 
-    /// Release the permitted one-way transport direction in supplied storage.
+    /// Complete a one-way handshake using caller-supplied transport storage.
+    /// @anchor potassium_noise_split_one_way
+    /// @param direction Backing state for the initiator's sender or responder's receiver.
+    /// @return The local direction and handshake hash, or `errc::crypto_failed` if
+    /// the handshake is incomplete or closed, or the handle has no storage.
+    /// @note Takes the handle and closes the handshake on success.
     std::expected<split_result, errc> split(transport_state_storage<P>&& direction, std::nothrow_t const&) && noexcept
         requires one_way
     {
@@ -297,8 +379,8 @@ public:
         return result;
     }
 
-    /// Release both transport directions in supplied storage.
-    /// @pre The storage handles reserve distinct backing states.
+    /// Complete an interactive handshake using caller-supplied transport storage or throw.
+    /// @see @ref potassium_noise_split_interactive "Splitting an interactive handshake"
     split_result split(transport_state_storage<P>&& send, transport_state_storage<P>&& receive) &&
         requires(!one_way)
     {
@@ -307,8 +389,13 @@ public:
         return std::move(*result);
     }
 
-    /// Release both transport directions in supplied storage.
-    /// @pre The storage handles reserve distinct backing states.
+    /// Complete an interactive handshake using caller-supplied transport storage.
+    /// @anchor potassium_noise_split_interactive
+    /// @param send Backing state for the local sender.
+    /// @param receive Backing state for the local receiver.
+    /// @return Both local directions and the handshake hash, or `errc::crypto_failed` if
+    /// the handshake is incomplete or closed, either handle has no storage, or the storage aliases.
+    /// @note Takes both handles and closes the handshake on success.
     std::expected<split_result, errc> split(transport_state_storage<P>&& send, transport_state_storage<P>&& receive, std::nothrow_t const&) && noexcept
         requires(!one_way)
     {
@@ -551,6 +638,7 @@ private:
     bool closed_{};
 };
 
+/// @cond INTERNAL
 struct handshake_factory
 {
     template <class P, bool Initiator>
@@ -577,24 +665,37 @@ struct handshake_factory
         return std::unexpected(errc::allocation_failed);
     }
 };
+
+/// @endcond
 }  // namespace detail
 
+/// @addtogroup potassium_noise_handshake
+/// @{
+
 /// Stateful initiating role of a Noise handshake.
+/// @see @ref detail::handshake "Handshake operations"
 export template <class P>
 using initiator_handshake = detail::handshake<P, true>;
 
 /// Stateful responding role of a Noise handshake.
+/// @see @ref detail::handshake "Handshake operations"
 export template <class P>
 using responder_handshake = detail::handshake<P, false>;
 
 /// Initialize an initiator in supplied storage.
+/// @anchor potassium_noise_start_initiator_supplied
+/// @param parameters Keys required by this role and the shared prologue.
+/// @param storage Backing state, transferred only on success.
+/// @pre The storage is disjoint from the supplied parameter views.
+/// @return A handshake or `errc::crypto_failed` if the handle is empty or initialization fails.
 export template <class P>
 std::expected<initiator_handshake<P>, errc> start_initiator(initiator_parameters<P> const& parameters, handshake_state_storage<P>&& storage, std::nothrow_t const&) noexcept
 {
     return detail::handshake_factory::start(parameters, std::move(storage));
 }
 
-/// Initialize an initiator in supplied storage.
+/// Initialize an initiator in supplied storage or throw.
+/// @see @ref potassium_noise_start_initiator_supplied "Supplied storage startup"
 export template <class P>
 initiator_handshake<P> start_initiator(initiator_parameters<P> const& parameters, handshake_state_storage<P>&& storage)
 {
@@ -604,13 +705,17 @@ initiator_handshake<P> start_initiator(initiator_parameters<P> const& parameters
 }
 
 /// Initialize an initiator in guarded storage.
+/// @anchor potassium_noise_start_initiator_guarded
+/// @param parameters Keys required by this role and the shared prologue.
+/// @return A handshake, `errc::allocation_failed` on allocation failure, or `errc::crypto_failed` on initialization failure.
 export template <class P>
 std::expected<initiator_handshake<P>, errc> start_initiator(initiator_parameters<P> const& parameters, std::nothrow_t const&) noexcept
 {
     return detail::handshake_factory::start(parameters);
 }
 
-/// Initialize an initiator in guarded storage.
+/// Initialize an initiator in guarded storage or throw.
+/// @see @ref potassium_noise_start_initiator_guarded "Guarded storage startup"
 export template <class P>
 initiator_handshake<P> start_initiator(initiator_parameters<P> const& parameters)
 {
@@ -620,13 +725,19 @@ initiator_handshake<P> start_initiator(initiator_parameters<P> const& parameters
 }
 
 /// Initialize a responder in supplied storage.
+/// @anchor potassium_noise_start_responder_supplied
+/// @param parameters Keys required by this role and the shared prologue.
+/// @param storage Backing state, transferred only on success.
+/// @pre The storage is disjoint from the supplied parameter views.
+/// @return A handshake or `errc::crypto_failed` if the handle is empty or initialization fails.
 export template <class P>
 std::expected<responder_handshake<P>, errc> start_responder(responder_parameters<P> const& parameters, handshake_state_storage<P>&& storage, std::nothrow_t const&) noexcept
 {
     return detail::handshake_factory::start(parameters, std::move(storage));
 }
 
-/// Initialize a responder in supplied storage.
+/// Initialize a responder in supplied storage or throw.
+/// @see @ref potassium_noise_start_responder_supplied "Supplied storage startup"
 export template <class P>
 responder_handshake<P> start_responder(responder_parameters<P> const& parameters, handshake_state_storage<P>&& storage)
 {
@@ -636,13 +747,17 @@ responder_handshake<P> start_responder(responder_parameters<P> const& parameters
 }
 
 /// Initialize a responder in guarded storage.
+/// @anchor potassium_noise_start_responder_guarded
+/// @param parameters Keys required by this role and the shared prologue.
+/// @return A handshake, `errc::allocation_failed` on allocation failure, or `errc::crypto_failed` on initialization failure.
 export template <class P>
 std::expected<responder_handshake<P>, errc> start_responder(responder_parameters<P> const& parameters, std::nothrow_t const&) noexcept
 {
     return detail::handshake_factory::start(parameters);
 }
 
-/// Initialize a responder in guarded storage.
+/// Initialize a responder in guarded storage or throw.
+/// @see @ref potassium_noise_start_responder_guarded "Guarded storage startup"
 export template <class P>
 responder_handshake<P> start_responder(responder_parameters<P> const& parameters)
 {
@@ -650,4 +765,6 @@ responder_handshake<P> start_responder(responder_parameters<P> const& parameters
     if (!result) throw_error(result.error());
     return std::move(*result);
 }
+
+/// @}
 }  // namespace potassium::contrib::noise

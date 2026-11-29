@@ -12,22 +12,28 @@ export namespace potassium::auth
 {
 /// @struct potassium::auth::hmac_sha256
 /// @brief HMAC using SHA-256.
+/// @ingroup potassium_auth
 struct hmac_sha256;
 /// @struct potassium::auth::hmac_sha512
 /// @brief HMAC using SHA-512.
+/// @ingroup potassium_auth
 struct hmac_sha512;
 /// @struct potassium::auth::hmac_sha512256
 /// @brief HMAC using SHA-512, with its output truncated to 256 bits.
+/// @ingroup potassium_auth
 struct hmac_sha512256;
 
-/// Algorithm used by libsodium's crypto_auth.
+/// @brief Algorithm used by libsodium's crypto_auth.
+/// @ingroup potassium_auth
 using default_algorithm = hmac_sha512256;
 
-/// An HMAC algorithm supported by this module.
+/// @brief An HMAC algorithm supported by this module.
+/// @ingroup potassium_auth
 template <class A>
 concept hmac_algorithm = std::same_as<A, hmac_sha256> || std::same_as<A, hmac_sha512> || std::same_as<A, hmac_sha512256>;
 
-/// Backend stream state and fixed byte sizes for one-shot authentication.
+/// @brief Backend stream state and fixed byte sizes for one-shot authentication.
+/// @ingroup potassium_auth
 template <hmac_algorithm A>
 struct auth_traits
 {
@@ -39,13 +45,16 @@ struct auth_traits
     static constexpr std::size_t tag_size = std::same_as<A, hmac_sha512> ? 64 : 32;
 };
 
-/// One-shot secret key purpose for A.
+/// @struct potassium::auth::hmac_key_tag
+/// @brief One-shot secret key purpose for A.
+/// @ingroup potassium_auth
 template <hmac_algorithm A = default_algorithm>
 struct hmac_key_tag;
 }  // namespace potassium::auth
 
 export namespace potassium
 {
+/// @ingroup potassium_auth
 /// Fixed-size HMAC keys can be generated from uniform random bytes.
 template <auth::hmac_algorithm A>
 struct key_traits<auth::hmac_key_tag<A>>

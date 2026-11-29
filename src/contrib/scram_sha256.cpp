@@ -7,11 +7,27 @@ export import potassium.core;
 import potassium.internal;
 import std;
 
-/// @brief SCRAM-SHA-256 cryptographic operations as specified by RFC 5802 and RFC 7677.
-/// @details Use client_exchange and server_exchange for SASL messages and nonce validation,
-/// or the standalone operations when a protocol layer already performs those tasks.
+/// @defgroup potassium_scram SCRAM-SHA-256
+/// @ingroup potassium_contrib
+/// @brief SCRAM-SHA-256 and SCRAM-SHA-256-PLUS mutual authentication.
+/// @details Implements RFC 5802 and RFC 7677.
+/// Import `potassium.contrib`.
+/// Use the @ref potassium_scram_exchange "exchange API" for the four SASL wire messages.
+/// Use @ref potassium_scram_transcript "transcript operations" when your protocol layer already performs framing,
+/// Base64 decoding, and nonce and channel-binding validation.
+
+/// @brief SCRAM-SHA-256 and SCRAM-SHA-256-PLUS.
+/// @see @ref potassium_scram
 export namespace potassium::contrib::scram_sha256
 {
+/// @defgroup potassium_scram_credentials Credentials
+/// @ingroup potassium_scram
+/// @brief Derive and store enrollment verifiers and client credentials.
+/// @details At enrollment, generate a fresh random salt and save it and the iteration count alongside the verifier bytes.
+/// A verifier encodes StoredKey followed by ServerKey.
+/// Protect cached client credentials like the password and reuse them only for the same password, salt, and iteration count.
+/// @{
+
 /// Size of each SHA-256 key, proof, and signature in bytes.
 inline constexpr std::size_t key_size = 32;
 /// Minimum enrollment iteration count recommended by RFC 7677.
@@ -21,7 +37,10 @@ inline constexpr std::uint32_t recommended_min_iterations = 4096;
 struct client_credentials_tag;
 /// StoredKey followed by ServerKey, both bound to a password, salt, and iteration count.
 struct server_verifier_tag;
+/// @}
+
 /// Expected server signature held until the client finishes an exchange.
+/// @ingroup potassium_scram_exchange
 struct expected_server_signature_tag;
 }  // namespace potassium::contrib::scram_sha256
 
@@ -94,6 +113,9 @@ std::expected<secret_key<server_verifier_tag>, errc> make_server_verifier(std::s
 
 export namespace potassium::contrib::scram_sha256
 {
+/// @addtogroup potassium_scram_credentials
+/// @{
+
 /// Guarded client credentials. Protect them as a password equivalent for the associated salt and iteration count.
 using client_credentials = secret_key<client_credentials_tag>;
 /// Client credentials stored inline and wiped on destruction.
@@ -112,12 +134,19 @@ using server_verifier_ref = key_ref<server_verifier_tag>;
 /// Writable destination for a server verifier.
 using server_verifier_out = key_out<server_verifier_tag>;
 
-/// The three exact wire fragments that SCRAM authenticates, joined internally with commas.
+/// @}
+
+/// @brief The three exact wire fragments that SCRAM authenticates, joined internally with commas.
+/// @ingroup potassium_scram_transcript
 class auth_message
 {
     std::array<std::span<std::byte const>, 3> fragments_;
 
 public:
+    /// Borrow the three fragments for the current exchange.
+    /// @param client_first_bare The client-first message with the GS2 header removed.
+    /// @param server_first The complete server-first message.
+    /// @param client_final_without_proof The client-final message excluding the comma and `p` attribute.
     /// @pre The fragments remain valid and unchanged through every use of this view.
     /// @pre The caller validates the messages for the current exchange, including the nonce and channel binding.
     /// @pre The caller handles SASLprep of identities as specified by RFC 5802.
@@ -131,7 +160,8 @@ public:
     [[nodiscard]] std::array<std::span<std::byte const>, 3> fragments() const noexcept { return fragments_; }
 };
 
-/// Client proof to encode as the client-final message's p attribute.
+/// @brief Client proof to encode as the client-final message's p attribute.
+/// @ingroup potassium_scram_transcript
 struct client_proof
 {
     /// Proof bytes in wire order.
@@ -144,7 +174,8 @@ struct client_proof
     auto bytes() const&& = delete;
 };
 
-/// Server signature to encode as the server-final message's v attribute.
+/// @brief Server signature to encode as the server-final message's v attribute.
+/// @ingroup potassium_scram_transcript
 struct server_signature
 {
     /// Signature bytes in wire order.
@@ -157,7 +188,16 @@ struct server_signature
     auto bytes() const&& = delete;
 };
 
-/// Derive reusable client credentials into caller storage. A zero iteration count fails.
+/// @addtogroup potassium_scram_credentials
+/// @{
+
+/// Derive reusable client credentials into caller storage.
+/// @anchor potassium_scram_client_derivation
+/// @param password UTF-8 password convertible without throwing to a string or UTF-8 string view.
+/// @param salt Raw salt bytes from the server-first message.
+/// @param iterations Iteration count from the server-first message.
+/// @param[out] out Destination for ClientKey followed by ServerKey.
+/// @return `errc::crypto_failed` if the iteration count is zero.
 /// @pre Password is UTF-8 prepared with SASLprep as a stored string, or is unchanged by that preparation.
 /// @pre The caller accepts the salt and iteration count for this account and exchange.
 /// @pre Output is disjoint from the password and salt.
@@ -172,7 +212,7 @@ template <detail::text Password>
 }
 
 /// Derive client credentials into caller storage or throw.
-/// @see derive_client_credentials_into
+/// @see @ref potassium_scram_client_derivation "Client credential derivation"
 template <detail::text Password>
 void derive_client_credentials_into(Password const& password, std::span<std::byte const> salt, std::uint32_t iterations, client_credentials_out out)
 {
@@ -180,7 +220,8 @@ void derive_client_credentials_into(Password const& password, std::span<std::byt
 }
 
 /// Derive reusable client credentials in guarded storage.
-/// @see derive_client_credentials_into
+/// @return Credentials, `errc::crypto_failed` for a zero iteration count, or `errc::allocation_failed` if storage allocation fails.
+/// @see @ref potassium_scram_client_derivation "Client credential derivation"
 template <detail::text Password>
 [[nodiscard]] std::expected<client_credentials, errc> derive_client_credentials(Password const& password, std::span<std::byte const> salt, std::uint32_t iterations, std::nothrow_t) noexcept
 {
@@ -188,7 +229,7 @@ template <detail::text Password>
 }
 
 /// Derive reusable client credentials in guarded storage or throw.
-/// @see derive_client_credentials_into
+/// @see @ref potassium_scram_client_derivation "Client credential derivation"
 template <detail::text Password>
 [[nodiscard]] client_credentials derive_client_credentials(Password const& password, std::span<std::byte const> salt, std::uint32_t iterations)
 {
@@ -200,12 +241,19 @@ template <detail::text Password>
 void make_server_verifier_into(client_credentials_ref credentials, server_verifier_out out) noexcept;
 
 /// Create a guarded server verifier from existing client credentials.
+/// @return Verifier or `errc::allocation_failed` if storage allocation fails.
 [[nodiscard]] std::expected<server_verifier, errc> make_server_verifier(client_credentials_ref credentials, std::nothrow_t) noexcept;
 
 /// Create a guarded server verifier from existing client credentials or throw.
 [[nodiscard]] server_verifier make_server_verifier(client_credentials_ref credentials);
 
-/// Derive a server verifier into caller storage. A zero iteration count fails.
+/// Derive a server verifier into caller storage.
+/// @anchor potassium_scram_verifier_derivation
+/// @param password UTF-8 password convertible without throwing to a string or UTF-8 string view.
+/// @param salt Raw salt bytes to store alongside the verifier.
+/// @param iterations Iteration count to store alongside the verifier.
+/// @param[out] out Destination for StoredKey followed by ServerKey.
+/// @return `errc::crypto_failed` if the iteration count is zero.
 /// @pre Password is UTF-8 prepared with SASLprep as a stored string, or is unchanged by that preparation.
 /// @pre For new enrollment, supply a freshly generated random salt and an iteration count meeting local policy.
 /// @pre Output is disjoint from the password and salt.
@@ -216,7 +264,7 @@ template <detail::text Password>
 }
 
 /// Derive a server verifier into caller storage or throw.
-/// @see make_server_verifier_into
+/// @see @ref potassium_scram_verifier_derivation "Verifier derivation from a password"
 template <detail::text Password>
 void make_server_verifier_into(Password const& password, std::span<std::byte const> salt, std::uint32_t iterations, server_verifier_out out)
 {
@@ -224,7 +272,8 @@ void make_server_verifier_into(Password const& password, std::span<std::byte con
 }
 
 /// Derive a server verifier in guarded storage.
-/// @see make_server_verifier_into
+/// @return Verifier, `errc::crypto_failed` for a zero iteration count, or `errc::allocation_failed` if storage allocation fails.
+/// @see @ref potassium_scram_verifier_derivation "Verifier derivation from a password"
 template <detail::text Password>
 [[nodiscard]] std::expected<server_verifier, errc> make_server_verifier(Password const& password, std::span<std::byte const> salt, std::uint32_t iterations, std::nothrow_t) noexcept
 {
@@ -232,32 +281,66 @@ template <detail::text Password>
 }
 
 /// Derive a server verifier in guarded storage or throw.
-/// @see make_server_verifier_into
+/// @see @ref potassium_scram_verifier_derivation "Verifier derivation from a password"
 template <detail::text Password>
 [[nodiscard]] server_verifier make_server_verifier(Password const& password, std::span<std::byte const> salt, std::uint32_t iterations)
 {
     return internal::unwrap(make_server_verifier(password, salt, iterations, std::nothrow));
 }
 
+/// @}
+
+/// @defgroup potassium_scram_transcript Transcript proofs
+/// @ingroup potassium_scram
+/// @brief Compute and verify SCRAM proofs for an existing protocol exchange.
+/// @details Pass the exact wire fragments through @ref auth_message.
+/// @{
+
 /// Create a proof bound to the transcript.
 /// @pre Credentials correspond to the salt and iteration count in the server-first message.
 [[nodiscard]] client_proof make_client_proof(client_credentials_ref credentials, auth_message transcript) noexcept;
 
 /// Verify a proof in constant time and return the signature only after successful authentication.
+/// @anchor potassium_scram_verify_client
+/// @param verifier Saved verifier for the account.
+/// @param transcript Exact wire fragments bound to this exchange.
+/// @param proof Decoded bytes of the client's proof attribute.
+/// @return Server signature or `errc::crypto_failed` if the proof is invalid.
 /// @pre The verifier corresponds to the account, salt, and iteration count in the exchange.
 [[nodiscard]] std::expected<server_signature, errc> authenticate_client(server_verifier_ref verifier, auth_message transcript, std::span<std::byte const, key_size> proof, std::nothrow_t) noexcept;
 
 /// Verify a proof and return the server signature or throw on authentication failure.
-/// @see authenticate_client
+/// @see @ref potassium_scram_verify_client "Proof verification"
 [[nodiscard]] server_signature authenticate_client(server_verifier_ref verifier, auth_message transcript, std::span<std::byte const, key_size> proof);
 
 /// Verify a server signature in constant time.
+/// @anchor potassium_scram_verify_server
+/// @param credentials Derived client credentials.
+/// @param transcript Exact wire fragments bound to this exchange.
+/// @param signature Decoded bytes of the server's verifier attribute.
+/// @return `errc::crypto_failed` if the signature is invalid.
 /// @pre Use the same credentials and transcript used to generate the client proof.
 [[nodiscard]] std::expected<void, errc> authenticate_server(client_credentials_ref credentials, auth_message transcript, std::span<std::byte const, key_size> signature, std::nothrow_t) noexcept;
 
 /// Verify a server signature or throw on authentication failure.
-/// @see authenticate_server
+/// @see @ref potassium_scram_verify_server "Signature verification"
 void authenticate_server(client_credentials_ref credentials, auth_message transcript, std::span<std::byte const, key_size> signature);
+
+/// @}
+
+/// @defgroup potassium_scram_exchange SASL exchanges
+/// @ingroup potassium_scram
+/// @brief Create and validate the four SCRAM wire messages.
+/// @details Exchange the raw SCRAM message bytes in order through your SASL transport.
+/// Use @ref client_exchange for the client and @ref server_exchange for the server.
+/// On the server, use the client-first username to select a verifier.
+/// The username is authenticated only when the server's finish operation succeeds.
+/// On the client, accept the server only after its finish operation succeeds.
+///
+/// For PLUS negotiation, supply the mechanism advertisement and channel binding through
+/// @ref client_negotiation and @ref server_negotiation.
+/// Text arguments accept values convertible without throwing to `std::string_view` or `std::u8string_view`.
+/// @{
 
 /// Inclusive bounds applied by a client before password derivation.
 struct iteration_policy
@@ -317,7 +400,7 @@ struct mechanism_offer
     bool sha256_plus = false;
 };
 
-/// Borrowed channel-binding data supplied by the transport.
+/// @brief Borrowed channel-binding data supplied by the transport.
 /// @pre The data was obtained independently from the secure channel for this exchange.
 /// @pre Both ranges remain valid throughout the call that initiates the exchange.
 struct channel_binding
@@ -335,7 +418,7 @@ struct client_negotiation
     mechanism_offer offered;
     /// The client's binding for the current secure channel, if available.
     std::optional<channel_binding> binding;
-    /// Require SCRAM-SHA-256-PLUS to be available.
+    /// Fail unless SCRAM-SHA-256-PLUS can be selected for this connection.
     bool require_channel_binding = false;
 };
 
@@ -364,9 +447,11 @@ using client_exchange_storage = key_buffer_storage<expected_server_signature_tag
 /// Writable view of caller-owned storage for the client's expected server signature.
 using client_exchange_out = key_out<expected_server_signature_tag>;
 
-/// Client-side SCRAM-SHA-256 or SCRAM-SHA-256-PLUS exchange using the authentication identity for authorization.
+/// @brief Client-side SCRAM-SHA-256 or SCRAM-SHA-256-PLUS exchange using the authentication identity for authorization.
 /// @details Call start(), respond(), then finish(). Any failed or out-of-order operation closes the exchange.
 /// A successful finish() also closes it. Call reset() before using it again.
+/// Fallible operations report `errc::crypto_failed` for protocol errors and `errc::allocation_failed`
+/// when an operation needs to allocate a wire message or supporting data.
 class client_exchange
 {
     enum class phase
@@ -403,7 +488,10 @@ public:
     /// Abandon any exchange and retain its storage for a fresh nonce and exchange.
     void reset() noexcept;
 
-    /// Create the client-first wire message for a client without channel binding.
+    /// Create the client-first wire message for SCRAM-SHA-256 without channel binding.
+    /// @anchor potassium_scram_start_plain
+    /// @param username Authentication identity to send to the server.
+    /// @return Raw wire message to send with the SCRAM-SHA-256 mechanism.
     /// @pre The username is UTF-8 prepared with SASLprep as a query string, or is unchanged by that preparation.
     template <detail::text Username>
     [[nodiscard]] std::expected<std::string, errc> start(Username const& username, std::nothrow_t) noexcept
@@ -412,7 +500,7 @@ public:
     }
 
     /// Create the client-first wire message or throw.
-    /// @see start
+    /// @see @ref potassium_scram_start_plain "Starting without channel binding"
     template <detail::text Username>
     [[nodiscard]] std::string start(Username const& username)
     {
@@ -420,6 +508,12 @@ public:
     }
 
     /// Select a mechanism and create its client-first wire message.
+    /// @anchor potassium_scram_start_negotiated
+    /// @param username Authentication identity to send to the server.
+    /// @param negotiation Peer advertisement and local binding for this connection.
+    /// @return Selected mechanism for the SASL transport and raw wire message to send.
+    /// @details Selects PLUS when offered and local binding is available.
+    /// If PLUS is required or plain SCRAM-SHA-256 is unavailable, the exchange fails when PLUS cannot be used.
     /// @pre The username is UTF-8 prepared with SASLprep as a query string, or is unchanged by that preparation.
     template <detail::text Username>
     [[nodiscard]] std::expected<client_first_message, errc> start(Username const& username, client_negotiation negotiation, std::nothrow_t) noexcept
@@ -428,6 +522,7 @@ public:
     }
 
     /// Select a mechanism and create its client-first wire message or throw.
+    /// @see @ref potassium_scram_start_negotiated "Starting with mechanism negotiation"
     template <detail::text Username>
     [[nodiscard]] client_first_message start(Username const& username, client_negotiation negotiation)
     {
@@ -435,6 +530,10 @@ public:
     }
 
     /// Validate the server-first wire message and create the client-final wire message.
+    /// @anchor potassium_scram_respond_password
+    /// @param server_first Complete wire message received from the server.
+    /// @param password Prepared password for this exchange.
+    /// @return Raw client-final message, including the proof, to send to the server.
     /// @pre The password is UTF-8 prepared with SASLprep as a stored string, or is unchanged by that preparation.
     template <detail::text Message, detail::text Password>
     [[nodiscard]] std::expected<std::string, errc> respond(Message const& server_first, Password const& password, std::nothrow_t) noexcept
@@ -443,7 +542,7 @@ public:
     }
 
     /// Create the client-final wire message from a password or throw.
-    /// @see respond
+    /// @see @ref potassium_scram_respond_password "Responding with a password"
     template <detail::text Message, detail::text Password>
     [[nodiscard]] std::string respond(Message const& server_first, Password const& password)
     {
@@ -451,6 +550,10 @@ public:
     }
 
     /// Create the client-final wire message with cached keys after checking the salt and iteration count.
+    /// @anchor potassium_scram_respond_cached
+    /// @param server_first Complete wire message received from the server.
+    /// @param cached Derived keys and the salt and iteration count they are valid for.
+    /// @return Raw client-final message, including the proof, to send to the server.
     /// @pre The cached keys belong to the intended service and authentication identity.
     template <detail::text Message>
     [[nodiscard]] std::expected<std::string, errc> respond(Message const& server_first, cached_client_credentials cached, std::nothrow_t) noexcept
@@ -459,7 +562,7 @@ public:
     }
 
     /// Create the client-final wire message from cached keys or throw.
-    /// @see respond
+    /// @see @ref potassium_scram_respond_cached "Responding with cached credentials"
     template <detail::text Message>
     [[nodiscard]] std::string respond(Message const& server_first, cached_client_credentials cached)
     {
@@ -467,6 +570,8 @@ public:
     }
 
     /// Authenticate the server-final wire message and close the exchange.
+    /// @param server_final Complete wire message received from the server.
+    /// @return Success only if the server's signature matches the expected signature.
     template <detail::text Message>
     [[nodiscard]] std::expected<void, errc> finish(Message const& server_final, std::nothrow_t) noexcept
     {
@@ -481,9 +586,11 @@ public:
     }
 };
 
-/// Server-side SCRAM-SHA-256 or SCRAM-SHA-256-PLUS exchange using the authentication identity for authorization.
+/// @brief Server-side SCRAM-SHA-256 or SCRAM-SHA-256-PLUS exchange using the authentication identity for authorization.
 /// @details Call receive_client_first(), challenge(), then finish(). Any failed or out-of-order operation closes the exchange.
 /// A successful finish() also closes it. Call reset() before using it again.
+/// Fallible operations report `errc::crypto_failed` for protocol errors and `errc::allocation_failed`
+/// if allocation fails.
 class server_exchange
 {
     enum class phase
@@ -519,7 +626,10 @@ public:
     /// Abandon any exchange and retain its storage for a fresh nonce and exchange.
     void reset() noexcept;
 
-    /// Validate the client-first wire message and return the unescaped username for account lookup.
+    /// Validate the client-first wire message for SCRAM-SHA-256 without channel binding.
+    /// @anchor potassium_scram_receive_plain
+    /// @param client_first Complete wire message received from the client.
+    /// @return Unescaped, unauthenticated username for account lookup.
     /// @pre The caller uses SASLprep-aware account lookup as specified by RFC 5802.
     /// @pre The server lacks channel-binding support on this connection.
     template <detail::text Message>
@@ -529,14 +639,18 @@ public:
     }
 
     /// Parse the client-first wire message or throw.
-    /// @see receive_client_first
+    /// @see @ref potassium_scram_receive_plain "Receiving without channel binding"
     template <detail::text Message>
     [[nodiscard]] std::string receive_client_first(Message const& client_first)
     {
         return internal::unwrap(receive_client_first(client_first, std::nothrow));
     }
 
-    /// Verify the client GS2 header against the negotiated mechanism and return the unescaped username.
+    /// Verify the client GS2 header against the negotiated mechanism.
+    /// @anchor potassium_scram_receive_negotiated
+    /// @param client_first Complete wire message received from the client.
+    /// @param negotiation Selected mechanism, original advertisement, and local binding for this connection.
+    /// @return Unescaped, unauthenticated username for account lookup.
     /// @pre The caller uses SASLprep-aware account lookup as specified by RFC 5802.
     template <detail::text Message>
     [[nodiscard]] std::expected<std::string, errc> receive_client_first(Message const& client_first, server_negotiation negotiation, std::nothrow_t) noexcept
@@ -545,6 +659,7 @@ public:
     }
 
     /// Verify the GS2 header and parse the client-first wire message or throw.
+    /// @see @ref potassium_scram_receive_negotiated "Receiving with mechanism negotiation"
     template <detail::text Message>
     [[nodiscard]] std::string receive_client_first(Message const& client_first, server_negotiation negotiation)
     {
@@ -552,15 +667,22 @@ public:
     }
 
     /// Bind the account's verifier and generate the server-first wire message.
+    /// @anchor potassium_scram_challenge
+    /// @param account Verifier selected using the username returned by receive_client_first().
+    /// @param salt Raw enrollment salt, from 1 byte through @ref max_salt_size.
+    /// @param iterations Nonzero enrollment iteration count.
+    /// @return Raw server-first message to send to the client.
     /// @pre The verifier, salt, and iteration count are from the selected account or its synthetic record.
     /// @pre The verifier and salt are disjoint from the exchange's confidential storage.
     [[nodiscard]] std::expected<std::string, errc> challenge(server_verifier_ref account, std::span<std::byte const> salt, std::uint32_t iterations, std::nothrow_t) noexcept;
 
     /// Create the server-first wire message or throw.
-    /// @see challenge
+    /// @see @ref potassium_scram_challenge "Creating the server challenge"
     [[nodiscard]] std::string challenge(server_verifier_ref account, std::span<std::byte const> salt, std::uint32_t iterations);
 
-    /// Authenticate the client-final wire message and return a server-final wire message on success.
+    /// Authenticate the client-final wire message and close the exchange.
+    /// @param client_final Complete wire message received from the client.
+    /// @return Raw server-final message to send after the client's proof has been verified.
     template <detail::text Message>
     [[nodiscard]] std::expected<std::string, errc> finish(Message const& client_final, std::nothrow_t) noexcept
     {
@@ -574,6 +696,8 @@ public:
         return internal::unwrap(finish(client_final, std::nothrow));
     }
 };
+
+/// @}
 }  // namespace potassium::contrib::scram_sha256
 
 /// @cond INTERNAL

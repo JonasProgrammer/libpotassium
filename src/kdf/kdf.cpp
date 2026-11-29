@@ -2,27 +2,45 @@
 // SPDX-License-Identifier: BSL-1.0
 
 /// @brief HMAC-based extract-and-expand key derivation.
+/// @see potassium_kdf
 export module potassium.kdf;
 
 export import potassium.core;
 import std;
 
+/// @defgroup potassium_kdf HKDF key derivation
+/// @brief Extract a pseudorandom key and expand it into application-specific keying material.
+///
+/// Import @c potassium.kdf.
+/// Choose @ref potassium::kdf::hkdf_sha256 or @ref potassium::kdf::hkdf_sha512 for
+/// both stages and use the corresponding @ref potassium::kdf::prk_tag for intermediate storage.
+
+/// @brief HMAC-based extract-and-expand key derivation.
+/// @see potassium_kdf
 export namespace potassium::kdf
 {
-/// HKDF with HMAC-SHA-256.
+/// @struct potassium::kdf::hkdf_sha256
+/// @brief HKDF with HMAC-SHA-256.
+/// @ingroup potassium_kdf
 struct hkdf_sha256;
-/// HKDF with HMAC-SHA-512.
+/// @struct potassium::kdf::hkdf_sha512
+/// @brief HKDF with HMAC-SHA-512.
+/// @ingroup potassium_kdf
 struct hkdf_sha512;
 
-/// A supported HKDF algorithm.
+/// @brief A supported HKDF algorithm.
+/// @ingroup potassium_kdf
 template <class A>
 concept hkdf_algorithm = std::same_as<A, hkdf_sha256> || std::same_as<A, hkdf_sha512>;
 
-/// Pseudorandom key purpose for an HKDF algorithm.
+/// @struct potassium::kdf::prk_tag
+/// @brief Pseudorandom key purpose for an HKDF algorithm.
+/// @ingroup potassium_kdf
 template <hkdf_algorithm A>
 struct prk_tag;
 
-/// Dimensions for an HKDF algorithm.
+/// @brief Dimensions for an HKDF algorithm.
+/// @ingroup potassium_kdf
 template <hkdf_algorithm A>
 struct hkdf_traits
 {
@@ -35,23 +53,35 @@ struct hkdf_traits
 
 export namespace potassium
 {
+/// @ingroup potassium_kdf
 /// Storage extent for extracted pseudorandom key material.
 template <kdf::hkdf_algorithm A>
 struct key_traits<kdf::prk_tag<A>>
 {
+    /// Required key length in bytes for HKDF algorithm A.
     static constexpr std::size_t size = kdf::hkdf_traits<A>::prk_size;
 };
 }  // namespace potassium
 
 export namespace potassium::kdf
 {
-/// Extract a pseudorandom key from input keying material using RFC 5869 HKDF.
+/// @brief Extract a pseudorandom key from input keying material using RFC 5869 HKDF.
+/// @param salt Optional HKDF salt. An empty span selects the RFC 5869 default salt.
+/// @param input Input keying material.
+/// @param[out] out Destination for the pseudorandom key.
 /// @pre The destination is disjoint from salt and input keying material.
-/// @note An empty salt selects the RFC 5869 default salt.
+/// @return Success, or errc::crypto_failed after wiping the destination.
+/// @ingroup potassium_kdf
 template <hkdf_algorithm A>
 std::expected<void, errc> extract_into(std::span<std::byte const> salt, std::span<std::byte const> input, key_out<prk_tag<A>> out, std::nothrow_t const&) noexcept;
 
-/// @overload
+/// @brief Extract a pseudorandom key from input keying material using RFC 5869 HKDF.
+/// @param salt Optional HKDF salt. An empty span selects the RFC 5869 default salt.
+/// @param input Input keying material.
+/// @param[out] out Destination for the pseudorandom key.
+/// @pre The destination is disjoint from salt and input keying material.
+/// @throws crypto_error If extraction fails. The destination is wiped.
+/// @ingroup potassium_kdf
 template <hkdf_algorithm A>
 void extract_into(std::span<std::byte const> salt, std::span<std::byte const> input, key_out<prk_tag<A>> out)
 {
@@ -59,23 +89,34 @@ void extract_into(std::span<std::byte const> salt, std::span<std::byte const> in
     if (!result) throw_error(result.error());
 }
 
-/// Expand the pseudorandom key into a caller-selected amount of keying material.
-/// @param info RFC 5869 context and application-specific information, which may be empty.
-/// @note Info deliberately uses char as an exception to the std::byte-first API, matching libsodium's HKDF context parameter.
-/// Both views pass the full sequence of octets, including any embedded zeros.
+/// @brief Expand the pseudorandom key into a caller-selected amount of keying material.
+/// @param prk Pseudorandom key from the matching extract stage.
+/// @param info Optional application-specific context. Every byte is used, including embedded zeros.
+/// @param[out] out Destination whose length determines the amount of derived keying material.
 /// @pre The destination is disjoint from the pseudorandom key and info.
-/// @note An output length beyond hkdf_traits<A>::output_size_max returns errc::crypto_failed without modifying output.
+/// @return Success, or errc::crypto_failed. If the requested length exceeds @c hkdf_traits<A>::output_size_max,
+/// the destination is untouched. A backend failure wipes it.
+/// @ingroup potassium_kdf
 template <hkdf_algorithm A>
 std::expected<void, errc> expand_into(key_ref<prk_tag<A>> prk, std::span<char const> info, std::span<std::byte> out, std::nothrow_t const&) noexcept;
 
-/// @overload
+/// @brief Expand a pseudorandom key with a string view as the context.
+/// @copydetails expand_into(key_ref<prk_tag<A>>, std::span<char const>, std::span<std::byte>, std::nothrow_t const&)
+/// @ingroup potassium_kdf
 template <hkdf_algorithm A>
 std::expected<void, errc> expand_into(key_ref<prk_tag<A>> prk, std::string_view info, std::span<std::byte> out, std::nothrow_t const&) noexcept
 {
     return expand_into<A>(prk, std::span{info}, out, std::nothrow);
 }
 
-/// @overload
+/// @brief Expand the pseudorandom key into a caller-selected amount of keying material.
+/// @param prk Pseudorandom key from the matching extract stage.
+/// @param info Optional application-specific context. Every byte is used, including embedded zeros.
+/// @param[out] out Destination whose length determines the amount of derived keying material.
+/// @pre The destination is disjoint from the pseudorandom key and info.
+/// @throws crypto_error If the requested length exceeds @c hkdf_traits<A>::output_size_max or the backend fails.
+/// The destination is untouched for an oversized request and wiped on backend failure.
+/// @ingroup potassium_kdf
 template <hkdf_algorithm A>
 void expand_into(key_ref<prk_tag<A>> prk, std::span<char const> info, std::span<std::byte> out)
 {
@@ -83,7 +124,9 @@ void expand_into(key_ref<prk_tag<A>> prk, std::span<char const> info, std::span<
     if (!result) throw_error(result.error());
 }
 
-/// @overload
+/// @brief Expand a pseudorandom key with a string view as the context.
+/// @copydetails expand_into(key_ref<prk_tag<A>>, std::span<char const>, std::span<std::byte>)
+/// @ingroup potassium_kdf
 template <hkdf_algorithm A>
 void expand_into(key_ref<prk_tag<A>> prk, std::string_view info, std::span<std::byte> out)
 {

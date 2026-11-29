@@ -45,11 +45,11 @@ std::expected<void, errc> extract_into(std::span<std::byte const> salt, std::spa
 }
 
 template <hkdf_algorithm A>
-std::expected<void, errc> expand_into(key_ref<prk_tag<A>> prk, std::span<char const> info, std::span<std::byte> out, std::nothrow_t const&) noexcept
+std::expected<void, errc> expand_into(key_ref<prk_tag<A>> prk, std::string_view info, std::span<std::byte> out, std::nothrow_t const&) noexcept
 {
     if (out.size() > hkdf_traits<A>::output_size_max) return std::unexpected(errc::crypto_failed);
     assert(disjoint_bytes(out, prk.bytes()));
-    assert(disjoint_bytes(out, std::as_bytes(info)));
+    assert(disjoint_bytes(out, std::as_bytes(std::span{info})));
     if (out.empty()) return {};
 
     char const* context = info.empty() ? "" : info.data();
@@ -63,6 +63,6 @@ std::expected<void, errc> expand_into(key_ref<prk_tag<A>> prk, std::span<char co
 
 template std::expected<void, errc> extract_into<hkdf_sha256>(std::span<std::byte const>, std::span<std::byte const>, key_out<prk_tag<hkdf_sha256>>, std::nothrow_t const&) noexcept;
 template std::expected<void, errc> extract_into<hkdf_sha512>(std::span<std::byte const>, std::span<std::byte const>, key_out<prk_tag<hkdf_sha512>>, std::nothrow_t const&) noexcept;
-template std::expected<void, errc> expand_into<hkdf_sha256>(key_ref<prk_tag<hkdf_sha256>>, std::span<char const>, std::span<std::byte>, std::nothrow_t const&) noexcept;
-template std::expected<void, errc> expand_into<hkdf_sha512>(key_ref<prk_tag<hkdf_sha512>>, std::span<char const>, std::span<std::byte>, std::nothrow_t const&) noexcept;
+template std::expected<void, errc> expand_into<hkdf_sha256>(key_ref<prk_tag<hkdf_sha256>>, std::string_view, std::span<std::byte>, std::nothrow_t const&) noexcept;
+template std::expected<void, errc> expand_into<hkdf_sha512>(key_ref<prk_tag<hkdf_sha512>>, std::string_view, std::span<std::byte>, std::nothrow_t const&) noexcept;
 }  // namespace potassium::kdf

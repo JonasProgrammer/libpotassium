@@ -73,6 +73,36 @@ TEST_CASE("HKDF-SHA-256 matches RFC 5869 with explicit salt and info", "[kdf][in
     REQUIRE(kdf::expand_into<algorithm>(prk, info, output, std::nothrow).has_value());
     CHECK(output == expected_output);
 
+    SECTION("String literals select text and sized character buffers preserve embedded zeros")
+    {
+        constexpr char literal[] = "\xf0\xf1\xf2\xf3\xf4\xf5\xf6\xf7\xf8\xf9";
+        output.fill(std::byte{});
+        kdf::expand_into<algorithm>(prk, literal, output);
+        CHECK(output == expected_output);
+        output.fill(std::byte{});
+        REQUIRE(kdf::expand_into<algorithm>(prk, literal, output, std::nothrow).has_value());
+        CHECK(output == expected_output);
+
+        std::array<std::byte, expected_output.size()> reference;
+        kdf::expand_into<algorithm>(prk, "a\0b"sv, reference);
+        constexpr auto binary_info = std::array{'a', '\0', 'b'};
+        REQUIRE(kdf::expand_into<algorithm>(prk, std::span{binary_info}, output, std::nothrow).has_value());
+        CHECK(output == reference);
+        kdf::expand_into<algorithm>(prk, "a\0b", output);
+        CHECK(output != reference);
+    }
+
+    SECTION("Context can be omitted in either error interface")
+    {
+        std::array<std::byte, expected_output.size()> reference;
+        REQUIRE(kdf::expand_into<algorithm>(prk, {}, reference, std::nothrow).has_value());
+        kdf::expand_into<algorithm>(prk, output);
+        CHECK(output == reference);
+        output.fill(std::byte{});
+        REQUIRE(kdf::expand_into<algorithm>(prk, output, std::nothrow).has_value());
+        CHECK(output == reference);
+    }
+
     SECTION("Expanding past the maximum preserves the caller's destination")
     {
         std::array<std::byte, kdf::hkdf_traits<algorithm>::output_size_max + 1> oversized;
@@ -81,6 +111,8 @@ TEST_CASE("HKDF-SHA-256 matches RFC 5869 with explicit salt and info", "[kdf][in
         oversized.fill(std::byte{0xa5});
         CHECK(kdf::expand_into<algorithm>(prk, info, oversized, std::nothrow) == std::unexpected(errc::crypto_failed));
         CHECK_THROWS_AS(kdf::expand_into<algorithm>(prk, info, oversized), crypto_error);
+        CHECK(kdf::expand_into<algorithm>(prk, oversized, std::nothrow) == std::unexpected(errc::crypto_failed));
+        CHECK_THROWS_AS(kdf::expand_into<algorithm>(prk, oversized), crypto_error);
         CHECK(std::ranges::all_of(oversized, [](std::byte value) { return value == std::byte{0xa5}; }));
     }
 }

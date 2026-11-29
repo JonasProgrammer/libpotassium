@@ -90,47 +90,70 @@ void extract_into(std::span<std::byte const> salt, std::span<std::byte const> in
 }
 
 /// @brief Expand the pseudorandom key into a caller-selected amount of keying material.
+/// @anchor potassium_hkdf_expand
 /// @param prk Pseudorandom key from the matching extract stage.
-/// @param info Optional application-specific context. Every byte is used, including embedded zeros.
+/// @param info Optional application-specific context. Pass a sized view to include embedded zeros in text.
 /// @param[out] out Destination whose length determines the amount of derived keying material.
 /// @pre The destination is disjoint from the pseudorandom key and info.
 /// @return Success, or errc::crypto_failed. If the requested length exceeds @c hkdf_traits<A>::output_size_max,
 /// the destination is untouched. A backend failure wipes it.
 /// @ingroup potassium_kdf
 template <hkdf_algorithm A>
-std::expected<void, errc> expand_into(key_ref<prk_tag<A>> prk, std::span<char const> info, std::span<std::byte> out, std::nothrow_t const&) noexcept;
+std::expected<void, errc> expand_into(key_ref<prk_tag<A>> prk, std::string_view info, std::span<std::byte> out, std::nothrow_t const&) noexcept;
 
-/// @brief Expand a pseudorandom key with a string view as the context.
-/// @copydetails expand_into(key_ref<prk_tag<A>>, std::span<char const>, std::span<std::byte>, std::nothrow_t const&)
+/// @brief Expand a pseudorandom key with a sized character buffer as the context.
+/// @see @ref potassium_hkdf_expand "Expansion with context"
+/// @ingroup potassium_kdf
+template <hkdf_algorithm A, class Info>
+    requires std::is_nothrow_convertible_v<Info&&, std::span<char const>> && (!std::convertible_to<Info &&, std::string_view>)
+std::expected<void, errc> expand_into(key_ref<prk_tag<A>> prk, Info&& info, std::span<std::byte> out, std::nothrow_t const&) noexcept
+{
+    std::span<char const> chars = std::forward<Info>(info);
+    return expand_into<A>(prk, std::string_view{chars.data(), chars.size()}, out, std::nothrow);
+}
+
+/// @brief Expand a pseudorandom key with empty context.
+/// @see @ref potassium_hkdf_expand "Expansion with context"
 /// @ingroup potassium_kdf
 template <hkdf_algorithm A>
-std::expected<void, errc> expand_into(key_ref<prk_tag<A>> prk, std::string_view info, std::span<std::byte> out, std::nothrow_t const&) noexcept
+std::expected<void, errc> expand_into(key_ref<prk_tag<A>> prk, std::span<std::byte> out, std::nothrow_t const&) noexcept
 {
-    return expand_into<A>(prk, std::span{info}, out, std::nothrow);
+    return expand_into<A>(prk, std::string_view{}, out, std::nothrow);
 }
 
 /// @brief Expand the pseudorandom key into a caller-selected amount of keying material.
 /// @param prk Pseudorandom key from the matching extract stage.
-/// @param info Optional application-specific context. Every byte is used, including embedded zeros.
+/// @param info Optional application-specific context. Pass a sized view to include embedded zeros in text.
 /// @param[out] out Destination whose length determines the amount of derived keying material.
 /// @pre The destination is disjoint from the pseudorandom key and info.
 /// @throws crypto_error If the requested length exceeds @c hkdf_traits<A>::output_size_max or the backend fails.
 /// The destination is untouched for an oversized request and wiped on backend failure.
 /// @ingroup potassium_kdf
 template <hkdf_algorithm A>
-void expand_into(key_ref<prk_tag<A>> prk, std::span<char const> info, std::span<std::byte> out)
+void expand_into(key_ref<prk_tag<A>> prk, std::string_view info, std::span<std::byte> out)
 {
     auto result = expand_into<A>(prk, info, out, std::nothrow);
     if (!result) throw_error(result.error());
 }
 
-/// @brief Expand a pseudorandom key with a string view as the context.
-/// @copydetails expand_into(key_ref<prk_tag<A>>, std::span<char const>, std::span<std::byte>)
+/// @brief Expand a pseudorandom key with a sized character buffer as the context or throw.
+/// @see @ref potassium_hkdf_expand "Expansion with context"
+/// @ingroup potassium_kdf
+template <hkdf_algorithm A, class Info>
+    requires std::is_nothrow_convertible_v<Info&&, std::span<char const>> && (!std::convertible_to<Info &&, std::string_view>)
+void expand_into(key_ref<prk_tag<A>> prk, Info&& info, std::span<std::byte> out)
+{
+    auto result = expand_into<A>(prk, std::forward<Info>(info), out, std::nothrow);
+    if (!result) throw_error(result.error());
+}
+
+/// @brief Expand a pseudorandom key with empty context or throw.
+/// @see @ref potassium_hkdf_expand "Expansion with context"
 /// @ingroup potassium_kdf
 template <hkdf_algorithm A>
-void expand_into(key_ref<prk_tag<A>> prk, std::string_view info, std::span<std::byte> out)
+void expand_into(key_ref<prk_tag<A>> prk, std::span<std::byte> out)
 {
-    auto result = expand_into<A>(prk, info, out, std::nothrow);
+    auto result = expand_into<A>(prk, out, std::nothrow);
     if (!result) throw_error(result.error());
 }
 }  // namespace potassium::kdf

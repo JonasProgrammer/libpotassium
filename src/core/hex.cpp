@@ -10,6 +10,14 @@ namespace potassium::detail
 void bin2hex_runtime(std::span<std::byte const> bin, std::span<char> hex) noexcept;
 std::expected<std::span<std::byte>, errc> hex2bin_runtime(std::string_view hex, std::span<std::byte> bin, char const* ignore, char const** hex_end) noexcept;
 
+template <std::size_t N>
+struct hex_literal
+{
+    char text[N];
+
+    consteval hex_literal(char const (&literal)[N]) noexcept { std::ranges::copy(literal, text); }
+};
+
 consteval void bin2hex_consteval(std::span<std::byte const> bin, std::span<char> hex) noexcept
 {
     if (hex.empty() || bin.size() > (hex.size() - 1) / 2) std::abort();
@@ -152,4 +160,29 @@ constexpr std::span<std::byte> hex2bin(std::string_view hex, std::span<std::byte
 {
     return hex2bin(hex, bin, ignore.c_str(), hex_end);
 }
+
+/// @ingroup potassium_core
+/// Decode a null-terminated character array of hexadecimal digits into a fixed-size byte array at compile time.
+/// An odd digit count or a character outside [0-9a-fA-F] is a compile-time error.
+/// @pre The last element is the null terminator.
+template <std::size_t N>
+consteval std::array<std::byte, (N - 1) / 2> hex_bytes(char const (&hex)[N])
+{
+    static_assert((N - 1) % 2 == 0, "Hexadecimal text must contain an even number of digits");
+    std::array<std::byte, (N - 1) / 2> bytes;
+    hex2bin({hex, N - 1}, bytes);
+    return bytes;
+}
+
+namespace literals
+{
+/// @ingroup potassium_core
+/// Decode a hexadecimal string literal into a fixed-size byte array at compile time.
+/// @see hex_bytes
+template <detail::hex_literal Hex>
+consteval auto operator""_hex_bytes()
+{
+    return hex_bytes(Hex.text);
+}
+}  // namespace literals
 }  // namespace potassium

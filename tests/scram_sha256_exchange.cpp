@@ -6,13 +6,13 @@
 #include <catch2/generators/catch_generators.hpp>
 
 import potassium.contrib;
-import potassium.tests.nacl_vector;
+import potassium.core;
 import std;
 
 namespace
 {
 namespace scram = potassium::contrib::scram_sha256;
-using test_vectors::hex_bytes;
+using potassium::hex_bytes;
 constexpr auto salt = hex_bytes("5b6d99689d12358eeca04b141236fa81");
 constexpr std::string_view salt_attribute = ",s=W22ZaJ0SNY7soEsUEjb6gQ==";
 constexpr std::uint32_t iterations = 4096;

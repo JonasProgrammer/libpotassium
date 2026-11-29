@@ -3,29 +3,16 @@
 
 export module potassium.tests.nacl_vector;
 
-import std;
+import potassium.core;
 
 export namespace test_vectors
 {
-template <std::size_t N>
-consteval auto hex_bytes(char const (&hex)[N])
-{
-    static_assert((N - 1) % 2 == 0);
-    auto digit = [](char c)
-    {
-        if (c >= '0' && c <= '9') return c - '0';
-        if (c >= 'a' && c <= 'f') return c - 'a' + 10;
-        throw "Invalid hex digit in test vector";
-    };
-    std::array<std::byte, (N - 1) / 2> bytes{};
-    for (std::size_t i = 0; i < bytes.size(); ++i) bytes[i] = static_cast<std::byte>(16 * digit(hex[2 * i]) + digit(hex[2 * i + 1]));
-    return bytes;
-}
-
 // libsodium test/default/box.c, box2.c and box.exp.
 // Omit the legacy API's 32 plaintext and 16 ciphertext padding bytes.
 namespace nacl
 {
+using potassium::hex_bytes;
+
 inline constexpr auto alice_secret = hex_bytes("77076d0a7318a57d3c16c17251b26645df4c2f87ebc0992ab177fba51db92c2a");
 inline constexpr auto alice_public = hex_bytes("8520f0098930a754748b7ddcb43ef75a0dbf3a0d26381af4eba4a98eaa9b4e6a");
 inline constexpr auto bob_secret = hex_bytes("5dab087e624a8a4b79e17f8b83800ee66f3bb1292618b6fd1c2f8b27ff88e0eb");

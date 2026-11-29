@@ -4,6 +4,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 import potassium.contrib.noise;
+import potassium.core;
 import potassium.dh;
 import potassium.kdf;
 import std;
@@ -34,22 +35,6 @@ struct noise::hash_traits<failing_split_hash> : noise::protocol<noise::nn>::hash
 
 namespace
 {
-template <std::size_t N>
-consteval auto hex_bytes(char const (&hex)[N])
-{
-    static_assert(N % 2 == 1);
-    auto digit = [](char value)
-    {
-        return value <= '9' ? value - '0' : value - 'a' + 10;
-    };
-    std::array<std::byte, N / 2> bytes{};
-    for (std::size_t i = 0; i < bytes.size(); ++i)
-    {
-        bytes[i] = static_cast<std::byte>(16 * digit(hex[2 * i]) + digit(hex[2 * i + 1]));
-    }
-    return bytes;
-}
-
 bool wiped(std::span<std::byte const> bytes)
 {
     return std::ranges::all_of(bytes, [](std::byte value) { return value == std::byte{}; });

@@ -5,6 +5,7 @@
 #include <catch2/catch_template_test_macros.hpp>
 #include <catch2/catch_test_macros.hpp>
 
+import potassium.core;
 import potassium.secretbox;
 import potassium.tests.nacl_vector;
 import std;
@@ -78,7 +79,6 @@ TEMPLATE_TEST_CASE("SecretBox authenticates a message", "[secretbox]", xsalsa20p
 
 namespace
 {
-using test_vectors::hex_bytes;
 
 template <class Key, class Mac, class Nonce>
 concept OpensDetached = requires(Key& key, std::span<std::byte const> ciphertext, Mac const& mac, Nonce& nonce) {

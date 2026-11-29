@@ -7,6 +7,7 @@
 
 import potassium.aead;
 import potassium.contrib.noise;
+import potassium.core;
 import potassium.dh;
 import potassium.hash;
 import potassium.tests.noise_vectors;
@@ -22,27 +23,10 @@ using write_bytes = std::span<std::byte>;
 using key_bytes = std::array<std::byte, 32>;
 using potassium::errc;
 
-constexpr unsigned hex_digit(char ch)
-{
-    return ch <= '9' ? static_cast<unsigned>(ch - '0') : static_cast<unsigned>(ch - 'a' + 10);
-}
-
-constexpr void decode_into(std::string_view hex, write_bytes output)
-{
-    for (std::size_t i = 0; i < output.size(); ++i) output[i] = static_cast<std::byte>((hex_digit(hex[2 * i]) << 4) | hex_digit(hex[2 * i + 1]));
-}
-
-constexpr key_bytes decode_key(std::string_view hex)
-{
-    key_bytes result;
-    decode_into(hex, result);
-    return result;
-}
-
 std::vector<std::byte> decode(std::string_view hex)
 {
     std::vector<std::byte> result(hex.size() / 2);
-    decode_into(hex, result);
+    potassium::hex2bin(hex, result);
     return result;
 }
 
@@ -57,7 +41,7 @@ struct fixture_dh : noise::dh_traits<dh::x25519>
 {
     static std::expected<void, errc> generate_into(scratch_type&, std::span<std::byte, 32> public_out, std::span<std::byte, 32> private_out, std::nothrow_t const&) noexcept
     {
-        constexpr auto key = decode_key(Initiator ? noise_vectors::initiator_ephemeral_key : noise_vectors::responder_ephemeral_key);
+        auto const& key = Initiator ? noise_vectors::initiator_ephemeral_key : noise_vectors::responder_ephemeral_key;
         std::ranges::copy(key, private_out.begin());
         return dh::public_key_into(potassium::key_ref<dh::private_key_tag>{private_out}, public_out, std::nothrow);
     }
@@ -135,9 +119,9 @@ struct keypair
     key_bytes private_key;
 };
 
-keypair make_keypair(std::string_view secret)
+keypair make_keypair(key_bytes const& secret)
 {
-    keypair result{{}, decode_key(secret)};
+    keypair result{{}, secret};
     dh::public_key_into(potassium::key_ref<dh::private_key_tag>{result.private_key}, result.public_key);
     return result;
 }

@@ -4,13 +4,13 @@
 #include <catch2/catch_test_macros.hpp>
 
 import potassium.contrib;
-import potassium.tests.nacl_vector;
+import potassium.core;
 import std;
 
 namespace
 {
 namespace scram = potassium::contrib::scram_sha256;
-using test_vectors::hex_bytes;
+using potassium::hex_bytes;
 
 // RFC 7677, Section 3.
 constexpr auto salt = hex_bytes("5b6d99689d12358eeca04b141236fa81");

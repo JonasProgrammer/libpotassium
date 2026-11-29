@@ -8,6 +8,12 @@ import std;
 
 namespace
 {
+using namespace potassium::literals;
+
+static_assert("00aFff"_hex_bytes == std::array{std::byte{0x00}, std::byte{0xaf}, std::byte{0xff}});
+static_assert(potassium::hex_bytes("00aFff") == "00aFff"_hex_bytes);
+static_assert(""_hex_bytes.empty());
+
 constexpr bool hex_round_trip()
 {
     constexpr std::array input{std::byte{0x00}, std::byte{0xaf}, std::byte{0xff}};

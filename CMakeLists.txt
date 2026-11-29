@@ -30,6 +30,7 @@ target_sources(potassium PUBLIC
         src/contrib/scram_sha256.cpp
         src/core/core_iface.cpp
         src/core/crypto.cpp
+        src/core/hex.cpp
         src/core/memory.cpp
         src/dh/dh.cpp
         src/hash/hash.cpp

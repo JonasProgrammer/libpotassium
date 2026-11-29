@@ -6,10 +6,56 @@
 import potassium.core;
 import std;
 
+namespace
+{
+constexpr bool hex_round_trip()
+{
+    constexpr std::array input{std::byte{0x00}, std::byte{0xaf}, std::byte{0xff}};
+    std::array<char, 8> hex;
+    hex.back() = '!';
+    if (potassium::bin2hex(input, hex) != "00afff" || hex[6] != '\0' || hex[7] != '!') return false;
+
+    std::array<std::byte, 4> bin{};
+    auto decoded = potassium::hex2bin(" 00:aF:FF ", bin, std::string{": "});
+    return std::ranges::equal(decoded, input) && decoded.data() == bin.data();
+}
+
+constexpr bool hex_parse_boundaries()
+{
+    std::array<std::byte, 2> bin{};
+    constexpr std::string_view hex = "aB:!";
+    char const* end = nullptr;
+    auto prefix = potassium::hex2bin(hex, bin, ":", &end, std::nothrow);
+    if (!prefix || prefix->size() != 1 || bin[0] != std::byte{0xab} || end != hex.data() + 3) return false;
+    if (potassium::hex2bin(hex, bin, ":", std::nothrow) != std::unexpected(potassium::errc::crypto_failed)) return false;
+
+    constexpr std::string_view split_byte = "a:B";
+    auto incomplete = potassium::hex2bin(split_byte, bin, ":", &end, std::nothrow);
+    if (incomplete != std::unexpected(potassium::errc::crypto_failed) || end != split_byte.data()) return false;
+    if (potassium::hex2bin("ff", {}, std::nothrow) != std::unexpected(potassium::errc::crypto_failed)) return false;
+
+    char terminator = '!';
+    if (!potassium::bin2hex({}, std::span{&terminator, 1}).empty() || terminator != '\0') return false;
+    auto empty = potassium::hex2bin({}, {}, nullptr, &end, std::nothrow);
+    return empty && empty->empty() && end == nullptr;
+}
+
+static_assert(hex_round_trip());
+static_assert(hex_parse_boundaries());
+}  // namespace
+
 TEST_CASE("Multi-init works", "[base]")
 {
     CHECK(potassium::init(std::nothrow));
     CHECK(potassium::init(std::nothrow));
     CHECK_NOTHROW(potassium::init());
     CHECK_NOTHROW(potassium::init());
+}
+
+TEST_CASE("Hex conversion works at runtime", "[base]")
+{
+    CHECK(hex_round_trip());
+    CHECK(hex_parse_boundaries());
+    std::array<std::byte, 1> bin;
+    CHECK_THROWS_AS(potassium::hex2bin("f", bin), potassium::crypto_error);
 }

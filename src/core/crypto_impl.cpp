@@ -4,6 +4,7 @@
 module;
 #include <sodium.h>
 module potassium.core;
+import :hex;
 import std;
 
 namespace potassium
@@ -47,3 +48,23 @@ secure_buffer::secure_buffer(std::size_t size)
 }
 
 }  // namespace potassium
+
+namespace potassium::detail
+{
+void bin2hex_runtime(std::span<std::byte const> bin, std::span<char> hex) noexcept
+{
+    sodium_bin2hex(hex.data(), hex.size(), reinterpret_cast<unsigned char const*>(bin.data()), bin.size());
+}
+
+std::expected<std::span<std::byte>, errc> hex2bin_runtime(std::string_view hex, std::span<std::byte> bin, char const* ignore, char const** hex_end) noexcept
+{
+    unsigned char unused;
+    auto* out = bin.empty() ? &unused : reinterpret_cast<unsigned char*>(bin.data());
+    auto* input = hex.data() ? hex.data() : "";
+    std::size_t written;
+    auto status = sodium_hex2bin(out, bin.size(), input, hex.size(), ignore, &written, hex_end);
+    if (hex_end && !hex.data()) *hex_end = nullptr;
+    if (status != 0) return std::unexpected(errc::crypto_failed);
+    return bin.first(written);
+}
+}  // namespace potassium::detail

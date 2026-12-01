@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,7 +119,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structpotassiu
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::contrib::scram_sha256::iteration_policy Struct Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8contrib.html">potassium.contrib</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::contrib::scram_sha256::iteration_policy Struct Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__contrib.html">Contrib</a> &raquo; <a class="el" href="group__potassium__scram.html">SCRAM-SHA-256</a> &raquo; <a class="el" href="group__potassium__scram__exchange.html">SASL exchanges</a> &#124; module <a class="el" href="module__potassium_8contrib.html">potassium.contrib</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -128,7 +129,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structpotassiu
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a79590fec34207af4ed1baf772d9e6e9d" id="r_a79590fec34207af4ed1baf772d9e6e9d"><td class="memItemLeft"><a id="a79590fec34207af4ed1baf772d9e6e9d" name="a79590fec34207af4ed1baf772d9e6e9d"></a>
-std::uint32_t&#160;</td><td class="memItemRight"><b>minimum</b> = <a class="el" href="namespacepotassium_1_1contrib_1_1scram__sha256.html#af3906430dfa96bd0baf24c205b250a07">recommended_min_iterations</a></td></tr>
+std::uint32_t&#160;</td><td class="memItemRight"><b>minimum</b> = <a class="el" href="group__potassium__scram__credentials.html#gaf3906430dfa96bd0baf24c205b250a07">recommended_min_iterations</a></td></tr>
 <tr class="memdesc:a79590fec34207af4ed1baf772d9e6e9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lowest accepted server iteration count. <br /></td></tr>
 <tr class="memitem:a53e95104c8da5a78b621e0c9efc2e62d" id="r_a53e95104c8da5a78b621e0c9efc2e62d"><td class="memItemLeft"><a id="a53e95104c8da5a78b621e0c9efc2e62d" name="a53e95104c8da5a78b621e0c9efc2e62d"></a>
 std::uint32_t&#160;</td><td class="memItemRight"><b>maximum</b> = 1'000'000</td></tr>

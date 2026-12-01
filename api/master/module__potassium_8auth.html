@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -134,29 +135,32 @@ Exported Modules</h2></td></tr>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
-<tr class="memitem:af25963ef691714e6b5c27f54dab30674" id="r_af25963ef691714e6b5c27f54dab30674"><td class="memTemplParams" colspan="2"><a id="af25963ef691714e6b5c27f54dab30674" name="af25963ef691714e6b5c27f54dab30674"></a>
+<tr class="memitem:gaf25963ef691714e6b5c27f54dab30674" id="r_gaf25963ef691714e6b5c27f54dab30674"><td class="memTemplParams" colspan="2">
 template&lt;hmac_algorithm A = default_algorithm&gt; </td></tr>
-<tr class="memitem:af25963ef691714e6b5c27f54dab30674 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>potassium::auth::tag_buffer</b> = <a class="el" href="namespacepotassium_1_1hash.html#a02d7af921d4c8b757880d6c3d7253714">hash::tag_buffer</a>&lt;A&gt;</td></tr>
-<tr class="memdesc:af25963ef691714e6b5c27f54dab30674"><td class="mdescLeft">&#160;</td><td class="mdescRight">Public fixed-size HMAC tag with constant-time equality for tags of the same algorithm. <br /></td></tr>
-<tr class="memitem:a7cbc808ffd9778863b8b69edff8881d6" id="r_a7cbc808ffd9778863b8b69edff8881d6"><td class="memTemplParams" colspan="2">template&lt;hmac_algorithm A = default_algorithm, class Storage = typename hash::keyed_hash_traits&lt;A&gt;::default_storage&gt; </td></tr>
-<tr class="memitem:a7cbc808ffd9778863b8b69edff8881d6 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="namespacepotassium_1_1auth.html#a7cbc808ffd9778863b8b69edff8881d6">potassium::auth::authenticator</a> = <a class="el" href="classpotassium_1_1hash_1_1keyed__hasher.html">hash::keyed_hasher</a>&lt;A, Storage&gt;</td></tr>
+<tr class="memitem:gaf25963ef691714e6b5c27f54dab30674 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>potassium::auth::tag_buffer</b> = <a class="el" href="group__potassium__hash__one__shot.html#ga02d7af921d4c8b757880d6c3d7253714">hash::tag_buffer</a>&lt;A&gt;</td></tr>
+<tr class="memdesc:gaf25963ef691714e6b5c27f54dab30674"><td class="mdescLeft">&#160;</td><td class="mdescRight">Public fixed-size HMAC tag with constant-time equality for tags of the same algorithm. <br /></td></tr>
+<tr class="memitem:ga7cbc808ffd9778863b8b69edff8881d6" id="r_ga7cbc808ffd9778863b8b69edff8881d6"><td class="memTemplParams" colspan="2">template&lt;hmac_algorithm A = default_algorithm, class Storage = typename hash::keyed_hash_traits&lt;A&gt;::default_storage&gt; </td></tr>
+<tr class="memitem:ga7cbc808ffd9778863b8b69edff8881d6 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__auth.html#ga7cbc808ffd9778863b8b69edff8881d6">potassium::auth::authenticator</a> = <a class="el" href="classpotassium_1_1hash_1_1keyed__hasher.html">hash::keyed_hasher</a>&lt;A, Storage&gt;</td></tr>
+<tr class="memdesc:ga7cbc808ffd9778863b8b69edff8881d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compatibility alias for the keyed HMAC stream.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a210c1bb08f4d78bed485d91facb12362" id="r_a210c1bb08f4d78bed485d91facb12362"><td class="memTemplParams" colspan="2">template&lt;hmac_algorithm A = default_algorithm&gt; </td></tr>
-<tr class="memitem:a210c1bb08f4d78bed485d91facb12362 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacepotassium_1_1auth.html#a210c1bb08f4d78bed485d91facb12362">potassium::auth::authenticate_into</a> (detail::key_type&lt; A &gt; key, std::span&lt; std::byte const &gt; message, detail::tag_span&lt; A, std::byte &gt; out) noexcept</td></tr>
-<tr class="memitem:a87c210f96fe96ec8402200d15da56539" id="r_a87c210f96fe96ec8402200d15da56539"><td class="memTemplParams" colspan="2">template&lt;hmac_algorithm A = default_algorithm&gt; </td></tr>
-<tr class="memitem:a87c210f96fe96ec8402200d15da56539 template"><td class="memItemLeft"><a class="el" href="namespacepotassium_1_1auth.html#af25963ef691714e6b5c27f54dab30674">tag_buffer</a>&lt; A &gt;&#160;</td><td class="memItemRight"><a class="el" href="namespacepotassium_1_1auth.html#a87c210f96fe96ec8402200d15da56539">potassium::auth::authenticate</a> (detail::key_type&lt; A &gt; key, std::span&lt; std::byte const &gt; message) noexcept</td></tr>
-<tr class="memitem:a68a63ce6653f6320a6d33717a91a2483" id="r_a68a63ce6653f6320a6d33717a91a2483"><td class="memTemplParams" colspan="2"><a id="a68a63ce6653f6320a6d33717a91a2483" name="a68a63ce6653f6320a6d33717a91a2483"></a>
-template&lt;hmac_algorithm A = default_algorithm&gt; </td></tr>
-<tr class="memitem:a68a63ce6653f6320a6d33717a91a2483 template"><td class="memItemLeft">std::expected&lt; void, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><b>potassium::auth::verify</b> (detail::key_type&lt; A &gt; key, std::span&lt; std::byte const &gt; message, detail::tag_span&lt; A, std::byte const &gt; tag, std::nothrow_t) noexcept</td></tr>
-<tr class="memdesc:a68a63ce6653f6320a6d33717a91a2483"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify a tag in constant time, returning <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069a946393c497563fb913ea112bee06a0c3" title="Encryption or authentication failed.">errc::crypto_failed</a> on mismatch. <br /></td></tr>
-<tr class="memitem:a51bb470828e9c0187910879b4ac7bdf3" id="r_a51bb470828e9c0187910879b4ac7bdf3"><td class="memTemplParams" colspan="2">template&lt;hmac_algorithm A = default_algorithm&gt; </td></tr>
-<tr class="memitem:a51bb470828e9c0187910879b4ac7bdf3 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="namespacepotassium_1_1auth.html#a51bb470828e9c0187910879b4ac7bdf3">potassium::auth::verify</a> (detail::key_type&lt; A &gt; key, std::span&lt; std::byte const &gt; message, detail::tag_span&lt; A, std::byte const &gt; tag)</td></tr>
+<tr class="memitem:ga210c1bb08f4d78bed485d91facb12362" id="r_ga210c1bb08f4d78bed485d91facb12362"><td class="memTemplParams" colspan="2">template&lt;hmac_algorithm A = default_algorithm&gt; </td></tr>
+<tr class="memitem:ga210c1bb08f4d78bed485d91facb12362 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__auth.html#ga210c1bb08f4d78bed485d91facb12362">potassium::auth::authenticate_into</a> (detail::key_type&lt; A &gt; key, std::span&lt; std::byte const &gt; message, detail::tag_span&lt; A, std::byte &gt; out) noexcept</td></tr>
+<tr class="memdesc:ga210c1bb08f4d78bed485d91facb12362"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write a tag into an exactly sized destination.  <br /></td></tr>
+<tr class="memitem:ga87c210f96fe96ec8402200d15da56539" id="r_ga87c210f96fe96ec8402200d15da56539"><td class="memTemplParams" colspan="2">template&lt;hmac_algorithm A = default_algorithm&gt; </td></tr>
+<tr class="memitem:ga87c210f96fe96ec8402200d15da56539 template"><td class="memItemLeft"><a class="el" href="group__potassium__auth.html#gaf25963ef691714e6b5c27f54dab30674">tag_buffer</a>&lt; A &gt;&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__auth.html#ga87c210f96fe96ec8402200d15da56539">potassium::auth::authenticate</a> (detail::key_type&lt; A &gt; key, std::span&lt; std::byte const &gt; message) noexcept</td></tr>
+<tr class="memdesc:ga87c210f96fe96ec8402200d15da56539"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute a tag without allocating.  <br /></td></tr>
+<tr class="memitem:ga68a63ce6653f6320a6d33717a91a2483" id="r_ga68a63ce6653f6320a6d33717a91a2483"><td class="memTemplParams" colspan="2">template&lt;hmac_algorithm A = default_algorithm&gt; </td></tr>
+<tr class="memitem:ga68a63ce6653f6320a6d33717a91a2483 template"><td class="memItemLeft">std::expected&lt; void, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__auth.html#ga68a63ce6653f6320a6d33717a91a2483">potassium::auth::verify</a> (detail::key_type&lt; A &gt; key, std::span&lt; std::byte const &gt; message, detail::tag_span&lt; A, std::byte const &gt; tag, std::nothrow_t) noexcept</td></tr>
+<tr class="memdesc:ga68a63ce6653f6320a6d33717a91a2483"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify a tag in constant time.  <br /></td></tr>
+<tr class="memitem:ga51bb470828e9c0187910879b4ac7bdf3" id="r_ga51bb470828e9c0187910879b4ac7bdf3"><td class="memTemplParams" colspan="2">template&lt;hmac_algorithm A = default_algorithm&gt; </td></tr>
+<tr class="memitem:ga51bb470828e9c0187910879b4ac7bdf3 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__auth.html#ga51bb470828e9c0187910879b4ac7bdf3">potassium::auth::verify</a> (detail::key_type&lt; A &gt; key, std::span&lt; std::byte const &gt; message, detail::tag_span&lt; A, std::byte const &gt; tag)</td></tr>
+<tr class="memdesc:ga51bb470828e9c0187910879b4ac7bdf3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify a tag in constant time.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>One-shot HMAC computation and constant-time verification. </p>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacepotassium_1_1auth.html" title="HMAC algorithms, typed keys, and one-shot message authentication.">potassium::auth</a>, <a class="el" href="classpotassium_1_1hash_1_1keyed__hasher.html">potassium::hash::keyed_hasher</a> </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="group__potassium__auth.html" title="Compute or verify a fixed-size HMAC tag.">HMAC authentication</a> </dd></dl>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-files" class="groupheader"><a id="files" name="files"></a>
 Files</h2></td></tr>

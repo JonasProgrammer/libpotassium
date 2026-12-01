@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,16 +119,19 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classpotassium
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::contrib::scram_sha256::client_exchange Class Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8contrib.html">potassium.contrib</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::contrib::scram_sha256::client_exchange Class Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__contrib.html">Contrib</a> &raquo; <a class="el" href="group__potassium__scram.html">SCRAM-SHA-256</a> &raquo; <a class="el" href="group__potassium__scram__exchange.html">SASL exchanges</a> &#124; module <a class="el" href="module__potassium_8contrib.html">potassium.contrib</a></div></div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Client-side SCRAM-SHA-256 or SCRAM-SHA-256-PLUS exchange using the authentication identity for authorization.  
+ <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aa54b76c2876dadc27472473cf019876b" id="r_aa54b76c2876dadc27472473cf019876b"><td class="memItemLeft"><a id="aa54b76c2876dadc27472473cf019876b" name="aa54b76c2876dadc27472473cf019876b"></a>
 &#160;</td><td class="memItemRight"><b>client_exchange</b> (<a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1iteration__policy.html">iteration_policy</a> policy={}) noexcept</td></tr>
 <tr class="memdesc:aa54b76c2876dadc27472473cf019876b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct an idle client with inline confidential state. <br /></td></tr>
-<tr class="memitem:ada4166a5bc03e9868e81a4d695b47553" id="r_ada4166a5bc03e9868e81a4d695b47553"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ada4166a5bc03e9868e81a4d695b47553">client_exchange</a> (<a class="el" href="namespacepotassium_1_1contrib_1_1scram__sha256.html#a31e2dfcbd41a9e6509cd89978e848f13">client_exchange_out</a> storage, <a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1iteration__policy.html">iteration_policy</a> policy={}) noexcept</td></tr>
+<tr class="memitem:ada4166a5bc03e9868e81a4d695b47553" id="r_ada4166a5bc03e9868e81a4d695b47553"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ada4166a5bc03e9868e81a4d695b47553">client_exchange</a> (<a class="el" href="group__potassium__scram__exchange.html#ga31e2dfcbd41a9e6509cd89978e848f13">client_exchange_out</a> storage, <a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1iteration__policy.html">iteration_policy</a> policy={}) noexcept</td></tr>
 <tr class="memitem:a7001dffa62332e09f7af26c3e2469ca3" id="r_a7001dffa62332e09f7af26c3e2469ca3"><td class="memItemLeft"><a id="a7001dffa62332e09f7af26c3e2469ca3" name="a7001dffa62332e09f7af26c3e2469ca3"></a>
 &#160;</td><td class="memItemRight"><b>~client_exchange</b> ()</td></tr>
 <tr class="memdesc:a7001dffa62332e09f7af26c3e2469ca3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wipe the expected server signature. <br /></td></tr>
@@ -135,35 +139,31 @@ Public Member Functions</h2></td></tr>
 void&#160;</td><td class="memItemRight"><b>reset</b> () noexcept</td></tr>
 <tr class="memdesc:a86b4fe85ab06f594c413c3c824c4125f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abandon any exchange and retain its storage for a fresh nonce and exchange. <br /></td></tr>
 <tr class="memitem:a37b0ce313312cd6074afad56e6f1234e" id="r_a37b0ce313312cd6074afad56e6f1234e"><td class="memTemplParams" colspan="2">template&lt;detail::text Username&gt; </td></tr>
-<tr class="memitem:a37b0ce313312cd6074afad56e6f1234e template"><td class="memItemLeft">std::expected&lt; std::string, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a37b0ce313312cd6074afad56e6f1234e">start</a> (Username const &amp;username, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:a37b0ce313312cd6074afad56e6f1234e template"><td class="memItemLeft">std::expected&lt; std::string, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a37b0ce313312cd6074afad56e6f1234e">start</a> (Username const &amp;username, std::nothrow_t) noexcept</td></tr>
 <tr class="memitem:aa1f060ef6d7e00907735bf908fe95da3" id="r_aa1f060ef6d7e00907735bf908fe95da3"><td class="memTemplParams" colspan="2">template&lt;detail::text Username&gt; </td></tr>
 <tr class="memitem:aa1f060ef6d7e00907735bf908fe95da3 template"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#aa1f060ef6d7e00907735bf908fe95da3">start</a> (Username const &amp;username)</td></tr>
 <tr class="memitem:ab4d146249d9246da9350c0bd844badbe" id="r_ab4d146249d9246da9350c0bd844badbe"><td class="memTemplParams" colspan="2">template&lt;detail::text Username&gt; </td></tr>
-<tr class="memitem:ab4d146249d9246da9350c0bd844badbe template"><td class="memItemLeft">std::expected&lt; <a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__first__message.html">client_first_message</a>, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab4d146249d9246da9350c0bd844badbe">start</a> (Username const &amp;username, <a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__negotiation.html">client_negotiation</a> negotiation, std::nothrow_t) noexcept</td></tr>
-<tr class="memitem:a225f8eede7e4bf776ccf64fbe30979a9" id="r_a225f8eede7e4bf776ccf64fbe30979a9"><td class="memTemplParams" colspan="2"><a id="a225f8eede7e4bf776ccf64fbe30979a9" name="a225f8eede7e4bf776ccf64fbe30979a9"></a>
-template&lt;detail::text Username&gt; </td></tr>
-<tr class="memitem:a225f8eede7e4bf776ccf64fbe30979a9 template"><td class="memItemLeft"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__first__message.html">client_first_message</a>&#160;</td><td class="memItemRight"><b>start</b> (Username const &amp;username, <a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__negotiation.html">client_negotiation</a> negotiation)</td></tr>
-<tr class="memdesc:a225f8eede7e4bf776ccf64fbe30979a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select a mechanism and create its client-first wire message or throw. <br /></td></tr>
+<tr class="memitem:ab4d146249d9246da9350c0bd844badbe template"><td class="memItemLeft">std::expected&lt; <a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__first__message.html">client_first_message</a>, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab4d146249d9246da9350c0bd844badbe">start</a> (Username const &amp;username, <a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__negotiation.html">client_negotiation</a> negotiation, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:a225f8eede7e4bf776ccf64fbe30979a9" id="r_a225f8eede7e4bf776ccf64fbe30979a9"><td class="memTemplParams" colspan="2">template&lt;detail::text Username&gt; </td></tr>
+<tr class="memitem:a225f8eede7e4bf776ccf64fbe30979a9 template"><td class="memItemLeft"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__first__message.html">client_first_message</a>&#160;</td><td class="memItemRight"><a class="el" href="#a225f8eede7e4bf776ccf64fbe30979a9">start</a> (Username const &amp;username, <a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__negotiation.html">client_negotiation</a> negotiation)</td></tr>
 <tr class="memitem:a4b8c96d8280fe32de9a967e970bef6fd" id="r_a4b8c96d8280fe32de9a967e970bef6fd"><td class="memTemplParams" colspan="2">template&lt;detail::text Message, detail::text Password&gt; </td></tr>
-<tr class="memitem:a4b8c96d8280fe32de9a967e970bef6fd template"><td class="memItemLeft">std::expected&lt; std::string, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4b8c96d8280fe32de9a967e970bef6fd">respond</a> (Message const &amp;server_first, Password const &amp;password, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:a4b8c96d8280fe32de9a967e970bef6fd template"><td class="memItemLeft">std::expected&lt; std::string, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4b8c96d8280fe32de9a967e970bef6fd">respond</a> (Message const &amp;server_first, Password const &amp;password, std::nothrow_t) noexcept</td></tr>
 <tr class="memitem:a94dcaf54eab1de40f9609d08180be30d" id="r_a94dcaf54eab1de40f9609d08180be30d"><td class="memTemplParams" colspan="2">template&lt;detail::text Message, detail::text Password&gt; </td></tr>
 <tr class="memitem:a94dcaf54eab1de40f9609d08180be30d template"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a94dcaf54eab1de40f9609d08180be30d">respond</a> (Message const &amp;server_first, Password const &amp;password)</td></tr>
 <tr class="memitem:a3366daab904bfdd3727108454b432dfc" id="r_a3366daab904bfdd3727108454b432dfc"><td class="memTemplParams" colspan="2">template&lt;detail::text Message&gt; </td></tr>
-<tr class="memitem:a3366daab904bfdd3727108454b432dfc template"><td class="memItemLeft">std::expected&lt; std::string, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a3366daab904bfdd3727108454b432dfc">respond</a> (Message const &amp;server_first, <a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1cached__client__credentials.html">cached_client_credentials</a> cached, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:a3366daab904bfdd3727108454b432dfc template"><td class="memItemLeft">std::expected&lt; std::string, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a3366daab904bfdd3727108454b432dfc">respond</a> (Message const &amp;server_first, <a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1cached__client__credentials.html">cached_client_credentials</a> cached, std::nothrow_t) noexcept</td></tr>
 <tr class="memitem:ae233e66cb75fe5eaea628da7d03db1c6" id="r_ae233e66cb75fe5eaea628da7d03db1c6"><td class="memTemplParams" colspan="2">template&lt;detail::text Message&gt; </td></tr>
 <tr class="memitem:ae233e66cb75fe5eaea628da7d03db1c6 template"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ae233e66cb75fe5eaea628da7d03db1c6">respond</a> (Message const &amp;server_first, <a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1cached__client__credentials.html">cached_client_credentials</a> cached)</td></tr>
-<tr class="memitem:ad349c8f409b6f1d95959bc5b392b199e" id="r_ad349c8f409b6f1d95959bc5b392b199e"><td class="memTemplParams" colspan="2"><a id="ad349c8f409b6f1d95959bc5b392b199e" name="ad349c8f409b6f1d95959bc5b392b199e"></a>
-template&lt;detail::text Message&gt; </td></tr>
-<tr class="memitem:ad349c8f409b6f1d95959bc5b392b199e template"><td class="memItemLeft">std::expected&lt; void, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><b>finish</b> (Message const &amp;server_final, std::nothrow_t) noexcept</td></tr>
-<tr class="memdesc:ad349c8f409b6f1d95959bc5b392b199e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Authenticate the server-final wire message and close the exchange. <br /></td></tr>
+<tr class="memitem:ad349c8f409b6f1d95959bc5b392b199e" id="r_ad349c8f409b6f1d95959bc5b392b199e"><td class="memTemplParams" colspan="2">template&lt;detail::text Message&gt; </td></tr>
+<tr class="memitem:ad349c8f409b6f1d95959bc5b392b199e template"><td class="memItemLeft">std::expected&lt; void, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad349c8f409b6f1d95959bc5b392b199e">finish</a> (Message const &amp;server_final, std::nothrow_t) noexcept</td></tr>
 <tr class="memitem:a0c79459d1c0a66d633950dc980e0cc00" id="r_a0c79459d1c0a66d633950dc980e0cc00"><td class="memTemplParams" colspan="2"><a id="a0c79459d1c0a66d633950dc980e0cc00" name="a0c79459d1c0a66d633950dc980e0cc00"></a>
 template&lt;detail::text Message&gt; </td></tr>
 <tr class="memitem:a0c79459d1c0a66d633950dc980e0cc00 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><b>finish</b> (Message const &amp;server_final)</td></tr>
 <tr class="memdesc:a0c79459d1c0a66d633950dc980e0cc00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Authenticate the server-final wire message or throw. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Client-side SCRAM-SHA-256 or SCRAM-SHA-256-PLUS exchange using the authentication identity for authorization.</p>
-<p>Call <a class="el" href="#a37b0ce313312cd6074afad56e6f1234e">start()</a>, <a class="el" href="#a4b8c96d8280fe32de9a967e970bef6fd">respond()</a>, then <a class="el" href="#ad349c8f409b6f1d95959bc5b392b199e" title="Authenticate the server-final wire message and close the exchange.">finish()</a>. Any failed or out-of-order operation closes the exchange. A successful <a class="el" href="#ad349c8f409b6f1d95959bc5b392b199e" title="Authenticate the server-final wire message and close the exchange.">finish()</a> also closes it. Call <a class="el" href="#a86b4fe85ab06f594c413c3c824c4125f" title="Abandon any exchange and retain its storage for a fresh nonce and exchange.">reset()</a> before using it again. </p>
+<div class="textblock"><p>Client-side SCRAM-SHA-256 or SCRAM-SHA-256-PLUS exchange using the authentication identity for authorization. </p>
+<p>Call <a class="el" href="#a37b0ce313312cd6074afad56e6f1234e">start()</a>, <a class="el" href="#a4b8c96d8280fe32de9a967e970bef6fd">respond()</a>, then <a class="el" href="#ad349c8f409b6f1d95959bc5b392b199e">finish()</a>. Any failed or out-of-order operation closes the exchange. A successful <a class="el" href="#ad349c8f409b6f1d95959bc5b392b199e">finish()</a> also closes it. Call <a class="el" href="#a86b4fe85ab06f594c413c3c824c4125f" title="Abandon any exchange and retain its storage for a fresh nonce and exchange.">reset()</a> before using it again. Fallible operations report <span class="tt"><a class="el" href="group__potassium__core.html#gga66ae76a466284a0c8cb92accee64d069a946393c497563fb913ea112bee06a0c3" title="The cryptographic operation failed, for example because authentication failed.">errc::crypto_failed</a></span> for protocol errors and <span class="tt"><a class="el" href="group__potassium__core.html#gga66ae76a466284a0c8cb92accee64d069ab4c08943c8c4b605e233af8e495d8b42" title="The requested output storage could not be allocated.">errc::allocation_failed</a></span> when an operation needs to allocate a wire message or supporting data. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ada4166a5bc03e9868e81a4d695b47553" name="ada4166a5bc03e9868e81a4d695b47553"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ada4166a5bc03e9868e81a4d695b47553">&#9670;&#160;</a></span>client_exchange()</h2>
@@ -177,7 +177,7 @@ template&lt;detail::text Message&gt; </td></tr>
         <tr>
           <td class="memname">potassium::contrib::scram_sha256::client_exchange::client_exchange </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespacepotassium_1_1contrib_1_1scram__sha256.html#a31e2dfcbd41a9e6509cd89978e848f13">client_exchange_out</a></td>          <td class="paramname"><span class="paramname"><em>storage</em></span>, </td>
+          <td class="paramtype"><a class="el" href="group__potassium__scram__exchange.html#ga31e2dfcbd41a9e6509cd89978e848f13">client_exchange_out</a></td>          <td class="paramname"><span class="paramname"><em>storage</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -196,58 +196,21 @@ template&lt;detail::text Message&gt; </td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="ae233e66cb75fe5eaea628da7d03db1c6" name="ae233e66cb75fe5eaea628da7d03db1c6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae233e66cb75fe5eaea628da7d03db1c6">&#9670;&#160;</a></span>respond() <span class="overload">[1/4]</span></h2>
+<a id="a37b0ce313312cd6074afad56e6f1234e" name="a37b0ce313312cd6074afad56e6f1234e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37b0ce313312cd6074afad56e6f1234e">&#9670;&#160;</a></span>start() <span class="overload">[1/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;detail::text Message&gt; </div>
+template&lt;detail::text Username&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::string potassium::contrib::scram_sha256::client_exchange::respond </td>
+          <td class="memname">std::expected&lt; std::string, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::contrib::scram_sha256::client_exchange::start </td>
           <td>(</td>
-          <td class="paramtype">Message const &amp;</td>          <td class="paramname"><span class="paramname"><em>server_first</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1cached__client__credentials.html">cached_client_credentials</a></td>          <td class="paramname"><span class="paramname"><em>cached</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Create the client-final wire message from cached keys or throw. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a4b8c96d8280fe32de9a967e970bef6fd">respond</a> </dd></dl>
-
-</div>
-</div>
-<a id="a3366daab904bfdd3727108454b432dfc" name="a3366daab904bfdd3727108454b432dfc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3366daab904bfdd3727108454b432dfc">&#9670;&#160;</a></span>respond() <span class="overload">[2/4]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;detail::text Message&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::expected&lt; std::string, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::contrib::scram_sha256::client_exchange::respond </td>
-          <td>(</td>
-          <td class="paramtype">Message const &amp;</td>          <td class="paramname"><span class="paramname"><em>server_first</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1cached__client__credentials.html">cached_client_credentials</a></td>          <td class="paramname"><span class="paramname"><em>cached</em></span>, </td>
+          <td class="paramtype">Username const &amp;</td>          <td class="paramname"><span class="paramname"><em>username</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -261,12 +224,169 @@ template&lt;detail::text Message&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Create the client-final wire message with cached keys after checking the salt and iteration count. </p><dl class="section pre"><dt>Precondition</dt><dd>The cached keys belong to the intended service and authentication identity. </dd></dl>
+<p>Create the client-first wire message for SCRAM-SHA-256 without channel binding. <a class="anchor" id="potassium_scram_start_plain"></a></p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">username</td><td>Authentication identity to send to the server. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Raw wire message to send with the SCRAM-SHA-256 mechanism. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The username is UTF-8 prepared with SASLprep as a query string, or is unchanged by that preparation. </dd></dl>
+
+</div>
+</div>
+<a id="aa1f060ef6d7e00907735bf908fe95da3" name="aa1f060ef6d7e00907735bf908fe95da3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1f060ef6d7e00907735bf908fe95da3">&#9670;&#160;</a></span>start() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;detail::text Username&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string potassium::contrib::scram_sha256::client_exchange::start </td>
+          <td>(</td>
+          <td class="paramtype">Username const &amp;</td>          <td class="paramname"><span class="paramname"><em>username</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Create the client-first wire message or throw. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#potassium_scram_start_plain" title="potassium_scram_start_plain">Starting without channel binding</a> </dd></dl>
+
+</div>
+</div>
+<a id="ab4d146249d9246da9350c0bd844badbe" name="ab4d146249d9246da9350c0bd844badbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4d146249d9246da9350c0bd844badbe">&#9670;&#160;</a></span>start() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;detail::text Username&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; <a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__first__message.html">client_first_message</a>, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::contrib::scram_sha256::client_exchange::start </td>
+          <td>(</td>
+          <td class="paramtype">Username const &amp;</td>          <td class="paramname"><span class="paramname"><em>username</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__negotiation.html">client_negotiation</a></td>          <td class="paramname"><span class="paramname"><em>negotiation</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Select a mechanism and create its client-first wire message. <a class="anchor" id="potassium_scram_start_negotiated"></a></p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">username</td><td>Authentication identity to send to the server. </td></tr>
+    <tr><td class="paramname">negotiation</td><td>Peer advertisement and local binding for this connection. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Selected mechanism for the SASL transport and raw wire message to send.</dd></dl>
+<p>Selects PLUS when offered and local binding is available. If PLUS is required or plain SCRAM-SHA-256 is unavailable, the exchange fails when PLUS cannot be used. </p><dl class="section pre"><dt>Precondition</dt><dd>The username is UTF-8 prepared with SASLprep as a query string, or is unchanged by that preparation. </dd></dl>
+
+</div>
+</div>
+<a id="a225f8eede7e4bf776ccf64fbe30979a9" name="a225f8eede7e4bf776ccf64fbe30979a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a225f8eede7e4bf776ccf64fbe30979a9">&#9670;&#160;</a></span>start() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;detail::text Username&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__first__message.html">client_first_message</a> potassium::contrib::scram_sha256::client_exchange::start </td>
+          <td>(</td>
+          <td class="paramtype">Username const &amp;</td>          <td class="paramname"><span class="paramname"><em>username</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__negotiation.html">client_negotiation</a></td>          <td class="paramname"><span class="paramname"><em>negotiation</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Select a mechanism and create its client-first wire message or throw. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#potassium_scram_start_negotiated" title="potassium_scram_start_negotiated">Starting with mechanism negotiation</a> </dd></dl>
+
+</div>
+</div>
+<a id="a4b8c96d8280fe32de9a967e970bef6fd" name="a4b8c96d8280fe32de9a967e970bef6fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b8c96d8280fe32de9a967e970bef6fd">&#9670;&#160;</a></span>respond() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;detail::text Message, detail::text Password&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; std::string, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::contrib::scram_sha256::client_exchange::respond </td>
+          <td>(</td>
+          <td class="paramtype">Message const &amp;</td>          <td class="paramname"><span class="paramname"><em>server_first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Password const &amp;</td>          <td class="paramname"><span class="paramname"><em>password</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Validate the server-first wire message and create the client-final wire message. <a class="anchor" id="potassium_scram_respond_password"></a></p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">server_first</td><td>Complete wire message received from the server. </td></tr>
+    <tr><td class="paramname">password</td><td>Prepared password for this exchange. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Raw client-final message, including the proof, to send to the server. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The password is UTF-8 prepared with SASLprep as a stored string, or is unchanged by that preparation. </dd></dl>
 
 </div>
 </div>
 <a id="a94dcaf54eab1de40f9609d08180be30d" name="a94dcaf54eab1de40f9609d08180be30d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a94dcaf54eab1de40f9609d08180be30d">&#9670;&#160;</a></span>respond() <span class="overload">[3/4]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a94dcaf54eab1de40f9609d08180be30d">&#9670;&#160;</a></span>respond() <span class="overload">[2/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -293,30 +413,30 @@ template&lt;detail::text Message, detail::text Password&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Create the client-final wire message from a password or throw. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a4b8c96d8280fe32de9a967e970bef6fd">respond</a> </dd></dl>
+<p>Create the client-final wire message from a password or throw. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#potassium_scram_respond_password" title="potassium_scram_respond_password">Responding with a password</a> </dd></dl>
 
 </div>
 </div>
-<a id="a4b8c96d8280fe32de9a967e970bef6fd" name="a4b8c96d8280fe32de9a967e970bef6fd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4b8c96d8280fe32de9a967e970bef6fd">&#9670;&#160;</a></span>respond() <span class="overload">[4/4]</span></h2>
+<a id="a3366daab904bfdd3727108454b432dfc" name="a3366daab904bfdd3727108454b432dfc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3366daab904bfdd3727108454b432dfc">&#9670;&#160;</a></span>respond() <span class="overload">[3/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;detail::text Message, detail::text Password&gt; </div>
+template&lt;detail::text Message&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::expected&lt; std::string, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::contrib::scram_sha256::client_exchange::respond </td>
+          <td class="memname">std::expected&lt; std::string, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::contrib::scram_sha256::client_exchange::respond </td>
           <td>(</td>
           <td class="paramtype">Message const &amp;</td>          <td class="paramname"><span class="paramname"><em>server_first</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">Password const &amp;</td>          <td class="paramname"><span class="paramname"><em>password</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1cached__client__credentials.html">cached_client_credentials</a></td>          <td class="paramname"><span class="paramname"><em>cached</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -330,26 +450,38 @@ template&lt;detail::text Message, detail::text Password&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Validate the server-first wire message and create the client-final wire message. </p><dl class="section pre"><dt>Precondition</dt><dd>The password is UTF-8 prepared with SASLprep as a stored string, or is unchanged by that preparation. </dd></dl>
+<p>Create the client-final wire message with cached keys after checking the salt and iteration count. <a class="anchor" id="potassium_scram_respond_cached"></a></p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">server_first</td><td>Complete wire message received from the server. </td></tr>
+    <tr><td class="paramname">cached</td><td>Derived keys and the salt and iteration count they are valid for. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Raw client-final message, including the proof, to send to the server. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The cached keys belong to the intended service and authentication identity. </dd></dl>
 
 </div>
 </div>
-<a id="aa1f060ef6d7e00907735bf908fe95da3" name="aa1f060ef6d7e00907735bf908fe95da3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa1f060ef6d7e00907735bf908fe95da3">&#9670;&#160;</a></span>start() <span class="overload">[1/3]</span></h2>
+<a id="ae233e66cb75fe5eaea628da7d03db1c6" name="ae233e66cb75fe5eaea628da7d03db1c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae233e66cb75fe5eaea628da7d03db1c6">&#9670;&#160;</a></span>respond() <span class="overload">[4/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;detail::text Username&gt; </div>
+template&lt;detail::text Message&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::string potassium::contrib::scram_sha256::client_exchange::start </td>
+          <td class="memname">std::string potassium::contrib::scram_sha256::client_exchange::respond </td>
           <td>(</td>
-          <td class="paramtype">Username const &amp;</td>          <td class="paramname"><span class="paramname"><em>username</em></span></td><td>)</td>
+          <td class="paramtype">Message const &amp;</td>          <td class="paramname"><span class="paramname"><em>server_first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1cached__client__credentials.html">cached_client_credentials</a></td>          <td class="paramname"><span class="paramname"><em>cached</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -358,30 +490,25 @@ template&lt;detail::text Username&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Create the client-first wire message or throw. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a37b0ce313312cd6074afad56e6f1234e">start</a> </dd></dl>
+<p>Create the client-final wire message from cached keys or throw. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#potassium_scram_respond_cached" title="potassium_scram_respond_cached">Responding with cached credentials</a> </dd></dl>
 
 </div>
 </div>
-<a id="ab4d146249d9246da9350c0bd844badbe" name="ab4d146249d9246da9350c0bd844badbe"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab4d146249d9246da9350c0bd844badbe">&#9670;&#160;</a></span>start() <span class="overload">[2/3]</span></h2>
+<a id="ad349c8f409b6f1d95959bc5b392b199e" name="ad349c8f409b6f1d95959bc5b392b199e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad349c8f409b6f1d95959bc5b392b199e">&#9670;&#160;</a></span>finish()</h2>
 
 <div class="memitem">
 <div class="memproto">
 <div class="memtemplate">
-template&lt;detail::text Username&gt; </div>
+template&lt;detail::text Message&gt; </div>
 <table class="mlabels">
   <tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::expected&lt; <a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__first__message.html">client_first_message</a>, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::contrib::scram_sha256::client_exchange::start </td>
+          <td class="memname">std::expected&lt; void, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::contrib::scram_sha256::client_exchange::finish </td>
           <td>(</td>
-          <td class="paramtype">Username const &amp;</td>          <td class="paramname"><span class="paramname"><em>username</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__negotiation.html">client_negotiation</a></td>          <td class="paramname"><span class="paramname"><em>negotiation</em></span>, </td>
+          <td class="paramtype">Message const &amp;</td>          <td class="paramname"><span class="paramname"><em>server_final</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -395,39 +522,13 @@ template&lt;detail::text Username&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Select a mechanism and create its client-first wire message. </p><dl class="section pre"><dt>Precondition</dt><dd>The username is UTF-8 prepared with SASLprep as a query string, or is unchanged by that preparation. </dd></dl>
-
-</div>
-</div>
-<a id="a37b0ce313312cd6074afad56e6f1234e" name="a37b0ce313312cd6074afad56e6f1234e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a37b0ce313312cd6074afad56e6f1234e">&#9670;&#160;</a></span>start() <span class="overload">[3/3]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;detail::text Username&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::expected&lt; std::string, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::contrib::scram_sha256::client_exchange::start </td>
-          <td>(</td>
-          <td class="paramtype">Username const &amp;</td>          <td class="paramname"><span class="paramname"><em>username</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Create the client-first wire message for a client without channel binding. </p><dl class="section pre"><dt>Precondition</dt><dd>The username is UTF-8 prepared with SASLprep as a query string, or is unchanged by that preparation. </dd></dl>
+<p>Authenticate the server-final wire message and close the exchange. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">server_final</td><td>Complete wire message received from the server. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Success only if the server's signature matches the expected signature. </dd></dl>
 
 </div>
 </div>

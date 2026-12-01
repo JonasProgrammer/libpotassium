@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,11 +119,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structpotassiu
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::sign::signature_buffer&lt; A &gt; Struct Template Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8sign.html">potassium.sign</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::sign::signature_buffer&lt; A &gt; Struct Template Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__sign.html">Signatures</a> &raquo; <a class="el" href="group__potassium__sign__keys.html">Signing keys</a> &#124; <a class="el" href="group__potassium__sign.html">Signatures</a> &raquo; <a class="el" href="group__potassium__sign__message.html">One-shot Ed25519</a> &#124; module <a class="el" href="module__potassium_8sign.html">potassium.sign</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Copyable wire representation of a signature for algorithm A.  
+<p>Copyable wire representation of a signature.  
  <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -141,7 +142,13 @@ std::array&lt; std::byte, <a class="el" href="structpotassium_1_1algorithm__trai
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;class A&gt;<br />
-struct potassium::sign::signature_buffer&lt; A &gt;</div><p>Copyable wire representation of a signature for algorithm A. </p>
+struct potassium::sign::signature_buffer&lt; A &gt;</div><p>Copyable wire representation of a signature. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">A</td><td>Signature algorithm tag. </td></tr>
+  </table>
+  </dd>
+</dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="acf9ef8773016967f744d6cf02aefa560" name="acf9ef8773016967f744d6cf02aefa560"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acf9ef8773016967f744d6cf02aefa560">&#9670;&#160;</a></span>bytes() <span class="overload">[1/2]</span></h2>

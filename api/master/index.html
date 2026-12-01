@@ -6,7 +6,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.17.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>libpotassium: potassium</title>
+<title>libpotassium: libpotassium API reference</title>
 <link rel="icon" href="libpotassium-banana-flame.svg" type="image/svg+xml" />
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,10 +119,50 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 </div>
 
 <div><div class="header">
-  <div class="headertitle"><div class="title">potassium </div></div>
+  <div class="headertitle"><div class="title">libpotassium API reference </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><dl class="section pre"><dt>Precondition</dt><dd>Call <code><a class="el" href="namespacepotassium.html#a9b3a46297efeede33aa5434664f90a82" title="Initialize libsodium or throw std::runtime_error on failure.">potassium::init()</a></code> once successfully before using the module (and submodule) API. </dd></dl>
+<div class="textblock"><p>Import <code>potassium</code> for the main library or use a narrower module shown on each topic page. Call <a class="el" href="group__potassium__core.html#ga9b3a46297efeede33aa5434664f90a82" title="potassium::init()">potassium::init()</a> successfully before using the library.</p>
+<div class="fragment"><div class="line"><span class="keyword">import</span> <a class="code" href="module__potassium.html">potassium</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main()</div>
+<div class="line">{</div>
+<div class="line">    <a class="code hl_function" href="group__potassium__core.html#ga9b3a46297efeede33aa5434664f90a82">potassium::init</a>();</div>
+<div class="line">}</div>
+<div class="ttc" id="agroup__potassium__core_html_ga9b3a46297efeede33aa5434664f90a82"><div class="ttname"><a href="group__potassium__core.html#ga9b3a46297efeede33aa5434664f90a82">potassium::init</a></div><div class="ttdeci">void init()</div></div>
+<div class="ttc" id="amodule__potassium_html"><div class="ttname"><a href="module__potassium.html">potassium</a></div><div class="ttdoc">Complete libpotassium API, including version information.</div></div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="api_topics"></a>
+Browse by task</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Task  </th><th class="markdownTableHeadNone">API  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Initialize, generate keys, or protect sensitive memory  </td><td class="markdownTableBodyNone"><a class="el" href="group__potassium__core.html" title="Core facilities">Core facilities</a>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Encrypt messages with a shared key and associated data  </td><td class="markdownTableBodyNone"><a class="el" href="group__potassium__aead.html" title="Authenticated encryption (AEAD)">Authenticated encryption (AEAD)</a>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Encrypt messages with a shared key  </td><td class="markdownTableBodyNone"><a class="el" href="group__potassium__secretbox.html" title="SecretBox">SecretBox</a>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Encrypt an ordered sequence of records  </td><td class="markdownTableBodyNone"><a class="el" href="group__potassium__secretstream.html" title="Encrypted record streams">Encrypted record streams</a>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Encrypt with public keys, including anonymous sealed messages  </td><td class="markdownTableBodyNone"><a class="el" href="group__potassium__box.html" title="Box">Box</a>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Sign or verify messages  </td><td class="markdownTableBodyNone"><a class="el" href="group__potassium__sign.html" title="Signatures">Signatures</a>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Hash a message or an incremental stream  </td><td class="markdownTableBodyNone"><a class="el" href="group__potassium__hash.html" title="Hashing and keyed digests">Hashing and keyed digests</a>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Compute or verify an HMAC  </td><td class="markdownTableBodyNone"><a class="el" href="group__potassium__auth.html" title="HMAC authentication">HMAC authentication</a>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Agree on shared material or derive keys  </td><td class="markdownTableBodyNone"><a class="el" href="group__potassium__dh.html" title="X25519 key agreement">X25519 key agreement</a> and <a class="el" href="group__potassium__kdf.html" title="HKDF key derivation">HKDF key derivation</a>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Establish a shared secret with a recipient's public key  </td><td class="markdownTableBodyNone"><a class="el" href="group__potassium__kem.html" title="Key encapsulation (X-Wing)">Key encapsulation (X-Wing)</a>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Use a protocol supplied by Contrib  </td><td class="markdownTableBodyNone"><a class="el" href="group__potassium__contrib.html" title="Contrib">Contrib</a>  </td></tr>
+</table>
+<h1 class="doxsection"><a class="anchor" id="api_conventions"></a>
+Calling conventions</h1>
+<p>Byte spans borrow caller-owned storage. The <code>_into</code> functions write into caller-supplied destinations. Consult each operation for the required sizes and allowed overlap.</p>
+<p>For fallible cryptographic operations, the <code>std::nothrow</code> overload returns a <code>std::expected</code> carrying a value or an <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069" title="potassium::errc">potassium::errc</a>. The throwing overload reports cryptographic failure with <a class="el" href="classpotassium_1_1crypto__error.html" title="potassium::crypto_error">potassium::crypto_error</a> and allocation failure with <code>std::bad_alloc</code>. </p>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->

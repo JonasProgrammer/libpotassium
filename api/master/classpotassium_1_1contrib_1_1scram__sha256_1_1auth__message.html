@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,7 +119,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classpotassium
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::contrib::scram_sha256::auth_message Class Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8contrib.html">potassium.contrib</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::contrib::scram_sha256::auth_message Class Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__contrib.html">Contrib</a> &raquo; <a class="el" href="group__potassium__scram.html">SCRAM-SHA-256</a> &raquo; <a class="el" href="group__potassium__scram__transcript.html">Transcript proofs</a> &#124; module <a class="el" href="module__potassium_8contrib.html">potassium.contrib</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -169,6 +170,14 @@ template&lt;detail::borrowed_text First, detail::borrowed_text Challenge, detail
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Borrow the three fragments for the current exchange. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">client_first_bare</td><td>The client-first message with the GS2 header removed. </td></tr>
+    <tr><td class="paramname">server_first</td><td>The complete server-first message. </td></tr>
+    <tr><td class="paramname">client_final_without_proof</td><td>The client-final message excluding the comma and <span class="tt">p</span> attribute. </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section pre"><dt>Precondition</dt><dd>The fragments remain valid and unchanged through every use of this view. </dd>
 <dd>
 The caller validates the messages for the current exchange, including the nonce and channel binding. </dd>

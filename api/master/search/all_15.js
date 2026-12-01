@@ -1,18 +1,13 @@
 var searchData=
 [
-  ['xchacha20poly1305_0',['xchacha20poly1305',['../structpotassium_1_1secretbox_1_1xchacha20poly1305.html',1,'']]],
-  ['xchacha20poly1305_5fietf_1',['xchacha20poly1305_ietf',['../structpotassium_1_1aead_1_1xchacha20poly1305__ietf.html',1,'']]],
-  ['xchacha_5fkey_5fref_2',['xchacha_key_ref',['../namespacepotassium_1_1secretbox.html#a403919290c6581fbb5713e2c8d4e7105',1,'potassium::secretbox']]],
-  ['xchacha_5fnonce_5fbuffer_3',['xchacha_nonce_buffer',['../namespacepotassium_1_1secretbox.html#acfbbbc7ca370ed14dd342fe7f7b5a52f',1,'potassium::secretbox']]],
-  ['xchacha_5fnonce_5fref_4',['xchacha_nonce_ref',['../namespacepotassium_1_1secretbox.html#ab9abf10de0d621be7ff9a9fc17c09fb8',1,'potassium::secretbox']]],
-  ['xchacha_5fprecomputed_5fref_5',['xchacha_precomputed_ref',['../namespacepotassium_1_1box.html#ad72ddbae3e6306ea3a6a4fe4d56368b4',1,'potassium::box']]],
-  ['xchacha_5fprivate_5fref_6',['xchacha_private_ref',['../namespacepotassium_1_1box.html#a5d050d3170dd853c3df677b0aeff4a9f',1,'potassium::box']]],
-  ['xchacha_5fseal_5fresult_7',['xchacha_seal_result',['../namespacepotassium_1_1secretbox.html#a30442ddd20b197d618bf9c3311dbaaf9',1,'potassium::secretbox']]],
-  ['xsalsa20poly1305_8',['xsalsa20poly1305',['../structpotassium_1_1secretbox_1_1xsalsa20poly1305.html',1,'']]],
-  ['xsalsa_5fkey_5fref_9',['xsalsa_key_ref',['../namespacepotassium_1_1secretbox.html#a39589c858e311dc8f1228211ebd0d99e',1,'potassium::secretbox']]],
-  ['xsalsa_5fnonce_5fbuffer_10',['xsalsa_nonce_buffer',['../namespacepotassium_1_1secretbox.html#a41642abb256d8fd96c9cacaa84a4d01b',1,'potassium::secretbox']]],
-  ['xsalsa_5fnonce_5fref_11',['xsalsa_nonce_ref',['../namespacepotassium_1_1secretbox.html#af41c24adc5022b9c18a32c3c0043c604',1,'potassium::secretbox']]],
-  ['xsalsa_5fprecomputed_5fref_12',['xsalsa_precomputed_ref',['../namespacepotassium_1_1box.html#ae1cf5f6673e6e17685217ff06ae9bb78',1,'potassium::box']]],
-  ['xsalsa_5fprivate_5fref_13',['xsalsa_private_ref',['../namespacepotassium_1_1box.html#af0ae769980654ffb62f354d12e4d9989',1,'potassium::box']]],
-  ['xsalsa_5fseal_5fresult_14',['xsalsa_seal_result',['../namespacepotassium_1_1secretbox.html#a06bf3861373df8becb16922aba647f3d',1,'potassium::secretbox']]]
+  ['wing_0',['Key encapsulation (X-Wing)',['../group__potassium__kem.html',1,'']]],
+  ['wipe_1',['wipe',['../group__potassium__memory.html#ga14082badc715bd43bddf6e544859688a',1,'potassium']]],
+  ['wire_5fname_2',['wire_name',['../structpotassium_1_1contrib_1_1noise_1_1dh__traits_3_01potassium_1_1dh_1_1x25519_01_4.html#ac84124e5c63c837a4e78f9b80f6e56d4',1,'potassium::contrib::noise::dh_traits&lt; potassium::dh::x25519 &gt;::wire_name'],['../structpotassium_1_1contrib_1_1noise_1_1cipher__traits_3_01potassium_1_1aead_1_1chacha20poly1305__ietf_01_4.html#a3d4812a2f3a487e362a15700d14ef263',1,'potassium::contrib::noise::cipher_traits&lt; potassium::aead::chacha20poly1305_ietf &gt;::wire_name'],['../structpotassium_1_1contrib_1_1noise_1_1hash__traits_3_01potassium_1_1hash_1_1sha256_01_4.html#a64969abb7d2c4219d6bf933a8b2001f4',1,'potassium::contrib::noise::hash_traits&lt; potassium::hash::sha256 &gt;::wire_name'],['../structpotassium_1_1contrib_1_1noise_1_1hash__traits_3_01potassium_1_1hash_1_1sha512_01_4.html#aeb70481e5af09053262388cb661fb983',1,'potassium::contrib::noise::hash_traits&lt; potassium::hash::sha512 &gt;::wire_name']]],
+  ['with_20a_20shared_20key_3',['with a shared key',['../group__potassium__box__xsalsa__combined__precomputed.html',1,'Combined messages with a shared key'],['../group__potassium__box__xchacha__combined__precomputed.html',1,'Combined messages with a shared key'],['../group__potassium__box__xsalsa__detached__precomputed.html',1,'Detached messages with a shared key'],['../group__potassium__box__xchacha__detached__precomputed.html',1,'Detached messages with a shared key']]],
+  ['with_20local_20and_20peer_20keys_4',['with local and peer keys',['../group__potassium__box__xsalsa__combined.html',1,'Combined messages with local and peer keys'],['../group__potassium__box__xchacha__combined.html',1,'Combined messages with local and peer keys'],['../group__potassium__box__xsalsa__detached.html',1,'Detached messages with local and peer keys'],['../group__potassium__box__xchacha__detached.html',1,'Detached messages with local and peer keys']]],
+  ['with_20xchacha20_20poly1305_5',['Curve25519 with XChaCha20-Poly1305',['../group__potassium__box__xchacha.html',1,'']]],
+  ['with_20xsalsa20_20poly1305_6',['Curve25519 with XSalsa20-Poly1305',['../group__potassium__box__xsalsa.html',1,'']]],
+  ['writable_5fbytes_7',['writable_bytes',['../classpotassium_1_1key__buffer__storage.html#afb796b2a7c8582be39ba3e2f61b19316',1,'potassium::key_buffer_storage::writable_bytes()'],['../classpotassium_1_1secret__key.html#ac1075d7e174d72f20eb997895bd59229',1,'potassium::secret_key::writable_bytes()']]],
+  ['write_8',['write',['../group__potassium__noise__handshake.html#ggad2af37d9b7ef3f4effbd039803f47373aefb2a684e4afb7d55e6147fbe5a332ee',1,'potassium::contrib::noise']]],
+  ['write_5fmessage_5finto_9',['write_message_into',['../classpotassium_1_1contrib_1_1noise_1_1detail_1_1handshake.html#acc9451318019e7b23bbefdb7ef0ca49b',1,'potassium::contrib::noise::detail::handshake::write_message_into(read_bytes payload, std::span&lt; write_bytes const &gt; fields)'],['../classpotassium_1_1contrib_1_1noise_1_1detail_1_1handshake.html#a4790445bb79ef0e2d06697bc55f7bb20',1,'potassium::contrib::noise::detail::handshake::write_message_into(read_bytes payload, std::span&lt; write_bytes const &gt; fields, std::nothrow_t const &amp;) noexcept']]]
 ];

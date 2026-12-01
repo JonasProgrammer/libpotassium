@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -121,20 +122,22 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacemembe
 <div class="textblock">Here is a list of all documented namespace functions with links to the namespaces they belong to:</div>
 
 <h3 class="doxsection"><a id="index_s" name="index_s"></a>- s -</h3><ul>
-<li>seal()&#160;:&#160;<a class="el" href="namespacepotassium_1_1aead.html#ac09f2e233fd8cba345d5b2f457f4c527">potassium::aead</a>, <a class="el" href="namespacepotassium_1_1box.html#a6830a2e3ea673899c7ec33239f734d14">potassium::box</a>, <a class="el" href="namespacepotassium_1_1secretbox.html#ace1ebba16597a479f31ab4a3e9e11ec7">potassium::secretbox</a></li>
-<li>seal_anonymous()&#160;:&#160;<a class="el" href="namespacepotassium_1_1box.html#a04e23c0a6554790403e0bf389aa5ec4b">potassium::box</a></li>
-<li>seal_anonymous_into()&#160;:&#160;<a class="el" href="namespacepotassium_1_1box.html#a1a44ef808fc2c528d88f9e77d21058cd">potassium::box</a></li>
-<li>seal_detached()&#160;:&#160;<a class="el" href="namespacepotassium_1_1aead.html#a021f328af14b2a8e570afe3caba4dcb1">potassium::aead</a>, <a class="el" href="namespacepotassium_1_1box.html#ad855ae62ed4861747298dd1f8cefad33">potassium::box</a>, <a class="el" href="namespacepotassium_1_1secretbox.html#a9cfd06830e4d64de2f0397d4e1de4ad2">potassium::secretbox</a></li>
-<li>seal_detached_into()&#160;:&#160;<a class="el" href="namespacepotassium_1_1aead.html#a83b01ca7c0a15cd0d3f2051808206077">potassium::aead</a>, <a class="el" href="namespacepotassium_1_1box.html#a0aa838bd3d762db530961fbc7c4c6033">potassium::box</a>, <a class="el" href="namespacepotassium_1_1secretbox.html#aff0dd906cc862700093b7361888d41e5">potassium::secretbox</a></li>
-<li>seal_into()&#160;:&#160;<a class="el" href="namespacepotassium_1_1aead.html#af7c824d276cde25aab7555499e0f54f7">potassium::aead</a>, <a class="el" href="namespacepotassium_1_1box.html#a24da76ab177cbb33adbbf45a5ead23e3">potassium::box</a>, <a class="el" href="namespacepotassium_1_1secretbox.html#a4f612708878cc6b7fe0c1d219db1e62d">potassium::secretbox</a></li>
-<li>seed_from_secret_key()&#160;:&#160;<a class="el" href="namespacepotassium_1_1sign.html#a82f93b840b9d3e714390d296899f2f76">potassium::sign</a></li>
-<li>seed_from_secret_key_into()&#160;:&#160;<a class="el" href="namespacepotassium_1_1sign.html#a89689f1ca97f866081a41895b32e1bf8">potassium::sign</a></li>
-<li>sign()&#160;:&#160;<a class="el" href="namespacepotassium_1_1sign.html#ab87118c1194c7e63fe1b13478422bee7">potassium::sign</a></li>
-<li>sign_detached()&#160;:&#160;<a class="el" href="namespacepotassium_1_1sign.html#a94708d7b82e33b15f95913e5728987ec">potassium::sign</a></li>
-<li>sign_into()&#160;:&#160;<a class="el" href="namespacepotassium_1_1sign.html#a3f31e4139a23695ce942e937ae0590bc">potassium::sign</a></li>
-<li>start_prehash()&#160;:&#160;<a class="el" href="namespacepotassium_1_1sign.html#a4ad5a3675a5fee414fab8675d0a00192">potassium::sign</a></li>
-<li>start_pull()&#160;:&#160;<a class="el" href="namespacepotassium_1_1secretstream.html#a6733dea1240457fdc1829e31ccdedf3c">potassium::secretstream</a></li>
-<li>start_push()&#160;:&#160;<a class="el" href="namespacepotassium_1_1secretstream.html#a8823e9613d334719f0f720f41bc7135f">potassium::secretstream</a></li>
+<li>seal()&#160;:&#160;<a class="el" href="group__potassium__aead__combined.html#gac09f2e233fd8cba345d5b2f457f4c527">potassium::aead</a>, <a class="el" href="group__potassium__box__xsalsa__combined.html#ga6830a2e3ea673899c7ec33239f734d14">potassium::box</a>, <a class="el" href="group__potassium__secretbox__xchacha__combined.html#gace1ebba16597a479f31ab4a3e9e11ec7">potassium::secretbox</a></li>
+<li>seal_anonymous()&#160;:&#160;<a class="el" href="group__potassium__box__xsalsa__anonymous.html#ga04e23c0a6554790403e0bf389aa5ec4b">potassium::box</a></li>
+<li>seal_anonymous_into()&#160;:&#160;<a class="el" href="group__potassium__box__xsalsa__anonymous.html#ga1a44ef808fc2c528d88f9e77d21058cd">potassium::box</a></li>
+<li>seal_detached()&#160;:&#160;<a class="el" href="group__potassium__aead__detached.html#ga021f328af14b2a8e570afe3caba4dcb1">potassium::aead</a>, <a class="el" href="group__potassium__box__xsalsa__detached.html#gad855ae62ed4861747298dd1f8cefad33">potassium::box</a>, <a class="el" href="group__potassium__secretbox__xchacha__detached.html#ga9cfd06830e4d64de2f0397d4e1de4ad2">potassium::secretbox</a></li>
+<li>seal_detached_into()&#160;:&#160;<a class="el" href="group__potassium__aead__detached.html#ga83b01ca7c0a15cd0d3f2051808206077">potassium::aead</a>, <a class="el" href="group__potassium__box__xsalsa__detached.html#ga0aa838bd3d762db530961fbc7c4c6033">potassium::box</a>, <a class="el" href="group__potassium__secretbox__xchacha__detached.html#gaff0dd906cc862700093b7361888d41e5">potassium::secretbox</a></li>
+<li>seal_into()&#160;:&#160;<a class="el" href="group__potassium__aead__combined.html#gaf7c824d276cde25aab7555499e0f54f7">potassium::aead</a>, <a class="el" href="group__potassium__box__xsalsa__combined.html#ga24da76ab177cbb33adbbf45a5ead23e3">potassium::box</a>, <a class="el" href="group__potassium__secretbox__xchacha__combined.html#ga4f612708878cc6b7fe0c1d219db1e62d">potassium::secretbox</a></li>
+<li>seed_from_secret_key()&#160;:&#160;<a class="el" href="group__potassium__sign__keys.html#ga82f93b840b9d3e714390d296899f2f76">potassium::sign</a></li>
+<li>seed_from_secret_key_into()&#160;:&#160;<a class="el" href="group__potassium__sign__keys.html#ga89689f1ca97f866081a41895b32e1bf8">potassium::sign</a></li>
+<li>sign()&#160;:&#160;<a class="el" href="group__potassium__sign__message.html#gab87118c1194c7e63fe1b13478422bee7">potassium::sign</a></li>
+<li>sign_detached()&#160;:&#160;<a class="el" href="group__potassium__sign__message.html#ga94708d7b82e33b15f95913e5728987ec">potassium::sign</a></li>
+<li>sign_into()&#160;:&#160;<a class="el" href="group__potassium__sign__message.html#ga3f31e4139a23695ce942e937ae0590bc">potassium::sign</a></li>
+<li>start_initiator()&#160;:&#160;<a class="el" href="group__potassium__noise__handshake.html#ga57e29d3aeb4d622d2d91e1f0f91431d9">potassium::contrib::noise</a></li>
+<li>start_prehash()&#160;:&#160;<a class="el" href="group__potassium__sign__prehash.html#ga4ad5a3675a5fee414fab8675d0a00192">potassium::sign</a></li>
+<li>start_pull()&#160;:&#160;<a class="el" href="group__potassium__secretstream.html#ga6733dea1240457fdc1829e31ccdedf3c">potassium::secretstream</a></li>
+<li>start_push()&#160;:&#160;<a class="el" href="group__potassium__secretstream.html#ga8823e9613d334719f0f720f41bc7135f">potassium::secretstream</a></li>
+<li>start_responder()&#160;:&#160;<a class="el" href="group__potassium__noise__handshake.html#ga0d467743071b230e932399a1a838085d">potassium::contrib::noise</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

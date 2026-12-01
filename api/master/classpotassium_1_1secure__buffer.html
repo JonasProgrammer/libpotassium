@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,16 +119,14 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classpotassium
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::secure_buffer Class Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8core.html">potassium.core</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::secure_buffer Class Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__core.html">Core facilities</a> &raquo; <a class="el" href="group__potassium__memory.html">Secure memory</a> &#124; module <a class="el" href="module__potassium_8core.html">potassium.core</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Fixed-length guarded storage. The allocator wipes released bytes.  
- <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aaef5b4945d524927220da1aa4e160ee5" id="r_aaef5b4945d524927220da1aa4e160ee5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aaef5b4945d524927220da1aa4e160ee5">secure_buffer</a> (std::size_t size)</td></tr>
+<tr class="memdesc:aaef5b4945d524927220da1aa4e160ee5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate a zero-initialized guarded buffer.  <br /></td></tr>
 <tr class="memitem:a905b95b95344ac88adc47d3ee2928e78" id="r_a905b95b95344ac88adc47d3ee2928e78"><td class="memItemLeft"><a id="a905b95b95344ac88adc47d3ee2928e78" name="a905b95b95344ac88adc47d3ee2928e78"></a>
 &#160;</td><td class="memItemRight"><b>secure_buffer</b> (secure_buffer &amp;&amp;) noexcept=default</td></tr>
 <tr class="memdesc:a905b95b95344ac88adc47d3ee2928e78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfers ownership of the guarded storage. <br /></td></tr>
@@ -165,9 +164,18 @@ std::span&lt; std::byte const &gt;&#160;</td><td class="memItemRight"><b>bytes</
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Allocate a zero-initialized guarded buffer. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">size</td><td>Number of zero-initialized bytes in the guarded allocation. </td></tr>
+    <tr><td class="paramname">size</td><td>Number of bytes in the buffer. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>If allocation fails. </td></tr>
+    <tr><td class="paramname">std::length_error</td><td>If the requested size exceeds the container's capacity limit. </td></tr>
   </table>
   </dd>
 </dl>

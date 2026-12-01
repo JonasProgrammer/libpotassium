@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,7 +119,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classpotassium
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::sign::inplace_state Class Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8sign.html">potassium.sign</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::sign::inplace_state Class Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__sign.html">Signatures</a> &raquo; <a class="el" href="group__potassium__sign__prehash.html">Multipart Ed25519ph</a> &#124; module <a class="el" href="module__potassium_8sign.html">potassium.sign</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -131,7 +132,10 @@ Public Member Functions</h2></td></tr>
 &#160;</td><td class="memItemRight"><b>inplace_state</b> (inplace_state const &amp;)=delete</td></tr>
 <tr class="memitem:ab32fba63c4d3caa1262d48c520bbc576" id="r_ab32fba63c4d3caa1262d48c520bbc576"><td class="memItemLeft"><a id="ab32fba63c4d3caa1262d48c520bbc576" name="ab32fba63c4d3caa1262d48c520bbc576"></a>
 inplace_state &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (inplace_state const &amp;)=delete</td></tr>
-<tr class="memitem:a8c86a4dd66386d2eaeb48966aeded017" id="r_a8c86a4dd66386d2eaeb48966aeded017"><td class="memItemLeft"><a class="el" href="namespacepotassium_1_1sign.html#a1f63185ca52bd9fa00395d4d8e4a1b78">state_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a8c86a4dd66386d2eaeb48966aeded017">get</a> () &amp;noexcept</td></tr>
+<tr class="memitem:a8d2460869acc126d5da4c6c50c6dab58" id="r_a8d2460869acc126d5da4c6c50c6dab58"><td class="memItemLeft"><a id="a8d2460869acc126d5da4c6c50c6dab58" name="a8d2460869acc126d5da4c6c50c6dab58"></a>
+&#160;</td><td class="memItemRight"><b>~inplace_state</b> ()</td></tr>
+<tr class="memdesc:a8d2460869acc126d5da4c6c50c6dab58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wipe the state before releasing its storage. <br /></td></tr>
+<tr class="memitem:a8c86a4dd66386d2eaeb48966aeded017" id="r_a8c86a4dd66386d2eaeb48966aeded017"><td class="memItemLeft"><a class="el" href="group__potassium__sign__prehash.html#ga1f63185ca52bd9fa00395d4d8e4a1b78">state_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a8c86a4dd66386d2eaeb48966aeded017">get</a> () &amp;noexcept</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Immobile, inline storage that can back an Ed25519ph operation. </p>
@@ -146,7 +150,7 @@ inplace_state &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (inplace
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespacepotassium_1_1sign.html#a1f63185ca52bd9fa00395d4d8e4a1b78">state_type</a> &amp; potassium::sign::inplace_state::get </td>
+          <td class="memname"><a class="el" href="group__potassium__sign__prehash.html#ga1f63185ca52bd9fa00395d4d8e4a1b78">state_type</a> &amp; potassium::sign::inplace_state::get </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> &amp;</td>

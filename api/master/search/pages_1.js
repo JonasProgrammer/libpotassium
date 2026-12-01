@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['list_0',['Deprecated List',['../deprecated.html',1,'']]]
+  ['browse_20by_20task_0',['Browse by task',['../index.html#api_topics',1,'']]],
+  ['by_20task_1',['Browse by task',['../index.html#api_topics',1,'']]]
 ];

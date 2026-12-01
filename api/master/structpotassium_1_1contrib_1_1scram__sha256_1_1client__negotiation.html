@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,7 +119,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structpotassiu
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::contrib::scram_sha256::client_negotiation Struct Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8contrib.html">potassium.contrib</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::contrib::scram_sha256::client_negotiation Struct Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__contrib.html">Contrib</a> &raquo; <a class="el" href="group__potassium__scram.html">SCRAM-SHA-256</a> &raquo; <a class="el" href="group__potassium__scram__exchange.html">SASL exchanges</a> &#124; module <a class="el" href="module__potassium_8contrib.html">potassium.contrib</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -135,7 +136,7 @@ std::optional&lt; <a class="el" href="structpotassium_1_1contrib_1_1scram__sha25
 <tr class="memdesc:a03d08624dfc04245f56bfe42a16f5cac"><td class="mdescLeft">&#160;</td><td class="mdescRight">The client's binding for the current secure channel, if available. <br /></td></tr>
 <tr class="memitem:a02d05beb684c3d3955b3b432b81bd036" id="r_a02d05beb684c3d3955b3b432b81bd036"><td class="memItemLeft"><a id="a02d05beb684c3d3955b3b432b81bd036" name="a02d05beb684c3d3955b3b432b81bd036"></a>
 bool&#160;</td><td class="memItemRight"><b>require_channel_binding</b> = false</td></tr>
-<tr class="memdesc:a02d05beb684c3d3955b3b432b81bd036"><td class="mdescLeft">&#160;</td><td class="mdescRight">Require SCRAM-SHA-256-PLUS to be available. <br /></td></tr>
+<tr class="memdesc:a02d05beb684c3d3955b3b432b81bd036"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fail unless SCRAM-SHA-256-PLUS can be selected for this connection. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Mechanism negotiation and channel binding for one client exchange. </p>

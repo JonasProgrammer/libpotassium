@@ -5,13 +5,65 @@ module;
 #include <sodium/crypto_aead_aes256gcm.h>
 
 /// @brief Authenticated encryption with associated data.
+/// @see @ref potassium_aead
 export module potassium.aead;
 
 export import potassium.core;
 import potassium.internal;
 import std;
 
-/// ChaCha20-Poly1305, AEGIS and AES-GCM authenticated encryption.
+/// @defgroup potassium_aead Authenticated encryption (AEAD)
+/// @brief Encrypt independent messages and authenticate associated data.
+///
+/// Associated data binds unencrypted bytes, such as protocol headers, to each message.
+/// The same bytes must be supplied when opening the message.
+/// Use @ref potassium_aead_combined for ciphertext with an appended authentication tag (MAC).
+/// Use @ref potassium_aead_detached for formats that store the ciphertext and MAC separately.
+///
+/// Pass a key convertible to `potassium::key_ref<A>` for a supported algorithm `A`.
+/// The key determines the algorithm and the required `nonce_ref<A>` type.
+/// AES256-GCM also accepts an lvalue @ref potassium::aead::aes256gcm_precomputed "aes256gcm_precomputed".
+///
+/// | Algorithm tag in `potassium::aead` | Key (bytes) | Nonce (bytes) | MAC (bytes) | Generated-nonce overloads |
+/// | --- | ---: | ---: | ---: | --- |
+/// | @ref potassium::aead::chacha20poly1305 "chacha20poly1305" | 32 | 8 | 16 | No |
+/// | @ref potassium::aead::chacha20poly1305_ietf "chacha20poly1305_ietf" | 32 | 12 | 16 | No |
+/// | @ref potassium::aead::xchacha20poly1305_ietf "xchacha20poly1305_ietf" (default) | 32 | 24 | 16 | Yes |
+/// | @ref potassium::aead::aegis128l "aegis128l" | 16 | 16 | 32 | Yes |
+/// | @ref potassium::aead::aegis256 "aegis256" | 32 | 32 | 32 | Yes |
+/// | @ref potassium::aead::aes256gcm "aes256gcm" | 32 | 12 | 16 | No |
+///
+/// For programmatic access, `algorithm_traits<A>` exposes `key_size`, `nonce_size`, `mac_size`, `messagebytes_max` and `random_nonce_enabled`.
+///
+/// Each explicit encryption nonce must be unique for its key.
+/// Retain or transmit the nonce with the ciphertext so the recipient can open it.
+/// The nonce can be public.
+
+/// @defgroup potassium_aead_combined Combined ciphertext
+/// @ingroup potassium_aead
+/// @brief Store the MAC at the end of the ciphertext.
+///
+/// Choose `seal` or `open` to allocate the output, or use an `_into` overload with an exact-size destination.
+/// The ciphertext format is encrypted bytes followed by the MAC.
+
+/// @defgroup potassium_aead_detached Detached ciphertext
+/// @ingroup potassium_aead
+/// @brief Store the ciphertext and MAC separately.
+///
+/// Choose `seal_detached` or `open_detached` to allocate the output, or use an `_into` overload with an exact-size destination.
+/// The detached ciphertext is the same size as the original message.
+
+/// @defgroup potassium_aead_precompute AES256-GCM key precomputation
+/// @ingroup potassium_aead
+/// @brief Reuse an expanded AES256-GCM key schedule across message operations.
+///
+/// Check @ref potassium::aead::aes256gcm_available "aes256gcm_available()" before selecting AES256-GCM.
+/// Pass a live @ref potassium::aead::aes256gcm_precomputed "aes256gcm_precomputed" lvalue to the combined or detached operations.
+/// A closed key schedule or unavailable AES256-GCM implementation causes message operations to fail.
+/// The schedule and the original key share the same nonce space.
+
+/// @brief ChaCha20-Poly1305, AEGIS and AES-GCM authenticated encryption.
+/// @see @ref potassium_aead
 export namespace potassium::aead
 {
 /// @struct potassium::aead::chacha20poly1305
@@ -41,9 +93,11 @@ struct aes256gcm;
 /// Default AEAD construction, supporting generated nonces.
 using default_algorithm = xchacha20poly1305_ietf;
 
+/// @ingroup potassium_aead_precompute
 /// Whether the current CPU supports the libsodium AES256-GCM implementation.
 [[nodiscard]] bool aes256gcm_available() noexcept;
 
+/// @ingroup potassium_aead_precompute
 /// Aligned backend state for caller-provided AES256-GCM precomputation storage.
 using aes256gcm_state_type = crypto_aead_aes256gcm_state;
 
@@ -266,7 +320,7 @@ struct backend
 
 export namespace potassium::aead
 {
-/// @name AES256-GCM precomputation
+/// @addtogroup potassium_aead_precompute
 /// @{
 
 /// Immobile, inline storage for an AES256-GCM key schedule.
@@ -286,10 +340,12 @@ private:
     aes256gcm_state_type state_{};
 };
 
-/// Expand a key directly in existing state storage.
+/// @brief Expand an AES256-GCM key in existing state storage.
+/// @param key The AES256-GCM key to expand.
+/// @param storage Idle storage transferred to the schedule on success.
 /// @pre Key bytes are disjoint from the state storage.
-/// @return The precomputed key or errc::crypto_failed if storage is empty, AES256-GCM is unavailable or precomputation fails.
 /// @note On failure the caller retains its storage, with no key material in it.
+/// @return The precomputed key or errc::crypto_failed if storage is empty, AES256-GCM is unavailable or precomputation fails.
 std::expected<aes256gcm_precomputed, errc> precompute_into(key_ref<aes256gcm> key, aes256gcm_state_storage&& storage, std::nothrow_t) noexcept;
 
 /// Move-only handle to idle storage for AES256-GCM precomputation.
@@ -315,7 +371,10 @@ public:
 
 private:
     friend class aes256gcm_precomputed;
+    /// @cond INTERNAL
     friend std::expected<aes256gcm_precomputed, errc> precompute_into(key_ref<aes256gcm>, aes256gcm_state_storage&&, std::nothrow_t) noexcept;
+
+    /// @endcond
 
     struct state_deleter
     {
@@ -345,7 +404,9 @@ public:
 
 private:
     friend detail::aes256gcm_state_ref detail::borrow_key(aes256gcm_precomputed const&) noexcept;
+    /// @cond INTERNAL
     friend std::expected<aes256gcm_precomputed, errc> precompute_into(key_ref<aes256gcm>, aes256gcm_state_storage&&, std::nothrow_t) noexcept;
+    /// @endcond
 
     explicit aes256gcm_precomputed(aes256gcm_state_storage&& storage) noexcept;
 
@@ -354,22 +415,30 @@ private:
     aes256gcm_state_storage storage_;
 };
 
-/// @overload
-/// @throws crypto_error If precomputation fails.
+/// @brief Expand an AES256-GCM key in existing state storage.
+/// @param key The AES256-GCM key to expand.
+/// @param storage Idle storage transferred to the schedule on success.
+/// @pre Key bytes are disjoint from the state storage.
+/// @note On failure the caller retains its storage, with no key material in it.
+/// @throws crypto_error If storage is empty, AES256-GCM is unavailable or precomputation fails.
 aes256gcm_precomputed precompute_into(key_ref<aes256gcm> key, aes256gcm_state_storage&& storage);
 
-/// Expand a key in newly allocated guarded state.
+/// @brief Expand an AES256-GCM key in newly allocated guarded state.
+/// @param key The AES256-GCM key to expand.
 /// @return The precomputed key, errc::crypto_failed on precomputation failure or errc::allocation_failed on allocation failure.
 std::expected<aes256gcm_precomputed, errc> precompute(key_ref<aes256gcm> key, std::nothrow_t) noexcept;
 
-/// @overload
-/// @throws crypto_error If precomputation fails.
+/// @brief Expand an AES256-GCM key in newly allocated guarded state.
+/// @param key The AES256-GCM key to expand.
+/// @throws crypto_error If AES256-GCM is unavailable or precomputation fails.
 /// @throws std::bad_alloc If allocation fails.
 aes256gcm_precomputed precompute(key_ref<aes256gcm> key);
 
 /// @}
 
-/// Combined ciphertext and its generated nonce.
+/// @ingroup potassium_aead_combined
+/// @brief Combined ciphertext and its generated nonce.
+/// @tparam A AEAD algorithm tag.
 template <Algorithm A = default_algorithm>
 struct seal_result
 {
@@ -379,53 +448,91 @@ struct seal_result
     nonce_buffer<A> nonce;
 };
 
-/// @name Message operations
-/// Each operation authenticates the supplied associated data verbatim.
-/// Pass an empty span when there is no associated data.
-/// @pre For encryption, plaintext length is at most algorithm_traits<A>::messagebytes_max.
-/// @pre For encryption, associated data fits a 64-bit byte count, or a 64-bit bit count for AES256-GCM and AEGIS.
-/// AES256-GCM returns errc::crypto_failed when unsupported or given a closed precomputed key.
+/// @addtogroup potassium_aead_combined
 /// @{
 
-/// Encrypt a message and append its MAC in caller storage.
-/// @pre Output is disjoint from all inputs and holds plaintext.size() plus mac_size bytes.
+/// @brief Encrypt a message and append its MAC in caller storage.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The key used to encrypt and authenticate the message.
+/// @param plaintext Message bytes to encrypt.
+/// @param ad Associated data to authenticate without encrypting it. Pass an empty span if unused.
+/// @param[out] out The combined ciphertext destination.
+/// @param nonce Nonce to use for this message.
+/// @pre The plaintext length is at most `algorithm_traits<A>::messagebytes_max`.
+/// @pre For AES256-GCM and AEGIS, the associated-data bit count fits in 64 bits.
+/// For the other algorithms, the associated-data byte count fits in 64 bits.
 /// @pre The nonce has never been used for encryption with this key.
-/// @return The result or errc::crypto_failed on encryption failure.
+/// @pre The output is disjoint from all inputs and has exactly `plaintext.size() + algorithm_traits<A>::mac_size` bytes.
+/// @return Success, or @c errc::crypto_failed if encryption fails or the AES256-GCM key cannot be used.
 template <detail::key K>
 std::expected<void, errc> seal_into(K&& key, std::span<std::byte const> plaintext, std::span<std::byte const> ad, std::span<std::byte> out, detail::nonce_for<K> nonce, std::nothrow_t) noexcept
 {
     return detail::backend<detail::key_ref_for<K>>::seal_into(detail::borrow_key(std::forward<K>(key)), plaintext, ad, out, nonce);
 }
 
-/// @overload
-/// @throws crypto_error If encryption fails.
+/// @brief Encrypt a message and append its MAC in caller storage.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The key used to encrypt and authenticate the message.
+/// @param plaintext Message bytes to encrypt.
+/// @param ad Associated data to authenticate without encrypting it. Pass an empty span if unused.
+/// @param[out] out The combined ciphertext destination.
+/// @param nonce Nonce to use for this message.
+/// @pre The plaintext length is at most `algorithm_traits<A>::messagebytes_max`.
+/// @pre For AES256-GCM and AEGIS, the associated-data bit count fits in 64 bits.
+/// For the other algorithms, the associated-data byte count fits in 64 bits.
+/// @pre The nonce has never been used for encryption with this key.
+/// @pre The output is disjoint from all inputs and has exactly `plaintext.size() + algorithm_traits<A>::mac_size` bytes.
+/// @throws crypto_error If encryption fails or the AES256-GCM key cannot be used.
 template <detail::key K>
 void seal_into(K&& key, std::span<std::byte const> plaintext, std::span<std::byte const> ad, std::span<std::byte> out, detail::nonce_for<K> nonce)
 {
     return internal::unwrap(aead::seal_into(std::forward<K>(key), plaintext, ad, out, nonce, std::nothrow));
 }
 
-/// Authenticate combined ciphertext and decrypt into caller storage.
-/// @pre Output is disjoint from all inputs and, for ciphertext of at least mac_size bytes, holds ciphertext.size() minus mac_size bytes.
+/// @brief Authenticate combined ciphertext and decrypt into caller storage.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The same key used to seal the message.
+/// @param ciphertext Encrypted bytes followed by the MAC.
+/// @param ad Associated data that was supplied when sealing.
+/// @param[out] out The plaintext destination.
+/// @param nonce Nonce supplied or generated when sealing.
+/// @pre The output is disjoint from all inputs. For valid input lengths and an available key, the output has exactly `ciphertext.size() - algorithm_traits<A>::mac_size` bytes.
 /// @note Authentication failure may clear the output.
-/// @return The result or errc::crypto_failed on authentication failure.
+/// @return Success, or @c errc::crypto_failed if the ciphertext or associated data has an invalid length, authentication fails or the AES256-GCM key cannot be used.
 template <detail::key K>
 std::expected<void, errc> open_into(K&& key, std::span<std::byte const> ciphertext, std::span<std::byte const> ad, std::span<std::byte> out, detail::nonce_for<K> nonce, std::nothrow_t) noexcept
 {
     return detail::backend<detail::key_ref_for<K>>::open_into(detail::borrow_key(std::forward<K>(key)), ciphertext, ad, out, nonce);
 }
 
-/// @overload
-/// @throws crypto_error If authentication fails.
+/// @brief Authenticate combined ciphertext and decrypt into caller storage.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The same key used to seal the message.
+/// @param ciphertext Encrypted bytes followed by the MAC.
+/// @param ad Associated data that was supplied when sealing.
+/// @param[out] out The plaintext destination.
+/// @param nonce Nonce supplied or generated when sealing.
+/// @pre The output is disjoint from all inputs. For valid input lengths and an available key, the output has exactly `ciphertext.size() - algorithm_traits<A>::mac_size` bytes.
+/// @note Authentication failure may clear the output.
+/// @throws crypto_error If authentication fails, the lengths are invalid or the AES256-GCM key cannot be used.
 template <detail::key K>
 void open_into(K&& key, std::span<std::byte const> ciphertext, std::span<std::byte const> ad, std::span<std::byte> out, detail::nonce_for<K> nonce)
 {
     return internal::unwrap(aead::open_into(std::forward<K>(key), ciphertext, ad, out, nonce, std::nothrow));
 }
 
-/// Encrypt into caller storage and return the generated nonce.
-/// @pre Output is disjoint from all inputs and holds plaintext.size() plus mac_size bytes.
-/// @return The result or errc::crypto_failed on encryption failure.
+/// @brief Encrypt a message, append its MAC in caller storage and return a generated nonce.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The key used to encrypt and authenticate the message.
+/// @param plaintext Message bytes to encrypt.
+/// @param ad Associated data to authenticate without encrypting it. Pass an empty span if unused.
+/// @param[out] out The combined ciphertext destination.
+/// @note This overload generates a nonce for XChaCha20-Poly1305 or AEGIS.
+/// @pre The plaintext length is at most `algorithm_traits<A>::messagebytes_max`.
+/// @pre For AEGIS, the associated-data bit count fits in 64 bits.
+/// For XChaCha20-Poly1305, the associated-data byte count fits in 64 bits.
+/// @pre The output is disjoint from all inputs and has exactly `plaintext.size() + algorithm_traits<A>::mac_size` bytes.
+/// @return The generated nonce, or @c errc::crypto_failed if encryption fails.
 template <detail::random_nonce_key K>
 [[nodiscard("Retain the nonce to open the ciphertext")]] std::expected<nonce_buffer<detail::algorithm_for<K>>, errc> seal_into(K&& key,
                                                                                                                                std::span<std::byte const> plaintext,
@@ -436,7 +543,18 @@ template <detail::random_nonce_key K>
     return internal::seal_into_with_nonce<detail::algorithm_for<K>>([&](auto& nonce) { return aead::seal_into(std::forward<K>(key), plaintext, ad, out, nonce, std::nothrow); });
 }
 
-/// @overload
+/// @brief Encrypt a message, append its MAC in caller storage and return a generated nonce.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The key used to encrypt and authenticate the message.
+/// @param plaintext Message bytes to encrypt.
+/// @param ad Associated data to authenticate without encrypting it. Pass an empty span if unused.
+/// @param[out] out The combined ciphertext destination.
+/// @note This overload generates a nonce for XChaCha20-Poly1305 or AEGIS.
+/// @pre The plaintext length is at most `algorithm_traits<A>::messagebytes_max`.
+/// @pre For AEGIS, the associated-data bit count fits in 64 bits.
+/// For XChaCha20-Poly1305, the associated-data byte count fits in 64 bits.
+/// @pre The output is disjoint from all inputs and has exactly `plaintext.size() + algorithm_traits<A>::mac_size` bytes.
+/// @return The generated nonce.
 /// @throws crypto_error If encryption fails.
 template <detail::random_nonce_key K>
 [[nodiscard("Retain the nonce to open the ciphertext")]] nonce_buffer<detail::algorithm_for<K>> seal_into(K&& key,
@@ -447,9 +565,18 @@ template <detail::random_nonce_key K>
     return internal::unwrap(aead::seal_into(std::forward<K>(key), plaintext, ad, out, std::nothrow));
 }
 
-/// Encrypt a message, returning encrypted bytes followed by their MAC.
+/// @brief Encrypt a message and return the ciphertext with its MAC appended.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The key used to encrypt and authenticate the message.
+/// @param plaintext Message bytes to encrypt.
+/// @param ad Associated data to authenticate without encrypting it. Pass an empty span if unused.
+/// @param nonce Nonce to use for this message.
+/// @pre The plaintext length is at most `algorithm_traits<A>::messagebytes_max`.
+/// @pre For AES256-GCM and AEGIS, the associated-data bit count fits in 64 bits.
+/// For the other algorithms, the associated-data byte count fits in 64 bits.
 /// @pre The nonce has never been used for encryption with this key.
-/// @return The result or errc::crypto_failed on encryption failure or errc::allocation_failed on allocation failure.
+/// @return Combined ciphertext, or @c errc::crypto_failed if encryption fails or the AES256-GCM key cannot be used.
+/// Allocation failure yields @c errc::allocation_failed.
 template <detail::key K>
 std::expected<std::vector<std::byte>, errc> seal(K&& key, std::span<std::byte const> plaintext, std::span<std::byte const> ad, detail::nonce_for<K> nonce, std::nothrow_t) noexcept
 {
@@ -457,17 +584,36 @@ std::expected<std::vector<std::byte>, errc> seal(K&& key, std::span<std::byte co
     return internal::allocate_ciphertext<detail::algorithm_for<K>>(plaintext.size(), [&](auto& out) { return aead::seal_into(std::forward<K>(key), plaintext, ad, out, nonce, std::nothrow); });
 }
 
-/// @overload
-/// @throws crypto_error If encryption fails.
-/// @throws std::bad_alloc If allocation fails.
+/// @brief Encrypt a message and return the ciphertext with its MAC appended.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The key used to encrypt and authenticate the message.
+/// @param plaintext Message bytes to encrypt.
+/// @param ad Associated data to authenticate without encrypting it. Pass an empty span if unused.
+/// @param nonce Nonce to use for this message.
+/// @pre The plaintext length is at most `algorithm_traits<A>::messagebytes_max`.
+/// @pre For AES256-GCM and AEGIS, the associated-data bit count fits in 64 bits.
+/// For the other algorithms, the associated-data byte count fits in 64 bits.
+/// @pre The nonce has never been used for encryption with this key.
+/// @return Combined ciphertext.
+/// @throws crypto_error If encryption fails or the AES256-GCM key cannot be used.
+/// @throws std::bad_alloc If the result buffer cannot be allocated.
 template <detail::key K>
 std::vector<std::byte> seal(K&& key, std::span<std::byte const> plaintext, std::span<std::byte const> ad, detail::nonce_for<K> nonce)
 {
     return internal::unwrap(aead::seal(std::forward<K>(key), plaintext, ad, nonce, std::nothrow));
 }
 
-/// Encrypt a message and return combined ciphertext and its generated nonce.
-/// @return The result or errc::crypto_failed on encryption failure or errc::allocation_failed on allocation failure.
+/// @brief Encrypt a message and return combined ciphertext and its generated nonce.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The key used to encrypt and authenticate the message.
+/// @param plaintext Message bytes to encrypt.
+/// @param ad Associated data to authenticate without encrypting it. Pass an empty span if unused.
+/// @note This overload generates a nonce for XChaCha20-Poly1305 or AEGIS.
+/// @pre The plaintext length is at most `algorithm_traits<A>::messagebytes_max`.
+/// @pre For AEGIS, the associated-data bit count fits in 64 bits.
+/// For XChaCha20-Poly1305, the associated-data byte count fits in 64 bits.
+/// @return Combined ciphertext and nonce, or @c errc::crypto_failed if encryption fails.
+/// Allocation failure yields @c errc::allocation_failed.
 template <detail::random_nonce_key K>
 std::expected<seal_result<detail::algorithm_for<K>>, errc> seal(K&& key, std::span<std::byte const> plaintext, std::span<std::byte const> ad, std::nothrow_t) noexcept
 {
@@ -475,17 +621,32 @@ std::expected<seal_result<detail::algorithm_for<K>>, errc> seal(K&& key, std::sp
     return internal::seal_with_nonce<A, seal_result<A>>([&](auto& nonce) { return aead::seal(std::forward<K>(key), plaintext, ad, nonce, std::nothrow); });
 }
 
-/// @overload
+/// @brief Encrypt a message and return combined ciphertext and its generated nonce.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The key used to encrypt and authenticate the message.
+/// @param plaintext Message bytes to encrypt.
+/// @param ad Associated data to authenticate without encrypting it. Pass an empty span if unused.
+/// @note This overload generates a nonce for XChaCha20-Poly1305 or AEGIS.
+/// @pre The plaintext length is at most `algorithm_traits<A>::messagebytes_max`.
+/// @pre For AEGIS, the associated-data bit count fits in 64 bits.
+/// For XChaCha20-Poly1305, the associated-data byte count fits in 64 bits.
+/// @return Combined ciphertext and nonce.
 /// @throws crypto_error If encryption fails.
-/// @throws std::bad_alloc If allocation fails.
+/// @throws std::bad_alloc If the result buffer cannot be allocated.
 template <detail::random_nonce_key K>
 seal_result<detail::algorithm_for<K>> seal(K&& key, std::span<std::byte const> plaintext, std::span<std::byte const> ad)
 {
     return internal::unwrap(aead::seal(std::forward<K>(key), plaintext, ad, std::nothrow));
 }
 
-/// Authenticate combined ciphertext and return plaintext in guarded storage.
-/// @return The result or errc::crypto_failed on authentication failure or errc::allocation_failed on allocation failure.
+/// @brief Authenticate combined ciphertext and return plaintext in guarded storage.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The same key used to seal the message.
+/// @param ciphertext Encrypted bytes followed by the MAC.
+/// @param ad Associated data that was supplied when sealing.
+/// @param nonce Nonce supplied or generated when sealing.
+/// @return Guarded plaintext, or @c errc::crypto_failed if the ciphertext or associated data has an invalid length, authentication fails or the AES256-GCM key cannot be used.
+/// Allocation failure yields @c errc::allocation_failed.
 template <detail::key K>
 std::expected<secure_buffer, errc> open(K&& key, std::span<std::byte const> ciphertext, std::span<std::byte const> ad, detail::nonce_for<K> nonce, std::nothrow_t) noexcept
 {
@@ -494,36 +655,66 @@ std::expected<secure_buffer, errc> open(K&& key, std::span<std::byte const> ciph
                                                                   [&](auto& out) { return aead::open_into(std::forward<K>(key), ciphertext, ad, out.bytes(), nonce, std::nothrow); });
 }
 
-/// @overload
-/// @throws crypto_error If authentication fails.
-/// @throws std::bad_alloc If allocation fails.
+/// @brief Authenticate combined ciphertext and return plaintext in guarded storage.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The same key used to seal the message.
+/// @param ciphertext Encrypted bytes followed by the MAC.
+/// @param ad Associated data that was supplied when sealing.
+/// @param nonce Nonce supplied or generated when sealing.
+/// @return Guarded plaintext.
+/// @throws crypto_error If authentication fails, the lengths are invalid or the AES256-GCM key cannot be used.
+/// @throws std::bad_alloc If the result buffer cannot be allocated.
 template <detail::key K>
 secure_buffer open(K&& key, std::span<std::byte const> ciphertext, std::span<std::byte const> ad, detail::nonce_for<K> nonce)
 {
     return internal::unwrap(aead::open(std::forward<K>(key), ciphertext, ad, nonce, std::nothrow));
 }
 
-/// Open combined ciphertext using the nonce returned when sealing.
-/// @return The result or errc::crypto_failed on authentication failure or errc::allocation_failed on allocation failure.
+/// @brief Authenticate the ciphertext in a seal result and return plaintext in guarded storage.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The same key used to seal the message.
+/// @param sealed Combined ciphertext and the nonce returned when sealing.
+/// @param ad Associated data that was supplied when sealing.
+/// @return Guarded plaintext, or @c errc::crypto_failed if the ciphertext or associated data has an invalid length, authentication fails or the AES256-GCM key cannot be used.
+/// Allocation failure yields @c errc::allocation_failed.
 template <detail::key K>
 std::expected<secure_buffer, errc> open(K&& key, seal_result<detail::algorithm_for<K>> const& sealed, std::span<std::byte const> ad, std::nothrow_t) noexcept
 {
     return aead::open(std::forward<K>(key), sealed.ciphertext, ad, sealed.nonce, std::nothrow);
 }
 
-/// @overload
-/// @throws crypto_error If authentication fails.
-/// @throws std::bad_alloc If allocation fails.
+/// @brief Authenticate the ciphertext in a seal result and return plaintext in guarded storage.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The same key used to seal the message.
+/// @param sealed Combined ciphertext and the nonce returned when sealing.
+/// @param ad Associated data that was supplied when sealing.
+/// @return Guarded plaintext.
+/// @throws crypto_error If authentication fails, the lengths are invalid or the AES256-GCM key cannot be used.
+/// @throws std::bad_alloc If the result buffer cannot be allocated.
 template <detail::key K>
 secure_buffer open(K&& key, seal_result<detail::algorithm_for<K>> const& sealed, std::span<std::byte const> ad)
 {
     return internal::unwrap(aead::open(std::forward<K>(key), sealed, ad, std::nothrow));
 }
 
-/// Encrypt into caller storage and return a separate MAC.
-/// @pre Output is disjoint from all inputs and has the same length as plaintext.
+/// @}
+
+/// @addtogroup potassium_aead_detached
+/// @{
+
+/// @brief Encrypt a message into caller storage and return a separate MAC.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The key used to encrypt and authenticate the message.
+/// @param plaintext Message bytes to encrypt.
+/// @param ad Associated data to authenticate without encrypting it. Pass an empty span if unused.
+/// @param[out] out The detached ciphertext destination.
+/// @param nonce Nonce to use for this message.
+/// @pre The plaintext length is at most `algorithm_traits<A>::messagebytes_max`.
+/// @pre For AES256-GCM and AEGIS, the associated-data bit count fits in 64 bits.
+/// For the other algorithms, the associated-data byte count fits in 64 bits.
 /// @pre The nonce has never been used for encryption with this key.
-/// @return The result or errc::crypto_failed on encryption failure.
+/// @pre The output is disjoint from all inputs and has exactly `plaintext.size()` bytes.
+/// @return The MAC, or @c errc::crypto_failed if encryption fails or the AES256-GCM key cannot be used.
 template <detail::key K>
 [[nodiscard("Retain the MAC to open the ciphertext")]] std::expected<mac_buffer<detail::algorithm_for<K>>, errc> seal_detached_into(K&& key,
                                                                                                                                     std::span<std::byte const> plaintext,
@@ -535,8 +726,20 @@ template <detail::key K>
     return detail::backend<detail::key_ref_for<K>>::seal_detached_into(detail::borrow_key(std::forward<K>(key)), plaintext, ad, out, nonce);
 }
 
-/// @overload
-/// @throws crypto_error If encryption fails.
+/// @brief Encrypt a message into caller storage and return a separate MAC.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The key used to encrypt and authenticate the message.
+/// @param plaintext Message bytes to encrypt.
+/// @param ad Associated data to authenticate without encrypting it. Pass an empty span if unused.
+/// @param[out] out The detached ciphertext destination.
+/// @param nonce Nonce to use for this message.
+/// @pre The plaintext length is at most `algorithm_traits<A>::messagebytes_max`.
+/// @pre For AES256-GCM and AEGIS, the associated-data bit count fits in 64 bits.
+/// For the other algorithms, the associated-data byte count fits in 64 bits.
+/// @pre The nonce has never been used for encryption with this key.
+/// @pre The output is disjoint from all inputs and has exactly `plaintext.size()` bytes.
+/// @return The MAC.
+/// @throws crypto_error If encryption fails or the AES256-GCM key cannot be used.
 template <detail::key K>
 [[nodiscard("Retain the MAC to open the ciphertext")]] mac_buffer<detail::algorithm_for<K>> seal_detached_into(K&& key,
                                                                                                                std::span<std::byte const> plaintext,
@@ -547,10 +750,17 @@ template <detail::key K>
     return internal::unwrap(aead::seal_detached_into(std::forward<K>(key), plaintext, ad, out, nonce, std::nothrow));
 }
 
-/// Authenticate detached ciphertext and decrypt into caller storage.
-/// @pre Output is disjoint from all inputs and has the same length as ciphertext.
+/// @brief Authenticate detached ciphertext and decrypt into caller storage.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The same key used to seal the message.
+/// @param ciphertext Encrypted bytes.
+/// @param ad Associated data that was supplied when sealing.
+/// @param mac Authentication tag returned when sealing.
+/// @param[out] out The plaintext destination.
+/// @param nonce Nonce supplied or generated when sealing.
+/// @pre The output is disjoint from all inputs. For valid input lengths and an available key, the output has exactly `ciphertext.size()` bytes.
 /// @note Authentication failure may clear the output.
-/// @return The result or errc::crypto_failed on authentication failure.
+/// @return Success, or @c errc::crypto_failed if the ciphertext or associated data has an invalid length, authentication fails or the AES256-GCM key cannot be used.
 template <detail::key K>
 std::expected<void, errc> open_detached_into(K&& key,
                                              std::span<std::byte const> ciphertext,
@@ -563,8 +773,17 @@ std::expected<void, errc> open_detached_into(K&& key,
     return detail::backend<detail::key_ref_for<K>>::open_detached_into(detail::borrow_key(std::forward<K>(key)), ciphertext, ad, mac, out, nonce);
 }
 
-/// @overload
-/// @throws crypto_error If authentication fails.
+/// @brief Authenticate detached ciphertext and decrypt into caller storage.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The same key used to seal the message.
+/// @param ciphertext Encrypted bytes.
+/// @param ad Associated data that was supplied when sealing.
+/// @param mac Authentication tag returned when sealing.
+/// @param[out] out The plaintext destination.
+/// @param nonce Nonce supplied or generated when sealing.
+/// @pre The output is disjoint from all inputs. For valid input lengths and an available key, the output has exactly `ciphertext.size()` bytes.
+/// @note Authentication failure may clear the output.
+/// @throws crypto_error If authentication fails, the lengths are invalid or the AES256-GCM key cannot be used.
 template <detail::key K>
 void open_detached_into(K&& key,
                         std::span<std::byte const> ciphertext,
@@ -576,9 +795,18 @@ void open_detached_into(K&& key,
     return internal::unwrap(aead::open_detached_into(std::forward<K>(key), ciphertext, ad, mac, out, nonce, std::nothrow));
 }
 
-/// Encrypt into caller storage and return the separate MAC and generated nonce.
-/// @pre Output is disjoint from all inputs and has the same length as plaintext.
-/// @return The result or errc::crypto_failed on encryption failure.
+/// @brief Encrypt a message into caller storage and return a separate MAC and generated nonce.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The key used to encrypt and authenticate the message.
+/// @param plaintext Message bytes to encrypt.
+/// @param ad Associated data to authenticate without encrypting it. Pass an empty span if unused.
+/// @param[out] out The detached ciphertext destination.
+/// @note This overload generates a nonce for XChaCha20-Poly1305 or AEGIS.
+/// @pre The plaintext length is at most `algorithm_traits<A>::messagebytes_max`.
+/// @pre For AEGIS, the associated-data bit count fits in 64 bits.
+/// For XChaCha20-Poly1305, the associated-data byte count fits in 64 bits.
+/// @pre The output is disjoint from all inputs and has exactly `plaintext.size()` bytes.
+/// @return The MAC and generated nonce, or @c errc::crypto_failed if encryption fails.
 template <detail::random_nonce_key K>
 [[nodiscard("Retain the MAC and nonce to open the ciphertext")]] std::expected<detached_mac_nonce<detail::algorithm_for<K>>, errc> seal_detached_into(K&& key,
                                                                                                                                                       std::span<std::byte const> plaintext,
@@ -591,7 +819,18 @@ template <detail::random_nonce_key K>
     return aead::seal_detached_into(std::forward<K>(key), plaintext, ad, out, nonce, std::nothrow).transform([&](auto mac) { return detached_mac_nonce<A>{mac, nonce}; });
 }
 
-/// @overload
+/// @brief Encrypt a message into caller storage and return a separate MAC and generated nonce.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The key used to encrypt and authenticate the message.
+/// @param plaintext Message bytes to encrypt.
+/// @param ad Associated data to authenticate without encrypting it. Pass an empty span if unused.
+/// @param[out] out The detached ciphertext destination.
+/// @note This overload generates a nonce for XChaCha20-Poly1305 or AEGIS.
+/// @pre The plaintext length is at most `algorithm_traits<A>::messagebytes_max`.
+/// @pre For AEGIS, the associated-data bit count fits in 64 bits.
+/// For XChaCha20-Poly1305, the associated-data byte count fits in 64 bits.
+/// @pre The output is disjoint from all inputs and has exactly `plaintext.size()` bytes.
+/// @return The MAC and generated nonce.
 /// @throws crypto_error If encryption fails.
 template <detail::random_nonce_key K>
 [[nodiscard("Retain the MAC and nonce to open the ciphertext")]] detached_mac_nonce<detail::algorithm_for<K>> seal_detached_into(K&& key,
@@ -602,9 +841,18 @@ template <detail::random_nonce_key K>
     return internal::unwrap(aead::seal_detached_into(std::forward<K>(key), plaintext, ad, out, std::nothrow));
 }
 
-/// Encrypt a message, returning encrypted bytes and a separate MAC.
+/// @brief Encrypt a message and return encrypted bytes and a separate MAC.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The key used to encrypt and authenticate the message.
+/// @param plaintext Message bytes to encrypt.
+/// @param ad Associated data to authenticate without encrypting it. Pass an empty span if unused.
+/// @param nonce Nonce to use for this message.
+/// @pre The plaintext length is at most `algorithm_traits<A>::messagebytes_max`.
+/// @pre For AES256-GCM and AEGIS, the associated-data bit count fits in 64 bits.
+/// For the other algorithms, the associated-data byte count fits in 64 bits.
 /// @pre The nonce has never been used for encryption with this key.
-/// @return The result or errc::crypto_failed on encryption failure or errc::allocation_failed on allocation failure.
+/// @return Detached ciphertext and its MAC, or @c errc::crypto_failed if encryption fails or the AES256-GCM key cannot be used.
+/// Allocation failure yields @c errc::allocation_failed.
 template <detail::key K>
 std::expected<detached_ciphertext<detail::algorithm_for<K>>, errc> seal_detached(K&& key,
                                                                                  std::span<std::byte const> plaintext,
@@ -617,17 +865,36 @@ std::expected<detached_ciphertext<detail::algorithm_for<K>>, errc> seal_detached
                                                                             [&](auto& out) { return aead::seal_detached_into(std::forward<K>(key), plaintext, ad, out, nonce, std::nothrow); });
 }
 
-/// @overload
-/// @throws crypto_error If encryption fails.
-/// @throws std::bad_alloc If allocation fails.
+/// @brief Encrypt a message and return encrypted bytes and a separate MAC.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The key used to encrypt and authenticate the message.
+/// @param plaintext Message bytes to encrypt.
+/// @param ad Associated data to authenticate without encrypting it. Pass an empty span if unused.
+/// @param nonce Nonce to use for this message.
+/// @pre The plaintext length is at most `algorithm_traits<A>::messagebytes_max`.
+/// @pre For AES256-GCM and AEGIS, the associated-data bit count fits in 64 bits.
+/// For the other algorithms, the associated-data byte count fits in 64 bits.
+/// @pre The nonce has never been used for encryption with this key.
+/// @return Detached ciphertext and its MAC.
+/// @throws crypto_error If encryption fails or the AES256-GCM key cannot be used.
+/// @throws std::bad_alloc If the result buffer cannot be allocated.
 template <detail::key K>
 detached_ciphertext<detail::algorithm_for<K>> seal_detached(K&& key, std::span<std::byte const> plaintext, std::span<std::byte const> ad, detail::nonce_for<K> nonce)
 {
     return internal::unwrap(aead::seal_detached(std::forward<K>(key), plaintext, ad, nonce, std::nothrow));
 }
 
-/// Encrypt a message and return detached ciphertext, its MAC and generated nonce.
-/// @return The result or errc::crypto_failed on encryption failure or errc::allocation_failed on allocation failure.
+/// @brief Encrypt a message and return detached ciphertext, its MAC and a generated nonce.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The key used to encrypt and authenticate the message.
+/// @param plaintext Message bytes to encrypt.
+/// @param ad Associated data to authenticate without encrypting it. Pass an empty span if unused.
+/// @note This overload generates a nonce for XChaCha20-Poly1305 or AEGIS.
+/// @pre The plaintext length is at most `algorithm_traits<A>::messagebytes_max`.
+/// @pre For AEGIS, the associated-data bit count fits in 64 bits.
+/// For XChaCha20-Poly1305, the associated-data byte count fits in 64 bits.
+/// @return Detached ciphertext, MAC and nonce, or @c errc::crypto_failed if encryption fails.
+/// Allocation failure yields @c errc::allocation_failed.
 template <detail::random_nonce_key K>
 std::expected<detached_seal_result<detail::algorithm_for<K>>, errc> seal_detached(K&& key, std::span<std::byte const> plaintext, std::span<std::byte const> ad, std::nothrow_t) noexcept
 {
@@ -637,17 +904,33 @@ std::expected<detached_seal_result<detail::algorithm_for<K>>, errc> seal_detache
             .transform([&](auto&& result) { return detached_seal_result<A>{std::move(result.ciphertext), result.mac, nonce}; });
 }
 
-/// @overload
+/// @brief Encrypt a message and return detached ciphertext, its MAC and a generated nonce.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The key used to encrypt and authenticate the message.
+/// @param plaintext Message bytes to encrypt.
+/// @param ad Associated data to authenticate without encrypting it. Pass an empty span if unused.
+/// @note This overload generates a nonce for XChaCha20-Poly1305 or AEGIS.
+/// @pre The plaintext length is at most `algorithm_traits<A>::messagebytes_max`.
+/// @pre For AEGIS, the associated-data bit count fits in 64 bits.
+/// For XChaCha20-Poly1305, the associated-data byte count fits in 64 bits.
+/// @return Detached ciphertext, MAC and nonce.
 /// @throws crypto_error If encryption fails.
-/// @throws std::bad_alloc If allocation fails.
+/// @throws std::bad_alloc If the result buffer cannot be allocated.
 template <detail::random_nonce_key K>
 detached_seal_result<detail::algorithm_for<K>> seal_detached(K&& key, std::span<std::byte const> plaintext, std::span<std::byte const> ad)
 {
     return internal::unwrap(aead::seal_detached(std::forward<K>(key), plaintext, ad, std::nothrow));
 }
 
-/// Authenticate detached ciphertext and return plaintext in guarded storage.
-/// @return The result or errc::crypto_failed on authentication failure or errc::allocation_failed on allocation failure.
+/// @brief Authenticate detached ciphertext and return plaintext in guarded storage.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The same key used to seal the message.
+/// @param ciphertext Encrypted bytes.
+/// @param ad Associated data that was supplied when sealing.
+/// @param mac Authentication tag returned when sealing.
+/// @param nonce Nonce supplied or generated when sealing.
+/// @return Guarded plaintext, or @c errc::crypto_failed if the ciphertext or associated data has an invalid length, authentication fails or the AES256-GCM key cannot be used.
+/// Allocation failure yields @c errc::allocation_failed.
 template <detail::key K>
 std::expected<secure_buffer, errc> open_detached(K&& key,
                                                  std::span<std::byte const> ciphertext,
@@ -661,9 +944,16 @@ std::expected<secure_buffer, errc> open_detached(K&& key,
             ciphertext.size(), [&](auto& out) { return aead::open_detached_into(std::forward<K>(key), ciphertext, ad, mac, out.bytes(), nonce, std::nothrow); });
 }
 
-/// @overload
-/// @throws crypto_error If authentication fails.
-/// @throws std::bad_alloc If allocation fails.
+/// @brief Authenticate detached ciphertext and return plaintext in guarded storage.
+/// @tparam K Key argument type. See @ref potassium_aead for accepted key types.
+/// @param key The same key used to seal the message.
+/// @param ciphertext Encrypted bytes.
+/// @param ad Associated data that was supplied when sealing.
+/// @param mac Authentication tag returned when sealing.
+/// @param nonce Nonce supplied or generated when sealing.
+/// @return Guarded plaintext.
+/// @throws crypto_error If authentication fails, the lengths are invalid or the AES256-GCM key cannot be used.
+/// @throws std::bad_alloc If the result buffer cannot be allocated.
 template <detail::key K>
 secure_buffer open_detached(K&& key, std::span<std::byte const> ciphertext, std::span<std::byte const> ad, mac_buffer<detail::algorithm_for<K>> const& mac, detail::nonce_for<K> nonce)
 {

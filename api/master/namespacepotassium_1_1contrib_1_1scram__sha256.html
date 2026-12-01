@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -122,7 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacepotas
 </div><!--header-->
 <div class="contents">
 
-<p>SCRAM-SHA-256 cryptographic operations as specified by RFC 5802 and RFC 7677.  
+<p>SCRAM-SHA-256 and SCRAM-SHA-256-PLUS.  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
@@ -140,6 +141,7 @@ Classes</h2></td></tr>
 <tr class="memitem:mechanism_5Foffer" id="r_mechanism_5Foffer"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1mechanism__offer.html">mechanism_offer</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SCRAM mechanisms advertised by the server for this connection.  <a href="structpotassium_1_1contrib_1_1scram__sha256_1_1mechanism__offer.html#details">More...</a><br /></td></tr>
 <tr class="memitem:channel_5Fbinding" id="r_channel_5Fbinding"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1channel__binding.html">channel_binding</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrowed channel-binding data supplied by the transport.  <a href="structpotassium_1_1contrib_1_1scram__sha256_1_1channel__binding.html#details">More...</a><br /></td></tr>
 <tr class="memitem:client_5Fnegotiation" id="r_client_5Fnegotiation"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__negotiation.html">client_negotiation</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mechanism negotiation and channel binding for one client exchange.  <a href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__negotiation.html#details">More...</a><br /></td></tr>
 <tr class="memitem:server_5Fnegotiation" id="r_server_5Fnegotiation"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1server__negotiation.html">server_negotiation</a></td></tr>
@@ -147,690 +149,104 @@ Classes</h2></td></tr>
 <tr class="memitem:client_5Ffirst_5Fmessage" id="r_client_5Ffirst_5Fmessage"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__first__message.html">client_first_message</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The client's initial wire message and the SASL mechanism it selected.  <a href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__first__message.html#details">More...</a><br /></td></tr>
 <tr class="memitem:client_5Fexchange" id="r_client_5Fexchange"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classpotassium_1_1contrib_1_1scram__sha256_1_1client__exchange.html">client_exchange</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Client-side SCRAM-SHA-256 or SCRAM-SHA-256-PLUS exchange using the authentication identity for authorization.  <a href="classpotassium_1_1contrib_1_1scram__sha256_1_1client__exchange.html#details">More...</a><br /></td></tr>
 <tr class="memitem:server_5Fexchange" id="r_server_5Fexchange"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classpotassium_1_1contrib_1_1scram__sha256_1_1server__exchange.html">server_exchange</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Server-side SCRAM-SHA-256 or SCRAM-SHA-256-PLUS exchange using the authentication identity for authorization.  <a href="classpotassium_1_1contrib_1_1scram__sha256_1_1server__exchange.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
-<tr class="memitem:aa8d70aff8d34588e9940a67be4c85535" id="r_aa8d70aff8d34588e9940a67be4c85535"><td class="memItemLeft"><a id="aa8d70aff8d34588e9940a67be4c85535" name="aa8d70aff8d34588e9940a67be4c85535"></a>
+<tr class="memitem:gaa8d70aff8d34588e9940a67be4c85535" id="r_gaa8d70aff8d34588e9940a67be4c85535"><td class="memItemLeft">
 using&#160;</td><td class="memItemRight"><b>client_credentials</b> = <a class="el" href="classpotassium_1_1secret__key.html">secret_key</a>&lt;client_credentials_tag&gt;</td></tr>
-<tr class="memdesc:aa8d70aff8d34588e9940a67be4c85535"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guarded client credentials. Protect them as a password equivalent for the associated salt and iteration count. <br /></td></tr>
-<tr class="memitem:ab9b5eae02a4f3b420884139d4dd3e8f5" id="r_ab9b5eae02a4f3b420884139d4dd3e8f5"><td class="memItemLeft"><a id="ab9b5eae02a4f3b420884139d4dd3e8f5" name="ab9b5eae02a4f3b420884139d4dd3e8f5"></a>
+<tr class="memdesc:gaa8d70aff8d34588e9940a67be4c85535"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guarded client credentials. Protect them as a password equivalent for the associated salt and iteration count. <br /></td></tr>
+<tr class="memitem:gab9b5eae02a4f3b420884139d4dd3e8f5" id="r_gab9b5eae02a4f3b420884139d4dd3e8f5"><td class="memItemLeft">
 using&#160;</td><td class="memItemRight"><b>client_credentials_storage</b> = <a class="el" href="classpotassium_1_1key__buffer__storage.html">key_buffer_storage</a>&lt;client_credentials_tag&gt;</td></tr>
-<tr class="memdesc:ab9b5eae02a4f3b420884139d4dd3e8f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Client credentials stored inline and wiped on destruction. <br /></td></tr>
-<tr class="memitem:ac8687887ed11f0edfc6b3cb2900771c2" id="r_ac8687887ed11f0edfc6b3cb2900771c2"><td class="memItemLeft"><a id="ac8687887ed11f0edfc6b3cb2900771c2" name="ac8687887ed11f0edfc6b3cb2900771c2"></a>
+<tr class="memdesc:gab9b5eae02a4f3b420884139d4dd3e8f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Client credentials stored inline and wiped on destruction. <br /></td></tr>
+<tr class="memitem:gac8687887ed11f0edfc6b3cb2900771c2" id="r_gac8687887ed11f0edfc6b3cb2900771c2"><td class="memItemLeft">
 using&#160;</td><td class="memItemRight"><b>client_credentials_ref</b> = <a class="el" href="classpotassium_1_1key__ref.html">key_ref</a>&lt;client_credentials_tag&gt;</td></tr>
-<tr class="memdesc:ac8687887ed11f0edfc6b3cb2900771c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrowed client credentials. <br /></td></tr>
-<tr class="memitem:afcd47d5ec913b51f08c67214f01e502b" id="r_afcd47d5ec913b51f08c67214f01e502b"><td class="memItemLeft"><a id="afcd47d5ec913b51f08c67214f01e502b" name="afcd47d5ec913b51f08c67214f01e502b"></a>
+<tr class="memdesc:gac8687887ed11f0edfc6b3cb2900771c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrowed client credentials. <br /></td></tr>
+<tr class="memitem:gafcd47d5ec913b51f08c67214f01e502b" id="r_gafcd47d5ec913b51f08c67214f01e502b"><td class="memItemLeft">
 using&#160;</td><td class="memItemRight"><b>client_credentials_out</b> = <a class="el" href="classpotassium_1_1key__out.html">key_out</a>&lt;client_credentials_tag&gt;</td></tr>
-<tr class="memdesc:afcd47d5ec913b51f08c67214f01e502b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writable destination for client credentials. <br /></td></tr>
-<tr class="memitem:a20a2e58b6da7d557e4ec60fd1d078078" id="r_a20a2e58b6da7d557e4ec60fd1d078078"><td class="memItemLeft"><a id="a20a2e58b6da7d557e4ec60fd1d078078" name="a20a2e58b6da7d557e4ec60fd1d078078"></a>
+<tr class="memdesc:gafcd47d5ec913b51f08c67214f01e502b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writable destination for client credentials. <br /></td></tr>
+<tr class="memitem:ga20a2e58b6da7d557e4ec60fd1d078078" id="r_ga20a2e58b6da7d557e4ec60fd1d078078"><td class="memItemLeft">
 using&#160;</td><td class="memItemRight"><b>server_verifier</b> = <a class="el" href="classpotassium_1_1secret__key.html">secret_key</a>&lt;server_verifier_tag&gt;</td></tr>
-<tr class="memdesc:a20a2e58b6da7d557e4ec60fd1d078078"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guarded server verifier. Store it with the salt and iteration count used to derive it. <br /></td></tr>
-<tr class="memitem:a98de7641e6c49c783d5916ba93869985" id="r_a98de7641e6c49c783d5916ba93869985"><td class="memItemLeft"><a id="a98de7641e6c49c783d5916ba93869985" name="a98de7641e6c49c783d5916ba93869985"></a>
+<tr class="memdesc:ga20a2e58b6da7d557e4ec60fd1d078078"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guarded server verifier. Store it with the salt and iteration count used to derive it. <br /></td></tr>
+<tr class="memitem:ga98de7641e6c49c783d5916ba93869985" id="r_ga98de7641e6c49c783d5916ba93869985"><td class="memItemLeft">
 using&#160;</td><td class="memItemRight"><b>server_verifier_storage</b> = <a class="el" href="classpotassium_1_1key__buffer__storage.html">key_buffer_storage</a>&lt;server_verifier_tag&gt;</td></tr>
-<tr class="memdesc:a98de7641e6c49c783d5916ba93869985"><td class="mdescLeft">&#160;</td><td class="mdescRight">Server verifier stored inline and wiped on destruction. <br /></td></tr>
-<tr class="memitem:a2585d2de21dc94a17af6c35bec84a68e" id="r_a2585d2de21dc94a17af6c35bec84a68e"><td class="memItemLeft"><a id="a2585d2de21dc94a17af6c35bec84a68e" name="a2585d2de21dc94a17af6c35bec84a68e"></a>
+<tr class="memdesc:ga98de7641e6c49c783d5916ba93869985"><td class="mdescLeft">&#160;</td><td class="mdescRight">Server verifier stored inline and wiped on destruction. <br /></td></tr>
+<tr class="memitem:ga2585d2de21dc94a17af6c35bec84a68e" id="r_ga2585d2de21dc94a17af6c35bec84a68e"><td class="memItemLeft">
 using&#160;</td><td class="memItemRight"><b>server_verifier_ref</b> = <a class="el" href="classpotassium_1_1key__ref.html">key_ref</a>&lt;server_verifier_tag&gt;</td></tr>
-<tr class="memdesc:a2585d2de21dc94a17af6c35bec84a68e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrowed server verifier. Load stored bytes in StoredKey, ServerKey order. <br /></td></tr>
-<tr class="memitem:a3ceb25ff787abd2c7df67e30b500371d" id="r_a3ceb25ff787abd2c7df67e30b500371d"><td class="memItemLeft"><a id="a3ceb25ff787abd2c7df67e30b500371d" name="a3ceb25ff787abd2c7df67e30b500371d"></a>
+<tr class="memdesc:ga2585d2de21dc94a17af6c35bec84a68e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrowed server verifier. Load stored bytes in StoredKey, ServerKey order. <br /></td></tr>
+<tr class="memitem:ga3ceb25ff787abd2c7df67e30b500371d" id="r_ga3ceb25ff787abd2c7df67e30b500371d"><td class="memItemLeft">
 using&#160;</td><td class="memItemRight"><b>server_verifier_out</b> = <a class="el" href="classpotassium_1_1key__out.html">key_out</a>&lt;server_verifier_tag&gt;</td></tr>
-<tr class="memdesc:a3ceb25ff787abd2c7df67e30b500371d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writable destination for a server verifier. <br /></td></tr>
-<tr class="memitem:a69edeeb633e326616d9da669ef73921d" id="r_a69edeeb633e326616d9da669ef73921d"><td class="memItemLeft"><a id="a69edeeb633e326616d9da669ef73921d" name="a69edeeb633e326616d9da669ef73921d"></a>
+<tr class="memdesc:ga3ceb25ff787abd2c7df67e30b500371d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writable destination for a server verifier. <br /></td></tr>
+<tr class="memitem:ga69edeeb633e326616d9da669ef73921d" id="r_ga69edeeb633e326616d9da669ef73921d"><td class="memItemLeft">
 using&#160;</td><td class="memItemRight"><b>client_exchange_storage</b> = <a class="el" href="classpotassium_1_1key__buffer__storage.html">key_buffer_storage</a>&lt;expected_server_signature_tag&gt;</td></tr>
-<tr class="memdesc:a69edeeb633e326616d9da669ef73921d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inline, reusable storage for the client's expected server signature. <br /></td></tr>
-<tr class="memitem:a31e2dfcbd41a9e6509cd89978e848f13" id="r_a31e2dfcbd41a9e6509cd89978e848f13"><td class="memItemLeft"><a id="a31e2dfcbd41a9e6509cd89978e848f13" name="a31e2dfcbd41a9e6509cd89978e848f13"></a>
+<tr class="memdesc:ga69edeeb633e326616d9da669ef73921d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inline, reusable storage for the client's expected server signature. <br /></td></tr>
+<tr class="memitem:ga31e2dfcbd41a9e6509cd89978e848f13" id="r_ga31e2dfcbd41a9e6509cd89978e848f13"><td class="memItemLeft">
 using&#160;</td><td class="memItemRight"><b>client_exchange_out</b> = <a class="el" href="classpotassium_1_1key__out.html">key_out</a>&lt;expected_server_signature_tag&gt;</td></tr>
-<tr class="memdesc:a31e2dfcbd41a9e6509cd89978e848f13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writable view of caller-owned storage for the client's expected server signature. <br /></td></tr>
+<tr class="memdesc:ga31e2dfcbd41a9e6509cd89978e848f13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writable view of caller-owned storage for the client's expected server signature. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
-<tr class="memitem:a570f74680eb40095fcf8076cd72fc9be" id="r_a570f74680eb40095fcf8076cd72fc9be"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a570f74680eb40095fcf8076cd72fc9be">mechanism</a> { <a class="el" href="#a570f74680eb40095fcf8076cd72fc9bead8d8a6d2e9e1fb99302b479a8fe540d4">sha256</a>
-, <a class="el" href="#a570f74680eb40095fcf8076cd72fc9bea827144e1f2b600cec84269e9c4a74afd">sha256_plus</a>
+<tr class="memitem:ga570f74680eb40095fcf8076cd72fc9be" id="r_ga570f74680eb40095fcf8076cd72fc9be"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="group__potassium__scram__exchange.html#ga570f74680eb40095fcf8076cd72fc9be">mechanism</a> { <a class="el" href="group__potassium__scram__exchange.html#gga570f74680eb40095fcf8076cd72fc9bead8d8a6d2e9e1fb99302b479a8fe540d4">mechanism::sha256</a>
+, <a class="el" href="group__potassium__scram__exchange.html#gga570f74680eb40095fcf8076cd72fc9bea827144e1f2b600cec84269e9c4a74afd">mechanism::sha256_plus</a>
  }</td></tr>
-<tr class="memdesc:a570f74680eb40095fcf8076cd72fc9be"><td class="mdescLeft">&#160;</td><td class="mdescRight">SASL mechanism selected for one SCRAM exchange.  <a href="#a570f74680eb40095fcf8076cd72fc9be">More...</a><br /></td></tr>
+<tr class="memdesc:ga570f74680eb40095fcf8076cd72fc9be"><td class="mdescLeft">&#160;</td><td class="mdescRight">SASL mechanism selected for one SCRAM exchange.  <a href="group__potassium__scram__exchange.html#ga570f74680eb40095fcf8076cd72fc9be">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a304e92d456d594f55abd6ec114e73ae5" id="r_a304e92d456d594f55abd6ec114e73ae5"><td class="memTemplParams" colspan="2">template&lt;detail::text Password&gt; </td></tr>
-<tr class="memitem:a304e92d456d594f55abd6ec114e73ae5 template"><td class="memItemLeft">std::expected&lt; void, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a304e92d456d594f55abd6ec114e73ae5">derive_client_credentials_into</a> (Password const &amp;password, std::span&lt; std::byte const &gt; salt, std::uint32_t iterations, <a class="el" href="#afcd47d5ec913b51f08c67214f01e502b">client_credentials_out</a> out, std::nothrow_t) noexcept</td></tr>
-<tr class="memitem:aab79af1cb717d3b5a95a62c31323afe5" id="r_aab79af1cb717d3b5a95a62c31323afe5"><td class="memTemplParams" colspan="2">template&lt;detail::text Password&gt; </td></tr>
-<tr class="memitem:aab79af1cb717d3b5a95a62c31323afe5 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aab79af1cb717d3b5a95a62c31323afe5">derive_client_credentials_into</a> (Password const &amp;password, std::span&lt; std::byte const &gt; salt, std::uint32_t iterations, <a class="el" href="#afcd47d5ec913b51f08c67214f01e502b">client_credentials_out</a> out)</td></tr>
-<tr class="memitem:aba350440b4dd943ad7bf397c598240c8" id="r_aba350440b4dd943ad7bf397c598240c8"><td class="memTemplParams" colspan="2">template&lt;detail::text Password&gt; </td></tr>
-<tr class="memitem:aba350440b4dd943ad7bf397c598240c8 template"><td class="memItemLeft">std::expected&lt; <a class="el" href="#aa8d70aff8d34588e9940a67be4c85535">client_credentials</a>, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aba350440b4dd943ad7bf397c598240c8">derive_client_credentials</a> (Password const &amp;password, std::span&lt; std::byte const &gt; salt, std::uint32_t iterations, std::nothrow_t) noexcept</td></tr>
-<tr class="memitem:a07da761887603ed4f995fe92cd8fbd94" id="r_a07da761887603ed4f995fe92cd8fbd94"><td class="memTemplParams" colspan="2">template&lt;detail::text Password&gt; </td></tr>
-<tr class="memitem:a07da761887603ed4f995fe92cd8fbd94 template"><td class="memItemLeft"><a class="el" href="#aa8d70aff8d34588e9940a67be4c85535">client_credentials</a>&#160;</td><td class="memItemRight"><a class="el" href="#a07da761887603ed4f995fe92cd8fbd94">derive_client_credentials</a> (Password const &amp;password, std::span&lt; std::byte const &gt; salt, std::uint32_t iterations)</td></tr>
-<tr class="memitem:a1657fca1e447666e2225e1893eef1c96" id="r_a1657fca1e447666e2225e1893eef1c96"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1657fca1e447666e2225e1893eef1c96">make_server_verifier_into</a> (<a class="el" href="#ac8687887ed11f0edfc6b3cb2900771c2">client_credentials_ref</a> credentials, <a class="el" href="#a3ceb25ff787abd2c7df67e30b500371d">server_verifier_out</a> out) noexcept</td></tr>
-<tr class="memitem:a4460f746ad225eda9e50d1cf0119456c" id="r_a4460f746ad225eda9e50d1cf0119456c"><td class="memItemLeft"><a id="a4460f746ad225eda9e50d1cf0119456c" name="a4460f746ad225eda9e50d1cf0119456c"></a>
-std::expected&lt; <a class="el" href="#a20a2e58b6da7d557e4ec60fd1d078078">server_verifier</a>, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><b>make_server_verifier</b> (<a class="el" href="#ac8687887ed11f0edfc6b3cb2900771c2">client_credentials_ref</a> credentials, std::nothrow_t) noexcept</td></tr>
-<tr class="memdesc:a4460f746ad225eda9e50d1cf0119456c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a guarded server verifier from existing client credentials. <br /></td></tr>
-<tr class="memitem:ad154a071721ac16dd6cf8caf16103008" id="r_ad154a071721ac16dd6cf8caf16103008"><td class="memItemLeft"><a id="ad154a071721ac16dd6cf8caf16103008" name="ad154a071721ac16dd6cf8caf16103008"></a>
-<a class="el" href="#a20a2e58b6da7d557e4ec60fd1d078078">server_verifier</a>&#160;</td><td class="memItemRight"><b>make_server_verifier</b> (<a class="el" href="#ac8687887ed11f0edfc6b3cb2900771c2">client_credentials_ref</a> credentials)</td></tr>
-<tr class="memdesc:ad154a071721ac16dd6cf8caf16103008"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a guarded server verifier from existing client credentials or throw. <br /></td></tr>
-<tr class="memitem:a1f23720f787eaca845450f560668d23e" id="r_a1f23720f787eaca845450f560668d23e"><td class="memTemplParams" colspan="2">template&lt;detail::text Password&gt; </td></tr>
-<tr class="memitem:a1f23720f787eaca845450f560668d23e template"><td class="memItemLeft">std::expected&lt; void, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a1f23720f787eaca845450f560668d23e">make_server_verifier_into</a> (Password const &amp;password, std::span&lt; std::byte const &gt; salt, std::uint32_t iterations, <a class="el" href="#a3ceb25ff787abd2c7df67e30b500371d">server_verifier_out</a> out, std::nothrow_t) noexcept</td></tr>
-<tr class="memitem:a1054df2ae374bcde08a0e65bfd5ce6da" id="r_a1054df2ae374bcde08a0e65bfd5ce6da"><td class="memTemplParams" colspan="2">template&lt;detail::text Password&gt; </td></tr>
-<tr class="memitem:a1054df2ae374bcde08a0e65bfd5ce6da template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1054df2ae374bcde08a0e65bfd5ce6da">make_server_verifier_into</a> (Password const &amp;password, std::span&lt; std::byte const &gt; salt, std::uint32_t iterations, <a class="el" href="#a3ceb25ff787abd2c7df67e30b500371d">server_verifier_out</a> out)</td></tr>
-<tr class="memitem:a286345aca5fc7a82ee5218403258d1e2" id="r_a286345aca5fc7a82ee5218403258d1e2"><td class="memTemplParams" colspan="2">template&lt;detail::text Password&gt; </td></tr>
-<tr class="memitem:a286345aca5fc7a82ee5218403258d1e2 template"><td class="memItemLeft">std::expected&lt; <a class="el" href="#a20a2e58b6da7d557e4ec60fd1d078078">server_verifier</a>, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a286345aca5fc7a82ee5218403258d1e2">make_server_verifier</a> (Password const &amp;password, std::span&lt; std::byte const &gt; salt, std::uint32_t iterations, std::nothrow_t) noexcept</td></tr>
-<tr class="memitem:a97763e958e656195630fb5f632f5c634" id="r_a97763e958e656195630fb5f632f5c634"><td class="memTemplParams" colspan="2">template&lt;detail::text Password&gt; </td></tr>
-<tr class="memitem:a97763e958e656195630fb5f632f5c634 template"><td class="memItemLeft"><a class="el" href="#a20a2e58b6da7d557e4ec60fd1d078078">server_verifier</a>&#160;</td><td class="memItemRight"><a class="el" href="#a97763e958e656195630fb5f632f5c634">make_server_verifier</a> (Password const &amp;password, std::span&lt; std::byte const &gt; salt, std::uint32_t iterations)</td></tr>
-<tr class="memitem:ae000687c9ce4fd2be37c485fa6cf905b" id="r_ae000687c9ce4fd2be37c485fa6cf905b"><td class="memItemLeft"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__proof.html">client_proof</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae000687c9ce4fd2be37c485fa6cf905b">make_client_proof</a> (<a class="el" href="#ac8687887ed11f0edfc6b3cb2900771c2">client_credentials_ref</a> credentials, <a class="el" href="classpotassium_1_1contrib_1_1scram__sha256_1_1auth__message.html">auth_message</a> transcript) noexcept</td></tr>
-<tr class="memitem:a9edc903cbb0bfd2a39a8671c12dae04a" id="r_a9edc903cbb0bfd2a39a8671c12dae04a"><td class="memItemLeft">std::expected&lt; <a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1server__signature.html">server_signature</a>, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a9edc903cbb0bfd2a39a8671c12dae04a">authenticate_client</a> (<a class="el" href="#a2585d2de21dc94a17af6c35bec84a68e">server_verifier_ref</a> verifier, <a class="el" href="classpotassium_1_1contrib_1_1scram__sha256_1_1auth__message.html">auth_message</a> transcript, std::span&lt; std::byte const, <a class="el" href="#a8fe88b45a0245373fcd183b2093abcbf">key_size</a> &gt; proof, std::nothrow_t) noexcept</td></tr>
-<tr class="memitem:a1b633eb6e6905d089d38f8f414d64e0f" id="r_a1b633eb6e6905d089d38f8f414d64e0f"><td class="memItemLeft"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1server__signature.html">server_signature</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1b633eb6e6905d089d38f8f414d64e0f">authenticate_client</a> (<a class="el" href="#a2585d2de21dc94a17af6c35bec84a68e">server_verifier_ref</a> verifier, <a class="el" href="classpotassium_1_1contrib_1_1scram__sha256_1_1auth__message.html">auth_message</a> transcript, std::span&lt; std::byte const, <a class="el" href="#a8fe88b45a0245373fcd183b2093abcbf">key_size</a> &gt; proof)</td></tr>
-<tr class="memitem:a87530a3fec89d91ff475eb0f04d720a1" id="r_a87530a3fec89d91ff475eb0f04d720a1"><td class="memItemLeft">std::expected&lt; void, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a87530a3fec89d91ff475eb0f04d720a1">authenticate_server</a> (<a class="el" href="#ac8687887ed11f0edfc6b3cb2900771c2">client_credentials_ref</a> credentials, <a class="el" href="classpotassium_1_1contrib_1_1scram__sha256_1_1auth__message.html">auth_message</a> transcript, std::span&lt; std::byte const, <a class="el" href="#a8fe88b45a0245373fcd183b2093abcbf">key_size</a> &gt; signature, std::nothrow_t) noexcept</td></tr>
-<tr class="memitem:a875d50a3799f383483fe7aad8a534240" id="r_a875d50a3799f383483fe7aad8a534240"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a875d50a3799f383483fe7aad8a534240">authenticate_server</a> (<a class="el" href="#ac8687887ed11f0edfc6b3cb2900771c2">client_credentials_ref</a> credentials, <a class="el" href="classpotassium_1_1contrib_1_1scram__sha256_1_1auth__message.html">auth_message</a> transcript, std::span&lt; std::byte const, <a class="el" href="#a8fe88b45a0245373fcd183b2093abcbf">key_size</a> &gt; signature)</td></tr>
-<tr class="memitem:a054baf5e9f889068bb8924a17f9ed83b" id="r_a054baf5e9f889068bb8924a17f9ed83b"><td class="memItemLeft"><a id="a054baf5e9f889068bb8924a17f9ed83b" name="a054baf5e9f889068bb8924a17f9ed83b"></a>
-constexpr std::string_view&#160;</td><td class="memItemRight"><b>mechanism_name</b> (<a class="el" href="#a570f74680eb40095fcf8076cd72fc9be">mechanism</a> selected) noexcept</td></tr>
-<tr class="memdesc:a054baf5e9f889068bb8924a17f9ed83b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the name used by the SASL transport for the selected mechanism. <br /></td></tr>
+<tr class="memitem:ga304e92d456d594f55abd6ec114e73ae5" id="r_ga304e92d456d594f55abd6ec114e73ae5"><td class="memTemplParams" colspan="2">template&lt;detail::text Password&gt; </td></tr>
+<tr class="memitem:ga304e92d456d594f55abd6ec114e73ae5 template"><td class="memItemLeft">std::expected&lt; void, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__scram__credentials.html#ga304e92d456d594f55abd6ec114e73ae5">derive_client_credentials_into</a> (Password const &amp;password, std::span&lt; std::byte const &gt; salt, std::uint32_t iterations, <a class="el" href="group__potassium__scram__credentials.html#gafcd47d5ec913b51f08c67214f01e502b">client_credentials_out</a> out, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:gaab79af1cb717d3b5a95a62c31323afe5" id="r_gaab79af1cb717d3b5a95a62c31323afe5"><td class="memTemplParams" colspan="2">template&lt;detail::text Password&gt; </td></tr>
+<tr class="memitem:gaab79af1cb717d3b5a95a62c31323afe5 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__scram__credentials.html#gaab79af1cb717d3b5a95a62c31323afe5">derive_client_credentials_into</a> (Password const &amp;password, std::span&lt; std::byte const &gt; salt, std::uint32_t iterations, <a class="el" href="group__potassium__scram__credentials.html#gafcd47d5ec913b51f08c67214f01e502b">client_credentials_out</a> out)</td></tr>
+<tr class="memitem:gaba350440b4dd943ad7bf397c598240c8" id="r_gaba350440b4dd943ad7bf397c598240c8"><td class="memTemplParams" colspan="2">template&lt;detail::text Password&gt; </td></tr>
+<tr class="memitem:gaba350440b4dd943ad7bf397c598240c8 template"><td class="memItemLeft">std::expected&lt; <a class="el" href="group__potassium__scram__credentials.html#gaa8d70aff8d34588e9940a67be4c85535">client_credentials</a>, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__scram__credentials.html#gaba350440b4dd943ad7bf397c598240c8">derive_client_credentials</a> (Password const &amp;password, std::span&lt; std::byte const &gt; salt, std::uint32_t iterations, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:ga07da761887603ed4f995fe92cd8fbd94" id="r_ga07da761887603ed4f995fe92cd8fbd94"><td class="memTemplParams" colspan="2">template&lt;detail::text Password&gt; </td></tr>
+<tr class="memitem:ga07da761887603ed4f995fe92cd8fbd94 template"><td class="memItemLeft"><a class="el" href="group__potassium__scram__credentials.html#gaa8d70aff8d34588e9940a67be4c85535">client_credentials</a>&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__scram__credentials.html#ga07da761887603ed4f995fe92cd8fbd94">derive_client_credentials</a> (Password const &amp;password, std::span&lt; std::byte const &gt; salt, std::uint32_t iterations)</td></tr>
+<tr class="memitem:ga1657fca1e447666e2225e1893eef1c96" id="r_ga1657fca1e447666e2225e1893eef1c96"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__scram__credentials.html#ga1657fca1e447666e2225e1893eef1c96">make_server_verifier_into</a> (<a class="el" href="group__potassium__scram__credentials.html#gac8687887ed11f0edfc6b3cb2900771c2">client_credentials_ref</a> credentials, <a class="el" href="group__potassium__scram__credentials.html#ga3ceb25ff787abd2c7df67e30b500371d">server_verifier_out</a> out) noexcept</td></tr>
+<tr class="memitem:ga4460f746ad225eda9e50d1cf0119456c" id="r_ga4460f746ad225eda9e50d1cf0119456c"><td class="memItemLeft">std::expected&lt; <a class="el" href="group__potassium__scram__credentials.html#ga20a2e58b6da7d557e4ec60fd1d078078">server_verifier</a>, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__scram__credentials.html#ga4460f746ad225eda9e50d1cf0119456c">make_server_verifier</a> (<a class="el" href="group__potassium__scram__credentials.html#gac8687887ed11f0edfc6b3cb2900771c2">client_credentials_ref</a> credentials, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:gad154a071721ac16dd6cf8caf16103008" id="r_gad154a071721ac16dd6cf8caf16103008"><td class="memItemLeft">
+<a class="el" href="group__potassium__scram__credentials.html#ga20a2e58b6da7d557e4ec60fd1d078078">server_verifier</a>&#160;</td><td class="memItemRight"><b>make_server_verifier</b> (<a class="el" href="group__potassium__scram__credentials.html#gac8687887ed11f0edfc6b3cb2900771c2">client_credentials_ref</a> credentials)</td></tr>
+<tr class="memdesc:gad154a071721ac16dd6cf8caf16103008"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a guarded server verifier from existing client credentials or throw. <br /></td></tr>
+<tr class="memitem:ga1f23720f787eaca845450f560668d23e" id="r_ga1f23720f787eaca845450f560668d23e"><td class="memTemplParams" colspan="2">template&lt;detail::text Password&gt; </td></tr>
+<tr class="memitem:ga1f23720f787eaca845450f560668d23e template"><td class="memItemLeft">std::expected&lt; void, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__scram__credentials.html#ga1f23720f787eaca845450f560668d23e">make_server_verifier_into</a> (Password const &amp;password, std::span&lt; std::byte const &gt; salt, std::uint32_t iterations, <a class="el" href="group__potassium__scram__credentials.html#ga3ceb25ff787abd2c7df67e30b500371d">server_verifier_out</a> out, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:ga1054df2ae374bcde08a0e65bfd5ce6da" id="r_ga1054df2ae374bcde08a0e65bfd5ce6da"><td class="memTemplParams" colspan="2">template&lt;detail::text Password&gt; </td></tr>
+<tr class="memitem:ga1054df2ae374bcde08a0e65bfd5ce6da template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__scram__credentials.html#ga1054df2ae374bcde08a0e65bfd5ce6da">make_server_verifier_into</a> (Password const &amp;password, std::span&lt; std::byte const &gt; salt, std::uint32_t iterations, <a class="el" href="group__potassium__scram__credentials.html#ga3ceb25ff787abd2c7df67e30b500371d">server_verifier_out</a> out)</td></tr>
+<tr class="memitem:ga286345aca5fc7a82ee5218403258d1e2" id="r_ga286345aca5fc7a82ee5218403258d1e2"><td class="memTemplParams" colspan="2">template&lt;detail::text Password&gt; </td></tr>
+<tr class="memitem:ga286345aca5fc7a82ee5218403258d1e2 template"><td class="memItemLeft">std::expected&lt; <a class="el" href="group__potassium__scram__credentials.html#ga20a2e58b6da7d557e4ec60fd1d078078">server_verifier</a>, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__scram__credentials.html#ga286345aca5fc7a82ee5218403258d1e2">make_server_verifier</a> (Password const &amp;password, std::span&lt; std::byte const &gt; salt, std::uint32_t iterations, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:ga97763e958e656195630fb5f632f5c634" id="r_ga97763e958e656195630fb5f632f5c634"><td class="memTemplParams" colspan="2">template&lt;detail::text Password&gt; </td></tr>
+<tr class="memitem:ga97763e958e656195630fb5f632f5c634 template"><td class="memItemLeft"><a class="el" href="group__potassium__scram__credentials.html#ga20a2e58b6da7d557e4ec60fd1d078078">server_verifier</a>&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__scram__credentials.html#ga97763e958e656195630fb5f632f5c634">make_server_verifier</a> (Password const &amp;password, std::span&lt; std::byte const &gt; salt, std::uint32_t iterations)</td></tr>
+<tr class="memitem:gae000687c9ce4fd2be37c485fa6cf905b" id="r_gae000687c9ce4fd2be37c485fa6cf905b"><td class="memItemLeft"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__proof.html">client_proof</a>&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__scram__transcript.html#gae000687c9ce4fd2be37c485fa6cf905b">make_client_proof</a> (<a class="el" href="group__potassium__scram__credentials.html#gac8687887ed11f0edfc6b3cb2900771c2">client_credentials_ref</a> credentials, <a class="el" href="classpotassium_1_1contrib_1_1scram__sha256_1_1auth__message.html">auth_message</a> transcript) noexcept</td></tr>
+<tr class="memitem:ga9edc903cbb0bfd2a39a8671c12dae04a" id="r_ga9edc903cbb0bfd2a39a8671c12dae04a"><td class="memItemLeft">std::expected&lt; <a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1server__signature.html">server_signature</a>, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__scram__transcript.html#ga9edc903cbb0bfd2a39a8671c12dae04a">authenticate_client</a> (<a class="el" href="group__potassium__scram__credentials.html#ga2585d2de21dc94a17af6c35bec84a68e">server_verifier_ref</a> verifier, <a class="el" href="classpotassium_1_1contrib_1_1scram__sha256_1_1auth__message.html">auth_message</a> transcript, std::span&lt; std::byte const, <a class="el" href="group__potassium__scram__credentials.html#ga8fe88b45a0245373fcd183b2093abcbf">key_size</a> &gt; proof, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:ga1b633eb6e6905d089d38f8f414d64e0f" id="r_ga1b633eb6e6905d089d38f8f414d64e0f"><td class="memItemLeft"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1server__signature.html">server_signature</a>&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__scram__transcript.html#ga1b633eb6e6905d089d38f8f414d64e0f">authenticate_client</a> (<a class="el" href="group__potassium__scram__credentials.html#ga2585d2de21dc94a17af6c35bec84a68e">server_verifier_ref</a> verifier, <a class="el" href="classpotassium_1_1contrib_1_1scram__sha256_1_1auth__message.html">auth_message</a> transcript, std::span&lt; std::byte const, <a class="el" href="group__potassium__scram__credentials.html#ga8fe88b45a0245373fcd183b2093abcbf">key_size</a> &gt; proof)</td></tr>
+<tr class="memitem:ga87530a3fec89d91ff475eb0f04d720a1" id="r_ga87530a3fec89d91ff475eb0f04d720a1"><td class="memItemLeft">std::expected&lt; void, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__scram__transcript.html#ga87530a3fec89d91ff475eb0f04d720a1">authenticate_server</a> (<a class="el" href="group__potassium__scram__credentials.html#gac8687887ed11f0edfc6b3cb2900771c2">client_credentials_ref</a> credentials, <a class="el" href="classpotassium_1_1contrib_1_1scram__sha256_1_1auth__message.html">auth_message</a> transcript, std::span&lt; std::byte const, <a class="el" href="group__potassium__scram__credentials.html#ga8fe88b45a0245373fcd183b2093abcbf">key_size</a> &gt; signature, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:ga875d50a3799f383483fe7aad8a534240" id="r_ga875d50a3799f383483fe7aad8a534240"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__scram__transcript.html#ga875d50a3799f383483fe7aad8a534240">authenticate_server</a> (<a class="el" href="group__potassium__scram__credentials.html#gac8687887ed11f0edfc6b3cb2900771c2">client_credentials_ref</a> credentials, <a class="el" href="classpotassium_1_1contrib_1_1scram__sha256_1_1auth__message.html">auth_message</a> transcript, std::span&lt; std::byte const, <a class="el" href="group__potassium__scram__credentials.html#ga8fe88b45a0245373fcd183b2093abcbf">key_size</a> &gt; signature)</td></tr>
+<tr class="memitem:ga054baf5e9f889068bb8924a17f9ed83b" id="r_ga054baf5e9f889068bb8924a17f9ed83b"><td class="memItemLeft">
+constexpr std::string_view&#160;</td><td class="memItemRight"><b>mechanism_name</b> (<a class="el" href="group__potassium__scram__exchange.html#ga570f74680eb40095fcf8076cd72fc9be">mechanism</a> selected) noexcept</td></tr>
+<tr class="memdesc:ga054baf5e9f889068bb8924a17f9ed83b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the name used by the SASL transport for the selected mechanism. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a8fe88b45a0245373fcd183b2093abcbf" id="r_a8fe88b45a0245373fcd183b2093abcbf"><td class="memItemLeft"><a id="a8fe88b45a0245373fcd183b2093abcbf" name="a8fe88b45a0245373fcd183b2093abcbf"></a>
+<tr class="memitem:ga8fe88b45a0245373fcd183b2093abcbf" id="r_ga8fe88b45a0245373fcd183b2093abcbf"><td class="memItemLeft">
 constexpr std::size_t&#160;</td><td class="memItemRight"><b>key_size</b> = 32</td></tr>
-<tr class="memdesc:a8fe88b45a0245373fcd183b2093abcbf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Size of each SHA-256 key, proof, and signature in bytes. <br /></td></tr>
-<tr class="memitem:af3906430dfa96bd0baf24c205b250a07" id="r_af3906430dfa96bd0baf24c205b250a07"><td class="memItemLeft"><a id="af3906430dfa96bd0baf24c205b250a07" name="af3906430dfa96bd0baf24c205b250a07"></a>
+<tr class="memdesc:ga8fe88b45a0245373fcd183b2093abcbf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Size of each SHA-256 key, proof, and signature in bytes. <br /></td></tr>
+<tr class="memitem:gaf3906430dfa96bd0baf24c205b250a07" id="r_gaf3906430dfa96bd0baf24c205b250a07"><td class="memItemLeft">
 constexpr std::uint32_t&#160;</td><td class="memItemRight"><b>recommended_min_iterations</b> = 4096</td></tr>
-<tr class="memdesc:af3906430dfa96bd0baf24c205b250a07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minimum enrollment iteration count recommended by RFC 7677. <br /></td></tr>
-<tr class="memitem:a5056e0e74aabbe7252b4f6276cbe0c25" id="r_a5056e0e74aabbe7252b4f6276cbe0c25"><td class="memItemLeft"><a id="a5056e0e74aabbe7252b4f6276cbe0c25" name="a5056e0e74aabbe7252b4f6276cbe0c25"></a>
+<tr class="memdesc:gaf3906430dfa96bd0baf24c205b250a07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Minimum enrollment iteration count recommended by RFC 7677. <br /></td></tr>
+<tr class="memitem:ga5056e0e74aabbe7252b4f6276cbe0c25" id="r_ga5056e0e74aabbe7252b4f6276cbe0c25"><td class="memItemLeft">
 constexpr std::size_t&#160;</td><td class="memItemRight"><b>max_message_size</b> = 4096</td></tr>
-<tr class="memdesc:a5056e0e74aabbe7252b4f6276cbe0c25"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum size in bytes of one wire message accepted or produced by the exchange API. <br /></td></tr>
-<tr class="memitem:ac4caf560cf9c99225b4ccfac2afc2565" id="r_ac4caf560cf9c99225b4ccfac2afc2565"><td class="memItemLeft"><a id="ac4caf560cf9c99225b4ccfac2afc2565" name="ac4caf560cf9c99225b4ccfac2afc2565"></a>
+<tr class="memdesc:ga5056e0e74aabbe7252b4f6276cbe0c25"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum size in bytes of one wire message accepted or produced by the exchange API. <br /></td></tr>
+<tr class="memitem:gac4caf560cf9c99225b4ccfac2afc2565" id="r_gac4caf560cf9c99225b4ccfac2afc2565"><td class="memItemLeft">
 constexpr std::size_t&#160;</td><td class="memItemRight"><b>max_salt_size</b> = 1024</td></tr>
-<tr class="memdesc:ac4caf560cf9c99225b4ccfac2afc2565"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum decoded salt length accepted by the exchange API. <br /></td></tr>
-<tr class="memitem:a16688ba92ef4de58909a5354d4ad4f3d" id="r_a16688ba92ef4de58909a5354d4ad4f3d"><td class="memItemLeft"><a id="a16688ba92ef4de58909a5354d4ad4f3d" name="a16688ba92ef4de58909a5354d4ad4f3d"></a>
+<tr class="memdesc:gac4caf560cf9c99225b4ccfac2afc2565"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum decoded salt length accepted by the exchange API. <br /></td></tr>
+<tr class="memitem:ga16688ba92ef4de58909a5354d4ad4f3d" id="r_ga16688ba92ef4de58909a5354d4ad4f3d"><td class="memItemLeft">
 constexpr std::size_t&#160;</td><td class="memItemRight"><b>max_channel_binding_size</b> = 1024</td></tr>
-<tr class="memdesc:a16688ba92ef4de58909a5354d4ad4f3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum decoded size of the GS2 header and channel-binding bytes together. <br /></td></tr>
+<tr class="memdesc:ga16688ba92ef4de58909a5354d4ad4f3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum decoded size of the GS2 header and channel-binding bytes together. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>SCRAM-SHA-256 cryptographic operations as specified by RFC 5802 and RFC 7677. </p>
-<p>Use <a class="el" href="classpotassium_1_1contrib_1_1scram__sha256_1_1client__exchange.html">client_exchange</a> and <a class="el" href="classpotassium_1_1contrib_1_1scram__sha256_1_1server__exchange.html">server_exchange</a> for SASL messages and nonce validation, or the standalone operations when a protocol layer already performs those tasks. </p>
-</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
-<a id="a570f74680eb40095fcf8076cd72fc9be" name="a570f74680eb40095fcf8076cd72fc9be"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a570f74680eb40095fcf8076cd72fc9be">&#9670;&#160;</a></span>mechanism</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">enum class <a class="el" href="#a570f74680eb40095fcf8076cd72fc9be">potassium::contrib::scram_sha256::mechanism</a></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel export">export</span><span class="mlabel strong">strong</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>SASL mechanism selected for one SCRAM exchange. </p>
-<table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a570f74680eb40095fcf8076cd72fc9bead8d8a6d2e9e1fb99302b479a8fe540d4" name="a570f74680eb40095fcf8076cd72fc9bead8d8a6d2e9e1fb99302b479a8fe540d4"></a>sha256&#160;</td><td class="fielddoc"><p>SCRAM-SHA-256. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a570f74680eb40095fcf8076cd72fc9bea827144e1f2b600cec84269e9c4a74afd" name="a570f74680eb40095fcf8076cd72fc9bea827144e1f2b600cec84269e9c4a74afd"></a>sha256_plus&#160;</td><td class="fielddoc"><p>SCRAM-SHA-256-PLUS with channel binding. </p>
-</td></tr>
-</table>
-
-</div>
-</div>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="a1b633eb6e6905d089d38f8f414d64e0f" name="a1b633eb6e6905d089d38f8f414d64e0f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1b633eb6e6905d089d38f8f414d64e0f">&#9670;&#160;</a></span>authenticate_client() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1server__signature.html">server_signature</a> potassium::contrib::scram_sha256::authenticate_client </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="#a2585d2de21dc94a17af6c35bec84a68e">server_verifier_ref</a></td>          <td class="paramname"><span class="paramname"><em>verifier</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classpotassium_1_1contrib_1_1scram__sha256_1_1auth__message.html">auth_message</a></td>          <td class="paramname"><span class="paramname"><em>transcript</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::span&lt; std::byte const, <a class="el" href="#a8fe88b45a0245373fcd183b2093abcbf">key_size</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>proof</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel export">export</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Verify a proof and return the server signature or throw on authentication failure. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a9edc903cbb0bfd2a39a8671c12dae04a">authenticate_client</a> </dd></dl>
-
-</div>
-</div>
-<a id="a9edc903cbb0bfd2a39a8671c12dae04a" name="a9edc903cbb0bfd2a39a8671c12dae04a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9edc903cbb0bfd2a39a8671c12dae04a">&#9670;&#160;</a></span>authenticate_client() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::expected&lt; <a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1server__signature.html">server_signature</a>, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::contrib::scram_sha256::authenticate_client </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="#a2585d2de21dc94a17af6c35bec84a68e">server_verifier_ref</a></td>          <td class="paramname"><span class="paramname"><em>verifier</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classpotassium_1_1contrib_1_1scram__sha256_1_1auth__message.html">auth_message</a></td>          <td class="paramname"><span class="paramname"><em>transcript</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::span&lt; std::byte const, <a class="el" href="#a8fe88b45a0245373fcd183b2093abcbf">key_size</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>proof</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Verify a proof in constant time and return the signature only after successful authentication. </p><dl class="section pre"><dt>Precondition</dt><dd>The verifier corresponds to the account, salt, and iteration count in the exchange. </dd></dl>
-
-</div>
-</div>
-<a id="a875d50a3799f383483fe7aad8a534240" name="a875d50a3799f383483fe7aad8a534240"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a875d50a3799f383483fe7aad8a534240">&#9670;&#160;</a></span>authenticate_server() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void potassium::contrib::scram_sha256::authenticate_server </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="#ac8687887ed11f0edfc6b3cb2900771c2">client_credentials_ref</a></td>          <td class="paramname"><span class="paramname"><em>credentials</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classpotassium_1_1contrib_1_1scram__sha256_1_1auth__message.html">auth_message</a></td>          <td class="paramname"><span class="paramname"><em>transcript</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::span&lt; std::byte const, <a class="el" href="#a8fe88b45a0245373fcd183b2093abcbf">key_size</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>signature</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel export">export</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Verify a server signature or throw on authentication failure. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a87530a3fec89d91ff475eb0f04d720a1">authenticate_server</a> </dd></dl>
-
-</div>
-</div>
-<a id="a87530a3fec89d91ff475eb0f04d720a1" name="a87530a3fec89d91ff475eb0f04d720a1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a87530a3fec89d91ff475eb0f04d720a1">&#9670;&#160;</a></span>authenticate_server() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::expected&lt; void, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::contrib::scram_sha256::authenticate_server </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="#ac8687887ed11f0edfc6b3cb2900771c2">client_credentials_ref</a></td>          <td class="paramname"><span class="paramname"><em>credentials</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classpotassium_1_1contrib_1_1scram__sha256_1_1auth__message.html">auth_message</a></td>          <td class="paramname"><span class="paramname"><em>transcript</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::span&lt; std::byte const, <a class="el" href="#a8fe88b45a0245373fcd183b2093abcbf">key_size</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>signature</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Verify a server signature in constant time. </p><dl class="section pre"><dt>Precondition</dt><dd>Use the same credentials and transcript used to generate the client proof. </dd></dl>
-
-</div>
-</div>
-<a id="a07da761887603ed4f995fe92cd8fbd94" name="a07da761887603ed4f995fe92cd8fbd94"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a07da761887603ed4f995fe92cd8fbd94">&#9670;&#160;</a></span>derive_client_credentials() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;detail::text Password&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#aa8d70aff8d34588e9940a67be4c85535">client_credentials</a> potassium::contrib::scram_sha256::derive_client_credentials </td>
-          <td>(</td>
-          <td class="paramtype">Password const &amp;</td>          <td class="paramname"><span class="paramname"><em>password</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>salt</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::uint32_t</td>          <td class="paramname"><span class="paramname"><em>iterations</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel export">export</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Derive reusable client credentials in guarded storage or throw. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a304e92d456d594f55abd6ec114e73ae5">derive_client_credentials_into</a> </dd></dl>
-
-</div>
-</div>
-<a id="aba350440b4dd943ad7bf397c598240c8" name="aba350440b4dd943ad7bf397c598240c8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aba350440b4dd943ad7bf397c598240c8">&#9670;&#160;</a></span>derive_client_credentials() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;detail::text Password&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::expected&lt; <a class="el" href="#aa8d70aff8d34588e9940a67be4c85535">client_credentials</a>, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::contrib::scram_sha256::derive_client_credentials </td>
-          <td>(</td>
-          <td class="paramtype">Password const &amp;</td>          <td class="paramname"><span class="paramname"><em>password</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>salt</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::uint32_t</td>          <td class="paramname"><span class="paramname"><em>iterations</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Derive reusable client credentials in guarded storage. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a304e92d456d594f55abd6ec114e73ae5">derive_client_credentials_into</a> </dd></dl>
-
-</div>
-</div>
-<a id="aab79af1cb717d3b5a95a62c31323afe5" name="aab79af1cb717d3b5a95a62c31323afe5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aab79af1cb717d3b5a95a62c31323afe5">&#9670;&#160;</a></span>derive_client_credentials_into() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;detail::text Password&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void potassium::contrib::scram_sha256::derive_client_credentials_into </td>
-          <td>(</td>
-          <td class="paramtype">Password const &amp;</td>          <td class="paramname"><span class="paramname"><em>password</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>salt</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::uint32_t</td>          <td class="paramname"><span class="paramname"><em>iterations</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="#afcd47d5ec913b51f08c67214f01e502b">client_credentials_out</a></td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel export">export</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Derive client credentials into caller storage or throw. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a304e92d456d594f55abd6ec114e73ae5">derive_client_credentials_into</a> </dd></dl>
-
-</div>
-</div>
-<a id="a304e92d456d594f55abd6ec114e73ae5" name="a304e92d456d594f55abd6ec114e73ae5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a304e92d456d594f55abd6ec114e73ae5">&#9670;&#160;</a></span>derive_client_credentials_into() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;detail::text Password&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::expected&lt; void, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::contrib::scram_sha256::derive_client_credentials_into </td>
-          <td>(</td>
-          <td class="paramtype">Password const &amp;</td>          <td class="paramname"><span class="paramname"><em>password</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>salt</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::uint32_t</td>          <td class="paramname"><span class="paramname"><em>iterations</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="#afcd47d5ec913b51f08c67214f01e502b">client_credentials_out</a></td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Derive reusable client credentials into caller storage. A zero iteration count fails. </p><dl class="section pre"><dt>Precondition</dt><dd>Password is UTF-8 prepared with SASLprep as a stored string, or is unchanged by that preparation. </dd>
-<dd>
-The caller accepts the salt and iteration count for this account and exchange. </dd>
-<dd>
-Output is disjoint from the password and salt. </dd></dl>
-
-</div>
-</div>
-<a id="ae000687c9ce4fd2be37c485fa6cf905b" name="ae000687c9ce4fd2be37c485fa6cf905b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae000687c9ce4fd2be37c485fa6cf905b">&#9670;&#160;</a></span>make_client_proof()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="structpotassium_1_1contrib_1_1scram__sha256_1_1client__proof.html">client_proof</a> potassium::contrib::scram_sha256::make_client_proof </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="#ac8687887ed11f0edfc6b3cb2900771c2">client_credentials_ref</a></td>          <td class="paramname"><span class="paramname"><em>credentials</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classpotassium_1_1contrib_1_1scram__sha256_1_1auth__message.html">auth_message</a></td>          <td class="paramname"><span class="paramname"><em>transcript</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Create a proof bound to the transcript. </p><dl class="section pre"><dt>Precondition</dt><dd>Credentials correspond to the salt and iteration count in the server-first message. </dd></dl>
-
-</div>
-</div>
-<a id="a97763e958e656195630fb5f632f5c634" name="a97763e958e656195630fb5f632f5c634"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a97763e958e656195630fb5f632f5c634">&#9670;&#160;</a></span>make_server_verifier() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;detail::text Password&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#a20a2e58b6da7d557e4ec60fd1d078078">server_verifier</a> potassium::contrib::scram_sha256::make_server_verifier </td>
-          <td>(</td>
-          <td class="paramtype">Password const &amp;</td>          <td class="paramname"><span class="paramname"><em>password</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>salt</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::uint32_t</td>          <td class="paramname"><span class="paramname"><em>iterations</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel export">export</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Derive a server verifier in guarded storage or throw. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a1657fca1e447666e2225e1893eef1c96">make_server_verifier_into</a> </dd></dl>
-
-</div>
-</div>
-<a id="a286345aca5fc7a82ee5218403258d1e2" name="a286345aca5fc7a82ee5218403258d1e2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a286345aca5fc7a82ee5218403258d1e2">&#9670;&#160;</a></span>make_server_verifier() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;detail::text Password&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::expected&lt; <a class="el" href="#a20a2e58b6da7d557e4ec60fd1d078078">server_verifier</a>, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::contrib::scram_sha256::make_server_verifier </td>
-          <td>(</td>
-          <td class="paramtype">Password const &amp;</td>          <td class="paramname"><span class="paramname"><em>password</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>salt</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::uint32_t</td>          <td class="paramname"><span class="paramname"><em>iterations</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Derive a server verifier in guarded storage. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a1657fca1e447666e2225e1893eef1c96">make_server_verifier_into</a> </dd></dl>
-
-</div>
-</div>
-<a id="a1657fca1e447666e2225e1893eef1c96" name="a1657fca1e447666e2225e1893eef1c96"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1657fca1e447666e2225e1893eef1c96">&#9670;&#160;</a></span>make_server_verifier_into() <span class="overload">[1/3]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void potassium::contrib::scram_sha256::make_server_verifier_into </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="#ac8687887ed11f0edfc6b3cb2900771c2">client_credentials_ref</a></td>          <td class="paramname"><span class="paramname"><em>credentials</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="#a3ceb25ff787abd2c7df67e30b500371d">server_verifier_out</a></td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Create a server verifier from existing client credentials into caller storage. </p><dl class="section pre"><dt>Precondition</dt><dd>Input and output are disjoint. </dd></dl>
-
-</div>
-</div>
-<a id="a1054df2ae374bcde08a0e65bfd5ce6da" name="a1054df2ae374bcde08a0e65bfd5ce6da"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1054df2ae374bcde08a0e65bfd5ce6da">&#9670;&#160;</a></span>make_server_verifier_into() <span class="overload">[2/3]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;detail::text Password&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void potassium::contrib::scram_sha256::make_server_verifier_into </td>
-          <td>(</td>
-          <td class="paramtype">Password const &amp;</td>          <td class="paramname"><span class="paramname"><em>password</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>salt</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::uint32_t</td>          <td class="paramname"><span class="paramname"><em>iterations</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="#a3ceb25ff787abd2c7df67e30b500371d">server_verifier_out</a></td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel export">export</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Derive a server verifier into caller storage or throw. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#a1657fca1e447666e2225e1893eef1c96">make_server_verifier_into</a> </dd></dl>
-
-</div>
-</div>
-<a id="a1f23720f787eaca845450f560668d23e" name="a1f23720f787eaca845450f560668d23e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1f23720f787eaca845450f560668d23e">&#9670;&#160;</a></span>make_server_verifier_into() <span class="overload">[3/3]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;detail::text Password&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::expected&lt; void, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::contrib::scram_sha256::make_server_verifier_into </td>
-          <td>(</td>
-          <td class="paramtype">Password const &amp;</td>          <td class="paramname"><span class="paramname"><em>password</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>salt</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::uint32_t</td>          <td class="paramname"><span class="paramname"><em>iterations</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="#a3ceb25ff787abd2c7df67e30b500371d">server_verifier_out</a></td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Derive a server verifier into caller storage. A zero iteration count fails. </p><dl class="section pre"><dt>Precondition</dt><dd>Password is UTF-8 prepared with SASLprep as a stored string, or is unchanged by that preparation. </dd>
-<dd>
-For new enrollment, supply a freshly generated random salt and an iteration count meeting local policy. </dd>
-<dd>
-Output is disjoint from the password and salt. </dd></dl>
-
-</div>
-</div>
-</div><!-- contents -->
+<div class="textblock"><p>SCRAM-SHA-256 and SCRAM-SHA-256-PLUS. </p>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="group__potassium__scram.html" title="SCRAM-SHA-256">SCRAM-SHA-256</a> </dd></dl>
+</div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

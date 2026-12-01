@@ -1,5 +1,15 @@
 var searchData=
 [
-  ['tag_5fbuffer_0',['tag_buffer',['../namespacepotassium_1_1auth.html#af25963ef691714e6b5c27f54dab30674',1,'potassium::auth::tag_buffer'],['../namespacepotassium_1_1hash.html#a02d7af921d4c8b757880d6c3d7253714',1,'potassium::hash::tag_buffer']]],
-  ['token_5ftype_1',['token_type',['../classpotassium_1_1hash_1_1detail_1_1stream__state.html#a2a08d242532ae053a30ab9ee4ce5d6f1',1,'potassium::hash::detail::stream_state']]]
+  ['secretbox_5fdefault_0',['secretbox_default',['../group__potassium__secretbox.html#ga52822a640d9c3d5ca5170d85372a7ee6',1,'potassium::secretbox']]],
+  ['server_5fverifier_1',['server_verifier',['../group__potassium__scram__credentials.html#ga20a2e58b6da7d557e4ec60fd1d078078',1,'potassium::contrib::scram_sha256']]],
+  ['server_5fverifier_5fout_2',['server_verifier_out',['../group__potassium__scram__credentials.html#ga3ceb25ff787abd2c7df67e30b500371d',1,'potassium::contrib::scram_sha256']]],
+  ['server_5fverifier_5fref_3',['server_verifier_ref',['../group__potassium__scram__credentials.html#ga2585d2de21dc94a17af6c35bec84a68e',1,'potassium::contrib::scram_sha256']]],
+  ['server_5fverifier_5fstorage_4',['server_verifier_storage',['../group__potassium__scram__credentials.html#ga98de7641e6c49c783d5916ba93869985',1,'potassium::contrib::scram_sha256']]],
+  ['signature_5',['signature',['../group__potassium__sign__message.html#ga6e1c36e84f90cbece845c18200baf808',1,'potassium::sign']]],
+  ['signing_5fkey_5fref_6',['signing_key_ref',['../group__potassium__sign__keys.html#ga7768e3109c3d3844e5a354f4fabab75f',1,'potassium::sign']]],
+  ['size_5ftype_7',['size_type',['../structpotassium_1_1raw__allocator.html#ab543006d7eef45432a7509e30167f014',1,'potassium::raw_allocator']]],
+  ['span_5ftype_8',['span_type',['../classpotassium_1_1key__ref.html#a4e7ea22281b4e73cee33fac7cfd82a18',1,'potassium::key_ref::span_type'],['../classpotassium_1_1nonce__ref.html#a7ca98ae408c1d520fb7132c6701c2981',1,'potassium::nonce_ref::span_type'],['../classpotassium_1_1public__key__ref.html#af50706f276eb796766cdd3caab42b018',1,'potassium::public_key_ref::span_type'],['../classpotassium_1_1key__out.html#aee98da34492d3a51fb211185d2359566',1,'potassium::key_out::span_type']]],
+  ['split_5fresult_9',['split_result',['../classpotassium_1_1contrib_1_1noise_1_1detail_1_1handshake.html#a142638e18c9b1433989cd390b1292c45',1,'potassium::contrib::noise::detail::handshake']]],
+  ['state_5ftype_10',['state_type',['../structpotassium_1_1auth_1_1auth__traits.html#ab7e1589bb08086b2e7b682bf43b00926',1,'potassium::auth::auth_traits::state_type'],['../structpotassium_1_1hash_1_1detail_1_1traits.html#a068c009c4b92d9420174811c9f6dcb66',1,'potassium::hash::detail::traits::state_type'],['../structpotassium_1_1hash_1_1keyed__hash__traits_3_01A_01_4.html#a3055805c0b8daf340821eb793256b542',1,'potassium::hash::keyed_hash_traits&lt; A &gt;::state_type'],['../structpotassium_1_1hash_1_1keyed__hash__traits_3_01blake2b_3_01N_01_4_01_4.html#a4096e3b7d832feb77f9adbae0332c243',1,'potassium::hash::keyed_hash_traits&lt; blake2b&lt; N &gt; &gt;::state_type'],['../group__potassium__secretstream.html#ga6fe07ed0719a670831c0e8a163c54400',1,'potassium::secretstream::state_type'],['../group__potassium__sign__prehash.html#ga1f63185ca52bd9fa00395d4d8e4a1b78',1,'potassium::sign::state_type']]],
+  ['stream_5fkey_5fref_11',['stream_key_ref',['../group__potassium__secretstream.html#ga8d7861828985d6cb1341ca7e0e672941',1,'potassium::secretstream']]]
 ];

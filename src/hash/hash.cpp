@@ -9,11 +9,36 @@ module;
 #endif
 
 /// @brief Fixed-output hashes and keyed digest streams, including HMAC.
-/// @see potassium::hash
+/// @see potassium_hash
 export module potassium.hash;
 export import potassium.core;
 export import :hmac;
 import std;
+
+/// @defgroup potassium_hash Hashing and keyed digests
+/// @brief Compute a digest or authentication tag in one call or from a stream.
+///
+/// Import @c potassium.hash.
+/// Choose an algorithm tag explicitly, such as @ref potassium::hash::sha256 or @c blake2b<>.
+/// For keyed BLAKE2b, use @ref potassium::hash::blake2b_key_tag as the key purpose.
+/// For HMAC, use @ref potassium_auth for one-shot messages or @ref potassium_hash_streams for incremental input.
+
+/// @defgroup potassium_hash_one_shot One-shot digests
+/// @ingroup potassium_hash
+/// @brief Hash a complete message into a returned object or caller storage.
+
+/// @defgroup potassium_hash_streams Incremental digests
+/// @ingroup potassium_hash
+/// @brief Update, finalize, and restart keyed or unkeyed streams.
+///
+/// Feed message chunks to the stream's @c update member, then call `std::move(stream).finalize()`.
+/// To reuse storage, obtain both the result and token with
+/// `auto [result, token] = std::move(stream).finalize_for_reuse();`
+/// and pass the token to the corresponding @c reset overload with `std::move(token)`.
+
+/// @defgroup potassium_hash_storage Hash state and traits
+/// @ingroup potassium_hash
+/// @brief Backend state sizes, storage policies, and requirements for custom storage.
 
 /// @brief Digest algorithms, one-shot hashes, and reusable keyed and unkeyed streams.
 /// @details Unkeyed choices include @ref potassium::hash::blake2b, @ref potassium::hash::sha256,
@@ -21,31 +46,40 @@ import std;
 /// Keyed streams support BLAKE2b and the HMAC algorithms in @ref potassium::auth.
 export namespace potassium::hash
 {
-/// BLAKE2b parameterized by its digest size in bytes.
+/// @struct potassium::hash::blake2b
+/// @ingroup potassium_hash
+/// @brief BLAKE2b parameterized by its digest size in bytes (16 to 64, default 32).
 template <std::size_t N = 32>
     requires(N >= 16 && N <= 64)
 struct blake2b;
 
 /// @struct potassium::hash::sha256
+/// @ingroup potassium_hash
 /// @brief SHA-2 with a 256-bit digest.
 struct sha256;
 
 /// @struct potassium::hash::sha512
+/// @ingroup potassium_hash
 /// @brief SHA-2 with a 512-bit digest.
 struct sha512;
 
 /// @struct potassium::hash::sha3_256
+/// @ingroup potassium_hash
 /// @brief SHA-3 with a 256-bit digest.
 struct sha3_256;
 
 /// @struct potassium::hash::sha3_512
+/// @ingroup potassium_hash
 /// @brief SHA-3 with a 512-bit digest.
 struct sha3_512;
 
-/// Stable default digest construction.
+/// @ingroup potassium_hash
+/// Alias for 32-byte BLAKE2b.
 using default_algorithm = blake2b<>;
 
-/// Confidential BLAKE2b key purpose, independent of digest length.
+/// @struct potassium::hash::blake2b_key_tag
+/// @ingroup potassium_hash
+/// @brief Confidential BLAKE2b key purpose, parameterized by key length independently of digest length.
 template <std::size_t K = crypto_generichash_blake2b_KEYBYTES>
     requires(K >= crypto_generichash_blake2b_KEYBYTES_MIN && K <= crypto_generichash_blake2b_KEYBYTES_MAX)
 struct blake2b_key_tag;
@@ -53,6 +87,7 @@ struct blake2b_key_tag;
 
 export namespace potassium
 {
+/// @ingroup potassium_hash
 /// Dimensions of a confidential BLAKE2b key.
 template <std::size_t K>
 struct key_traits<hash::blake2b_key_tag<K>>
@@ -87,6 +122,7 @@ constexpr bool always_holds_value<std::array<E, N>> = true;
 
 export namespace potassium::hash
 {
+/// @ingroup potassium_hash_storage
 /// Immobile state, erased before its storage is released.
 template <class State>
     requires detail::always_holds_value<State>
@@ -131,6 +167,7 @@ public:
     void assign_token(transfer_token&&) & noexcept {}
 };
 
+/// @ingroup potassium_hash_storage
 /// Guarded state whose allocation transfers intact across moves.
 template <class State>
 class guarded_hash_state
@@ -181,7 +218,11 @@ public:
     void assign_token(transfer_token&& token) & noexcept { state_ = std::move(token.allocation_); }
 };
 
+/// @ingroup potassium_hash_storage
 /// Storage owns a state, erases it on release, and transfers ownership on any move.
+/// @details Default construction provides a live state and may throw std::bad_alloc.
+/// Reuse tokens transfer or identify storage for a new operation.
+/// An immobile storage policy may leave the state in its original object and issue a marker token.
 template <class Storage, class State>
 concept hash_state_storage =
         std::default_initializable<Storage> && !std::is_copy_constructible_v<Storage> && !std::is_copy_assignable_v<Storage> && requires(Storage& s, typename Storage::transfer_token&& token)
@@ -194,10 +235,14 @@ concept hash_state_storage =
             { s.make_token() } noexcept -> std::same_as<typename Storage::transfer_token>;
             { s.assign_token(std::move(token)) } noexcept -> std::same_as<void>;
         };
-/// State, output size, and default storage for an unkeyed digest.
+/// @struct potassium::hash::hash_traits
+/// @ingroup potassium_hash_storage
+/// @brief State, output size, and default storage for an unkeyed digest.
 template <class A>
 struct hash_traits;
-/// State, tag size, key sizes, and default storage for a keyed digest.
+/// @struct potassium::hash::keyed_hash_traits
+/// @ingroup potassium_hash_storage
+/// @brief State, tag size, key sizes, and default storage for a keyed digest.
 template <class A>
 struct keyed_hash_traits;
 }  // namespace potassium::hash
@@ -252,6 +297,7 @@ export namespace potassium::hash
 template <>
 constexpr bool detail::always_holds_value<crypto_generichash_blake2b_state> = true;
 
+/// @ingroup potassium_hash_storage
 /// Backend state and output size for @c blake2b<N>.
 template <std::size_t N>
 struct hash_traits<blake2b<N>> : detail::traits<crypto_generichash_blake2b_state, N>
@@ -264,6 +310,7 @@ constexpr bool detail::always_holds_value<crypto_auth_hmacsha256_state> = true;
 template <>
 constexpr bool detail::always_holds_value<crypto_auth_hmacsha512_state> = true;
 
+/// @ingroup potassium_hash_storage
 /// HMAC accepts an explicit key of any length for streaming.
 template <auth::hmac_algorithm A>
 struct keyed_hash_traits<A>
@@ -284,6 +331,7 @@ struct keyed_hash_traits<A>
     static constexpr std::size_t max_key_size = std::numeric_limits<std::size_t>::max();
 };
 
+/// @ingroup potassium_hash_storage
 /// Native keyed BLAKE2b dimensions and protected storage.
 template <std::size_t N>
 struct keyed_hash_traits<blake2b<N>>
@@ -307,6 +355,7 @@ struct keyed_hash_traits<blake2b<N>>
 template <>
 constexpr bool detail::always_holds_value<crypto_hash_sha256_state> = true;
 
+/// @ingroup potassium_hash_storage
 /// Backend state and output size for @c sha256.
 template <>
 struct hash_traits<sha256> : detail::traits<crypto_hash_sha256_state, crypto_hash_sha256_BYTES>
@@ -316,6 +365,7 @@ struct hash_traits<sha256> : detail::traits<crypto_hash_sha256_state, crypto_has
 template <>
 constexpr bool detail::always_holds_value<crypto_hash_sha512_state> = true;
 
+/// @ingroup potassium_hash_storage
 /// Backend state and output size for @c sha512.
 template <>
 struct hash_traits<sha512> : detail::traits<crypto_hash_sha512_state, crypto_hash_sha512_BYTES>
@@ -325,6 +375,7 @@ struct hash_traits<sha512> : detail::traits<crypto_hash_sha512_state, crypto_has
 template <>
 constexpr bool detail::always_holds_value<crypto_hash_sha3256_state> = true;
 
+/// @ingroup potassium_hash_storage
 /// Backend state and output size for @c sha3_256.
 template <>
 struct hash_traits<sha3_256> : detail::traits<crypto_hash_sha3256_state, crypto_hash_sha3256_BYTES>
@@ -334,6 +385,7 @@ struct hash_traits<sha3_256> : detail::traits<crypto_hash_sha3256_state, crypto_
 template <>
 constexpr bool detail::always_holds_value<crypto_hash_sha3512_state> = true;
 
+/// @ingroup potassium_hash_storage
 /// Backend state and output size for @c sha3_512.
 template <>
 struct hash_traits<sha3_512> : detail::traits<crypto_hash_sha3512_state, crypto_hash_sha3512_BYTES>
@@ -393,6 +445,7 @@ struct ops<sha3_512>
 
 export namespace potassium::hash
 {
+/// @ingroup potassium_hash_storage
 /// Traits describing a fixed-size unkeyed digest and its storage policy.
 template <class T>
 concept hash_traits_type = requires
@@ -401,6 +454,7 @@ concept hash_traits_type = requires
     requires T::digest_size > 0;
     requires hash_state_storage<typename T::default_storage, typename T::state_type>;
 };
+/// @ingroup potassium_hash_storage
 /// Traits describing the key-size range and storage policy for a keyed digest.
 template <class T>
 concept keyed_hash_traits_type = requires
@@ -461,11 +515,15 @@ struct hash_output
 };
 }  // namespace detail
 
+/// @ingroup potassium_hash_one_shot
 /// Fixed-size unkeyed digest with constant-time equality.
+/// @see detail::hash_output
 template <hash_algorithm A>
 using digest_buffer = detail::hash_output<A, detail::digest_kind, hash_traits<A>::digest_size>;
 
-/// Authentication tag produced by keyed hashing.
+/// @ingroup potassium_hash_one_shot
+/// Fixed-size authentication tag produced by keyed hashing, with constant-time equality.
+/// @see detail::hash_output
 template <keyed_hash_algorithm A>
 using tag_buffer = detail::hash_output<A, detail::tag_kind, keyed_hash_traits<A>::digest_size>;
 }  // namespace potassium::hash
@@ -528,14 +586,20 @@ concept stream_key = requires(K&& key)
 
 export namespace potassium::hash
 {
-/// Write a digest directly into an exactly sized output.
+/// @brief Write a digest directly into an exactly sized output.
+/// @ingroup potassium_hash_one_shot
+/// @param message Message bytes, possibly empty.
+/// @param[out] output Destination for the digest bytes.
 template <hash_algorithm A>
 void hash_into(std::span<std::byte const> message, std::span<std::byte, hash_traits<A>::digest_size> output) noexcept
 {
     detail::ops<A>::one_shot(output, message);
 }
 
-/// Compute an unkeyed digest without allocating.
+/// @brief Compute an unkeyed digest without allocating.
+/// @ingroup potassium_hash_one_shot
+/// @param message Message bytes, possibly empty.
+/// @return The fixed-size digest.
 template <hash_algorithm A>
 [[nodiscard]] digest_buffer<A> hash(std::span<std::byte const> message) noexcept
 {
@@ -544,14 +608,22 @@ template <hash_algorithm A>
     return result;
 }
 
-/// Write a keyed BLAKE2b digest into an exactly sized output.
+/// @brief Write a keyed BLAKE2b digest into an exactly sized output.
+/// @ingroup potassium_hash_one_shot
+/// @param key A typed BLAKE2b key view or an lvalue key owner.
+/// @param message Message bytes, possibly empty.
+/// @param[out] output Destination for the authentication tag bytes.
 template <detail::blake2b_algorithm A, detail::compatible_key K>
 void hash_into(K&& key, std::span<std::byte const> message, std::span<std::byte, hash_traits<A>::digest_size> output) noexcept
 {
     detail::ops<A>::one_shot(output, message, detail::key_view(std::forward<K>(key)).bytes());
 }
 
-/// Compute a keyed digest without allocating guarded stream state.
+/// @brief Compute a keyed digest without allocating guarded stream state.
+/// @ingroup potassium_hash_one_shot
+/// @param key A typed BLAKE2b key view or an lvalue key owner.
+/// @param message Message bytes, possibly empty.
+/// @return The fixed-size authentication tag.
 template <detail::blake2b_algorithm A, detail::compatible_key K>
 [[nodiscard]] tag_buffer<A> hash(K&& key, std::span<std::byte const> message) noexcept
 {
@@ -564,7 +636,7 @@ template <detail::blake2b_algorithm A, detail::compatible_key K>
 namespace potassium::hash::detail
 {
 
-/// Common ownership and consumption rules for streaming hashes.
+/// Shared public operations inherited by @ref potassium::hash::hasher and @ref potassium::hash::keyed_hasher.
 template <class A, class Storage, class Result>
 class stream_state
 {
@@ -642,7 +714,9 @@ protected:
     }
 
 public:
-    /// Absorb a chunk. @pre The stream is active.
+    /// @brief Absorb a chunk.
+    /// @param message Next message chunk, possibly empty.
+    /// @pre The stream is active.
     void update(std::span<std::byte const> message) & noexcept
     {
 #ifdef POTASSIUM_HASH_ASSERTS
@@ -651,7 +725,9 @@ public:
         ops<A>::update(storage_.get(), message);
     }
 
-    /// Finish the digest and erase the state. @pre The stream is active.
+    /// Finish the digest and erase the state.
+    /// @pre The stream is active.
+    /// @return The final digest or authentication tag.
     [[nodiscard]] Result finalize() && noexcept
     {
 #ifdef POTASSIUM_HASH_ASSERTS
@@ -664,7 +740,9 @@ public:
         return result;
     }
 
-    /// Finish and hand the wiped storage to the caller. @pre The stream is active.
+    /// @brief Finish the stream and make its wiped storage available for reuse.
+    /// @pre The stream is active.
+    /// @return The digest or tag and a storage token for a token-taking reset.
     [[nodiscard]] std::pair<Result, token_type> finalize_for_reuse() && noexcept { return {std::move(*this).finalize(), storage_.make_token()}; }
 
     /// Consume a mutable rvalue to finalize the stream.
@@ -692,8 +770,11 @@ public:
 export namespace potassium::hash
 {
 /// Incremental unkeyed digest with immobile, in-place state by default.
+/// @ingroup potassium_hash_streams
 /// @tparam A Unkeyed digest algorithm.
 /// @tparam Storage State owner satisfying hash_state_storage.
+/// @details Feed chunks with @c update. Call `std::move(stream).finalize()` to obtain the digest.
+/// Use @c finalize_for_reuse() to also obtain a token for restarting the stream.
 template <hash_algorithm A, class Storage = typename hash_traits<A>::default_storage>
     requires hash_state_storage<Storage, typename hash_traits<A>::state_type>
 class hasher : public detail::stream_state<A, Storage, digest_buffer<A>>
@@ -712,10 +793,13 @@ public:
 };
 
 /// Incremental keyed BLAKE2b or HMAC with guarded state by default.
+/// @ingroup potassium_hash_streams
 /// @tparam A Keyed digest algorithm, such as auth::hmac_sha256 or blake2b<>.
 /// @tparam Storage State owner, such as guarded_hash_state or inplace_hash_state.
-/// @details Finalization consumes the stream and immediately wipes its state.
-/// Use finalize_for_reuse() to retain a token for allocation-free reset.
+/// @details Feed chunks with @c update. Finalization consumes the stream and immediately wipes its state.
+/// Use @c finalize_for_reuse() to retain a token for allocation-free reset.
+/// For BLAKE2b, supply a typed key view or an lvalue key owner.
+/// For HMAC, supply a matching typed key or a byte span of any length.
 template <keyed_hash_algorithm A, class Storage = typename keyed_hash_traits<A>::default_storage>
     requires hash_state_storage<Storage, typename keyed_hash_traits<A>::state_type>
 class keyed_hasher : public detail::stream_state<A, Storage, tag_buffer<A>>
@@ -727,6 +811,8 @@ public:
     using key_type = typename keyed_hash_traits<A>::key_type;
 
     /// Construct directly in the result, including for immobile storage.
+    /// @param key Key used to initialize the stream.
+    /// @pre Custom storage constructors report failure through std::bad_alloc.
     /// @return An initialized stream or errc::allocation_failed.
     template <detail::stream_key<A> K = std::span<std::byte const>>
     static std::expected<keyed_hasher, errc> create(K&& key, std::nothrow_t) noexcept
@@ -740,6 +826,8 @@ public:
     }
 
     /// Construct a keyed stream or throw on allocation failure.
+    /// @param key Key used to initialize the stream.
+    /// @throws std::bad_alloc If storage allocation fails.
     template <detail::stream_key<A> K = std::span<std::byte const>>
     static keyed_hasher create(K&& key) noexcept(std::is_nothrow_default_constructible_v<Storage>)
     {
@@ -754,6 +842,8 @@ public:
     }
 
     /// Initialize from a borrowed key without retaining the reference.
+    /// @param key Key used to initialize the stream.
+    /// @throws std::bad_alloc If storage allocation fails.
     template <detail::stream_key<A> K = std::span<std::byte const>>
     explicit keyed_hasher(K&& key) noexcept(std::is_nothrow_default_constructible_v<Storage>)
     {
@@ -804,6 +894,9 @@ concept KeyedHasher = Hasher<S> && std::constructible_from<S, typename S::key_ty
 };
 
 /// Construct an unkeyed stream in place, including with custom allocating storage.
+/// @ingroup potassium_hash_streams
+/// @pre Custom storage constructors report failure through std::bad_alloc.
+/// @return An initialized stream or errc::allocation_failed.
 template <hash_algorithm A, class Storage = typename hash_traits<A>::default_storage>
 std::expected<hasher<A, Storage>, errc> make_hasher(std::nothrow_t) noexcept
 try
@@ -816,6 +909,10 @@ catch (std::bad_alloc const&)
 }
 
 /// Construct in the result's storage, translating allocation failure.
+/// @ingroup potassium_hash_streams
+/// @param key Key used to initialize the stream.
+/// @pre Custom storage constructors report failure through std::bad_alloc.
+/// @return An initialized stream or errc::allocation_failed.
 template <keyed_hash_algorithm A, class Storage = typename keyed_hash_traits<A>::default_storage, detail::stream_key<A> K>
 std::expected<keyed_hasher<A, Storage>, errc> make_keyed_hasher(K&& key, std::nothrow_t) noexcept
 {
@@ -823,6 +920,9 @@ std::expected<keyed_hasher<A, Storage>, errc> make_keyed_hasher(K&& key, std::no
 }
 
 /// Construct a keyed stream or throw on allocation failure.
+/// @ingroup potassium_hash_streams
+/// @param key Key used to initialize the stream.
+/// @throws std::bad_alloc If storage allocation fails.
 template <keyed_hash_algorithm A, class Storage = typename keyed_hash_traits<A>::default_storage, detail::stream_key<A> K>
 keyed_hasher<A, Storage> make_keyed_hasher(K&& key)
 {

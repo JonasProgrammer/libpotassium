@@ -25,8 +25,9 @@
 var NAVTREE =
 [
   [ "libpotassium", "index.html", [
-    [ "potassium", "index.html", null ],
+    [ "libpotassium API reference", "index.html", "index" ],
     [ "Deprecated List", "deprecated.html", null ],
+    [ "Topics", "topics.html", "topics" ],
     [ "Modules", "modules.html", [
       [ "Modules List", "modules.html", "modules_dup" ],
       [ "Module Members", "modulemembers.html", [
@@ -56,8 +57,7 @@ var NAVTREE =
         [ "All", "functions.html", "functions_dup" ],
         [ "Functions", "functions_func.html", "functions_func" ],
         [ "Variables", "functions_vars.html", null ],
-        [ "Typedefs", "functions_type.html", null ],
-        [ "Related Symbols", "functions_rela.html", null ]
+        [ "Typedefs", "functions_type.html", null ]
       ] ]
     ] ]
   ] ]
@@ -66,14 +66,11 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"classpotassium_1_1hash_1_1keyed__hasher.html#a4d916edeaab34b891cee3562162276e9",
-"classpotassium_1_1secret__key.html#af950b65cfd5eb29dde838ed2e576e70f",
-"functions_func_b.html",
-"namespacemembers_func_t.html",
-"namespacepotassium_1_1contrib_1_1scram__sha256.html#a98de7641e6c49c783d5916ba93869985",
-"structpotassium_1_1auth_1_1hmac__sha512.html",
-"structpotassium_1_1hash_1_1sha3__512.html",
-"structpotassium_1_1zero__t.html#a676beee913d2d5c19de0e4ebe7455ac6"
+"classpotassium_1_1secret__key.html#a8d23e663d7e892b6b61b2261cad021b8",
+"group__potassium__box__xchacha__combined__precomputed.html#ga62a2e821adccc95d66725be63aea1146",
+"group__potassium__scram__exchange.html#ga31e2dfcbd41a9e6509cd89978e848f13",
+"pages.html",
+"structpotassium_1_1key__traits_3_01auth_1_1hmac__key__tag_3_01A_01_4_01_4.html#a569cdfe94c164f3079eed15ed511be2a"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

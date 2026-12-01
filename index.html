@@ -22,7 +22,7 @@
 {"@context":"https://schema.org","@type":"WebSite","description":"WIP. Opinoinated libsodium wrapper in C++.","headline":"libpotassium","name":"libpotassium","url":"https://jonasprogrammer.github.io/libpotassium/"}</script>
 <!-- End Jekyll SEO tag -->
 
-    <link rel="stylesheet" href="/libpotassium/assets/css/style.css?v=84362ffa37277491621fa3c7c8f06e6e8c7d63dd">
+    <link rel="stylesheet" href="/libpotassium/assets/css/style.css?v=fb0a5ce0f65b94d07fc5ee502b4ee3e7b59b4e41">
     <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
 
 <!-- Setup Google Analytics -->
@@ -51,7 +51,7 @@
 
 <p>For a supported libsodium family named <code class="language-plaintext highlighter-rouge">crypto_x_*</code>, import <code class="language-plaintext highlighter-rouge">potassium.x</code> and use the <code class="language-plaintext highlighter-rouge">potassium::x</code> namespace.
 For example, <code class="language-plaintext highlighter-rouge">crypto_box_*</code> and <code class="language-plaintext highlighter-rouge">crypto_secretbox_*</code> map to <code class="language-plaintext highlighter-rouge">potassium.box</code> and <code class="language-plaintext highlighter-rouge">potassium.secretbox</code>, respectively.
-Import <code class="language-plaintext highlighter-rouge">potassium</code> for the complete public API.
+Import <code class="language-plaintext highlighter-rouge">potassium</code> for the public API of the main library.
 See the <a href="/libpotassium/COMPARISON.html">libsodium coverage comparison</a> for support by operation, gaps, and deliberate API differences.</p>
 
 <table>
@@ -73,6 +73,14 @@ See the <a href="/libpotassium/COMPARISON.html">libsodium coverage comparison</a
     <tr>
       <td><code class="language-plaintext highlighter-rouge">crypto_kem_*</code></td>
       <td><code class="language-plaintext highlighter-rouge">potassium.kem</code> provides X-Wing key generation, encapsulation and decapsulation, with guarded shared secrets.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">crypto_scalarmult_curve25519_*</code></td>
+      <td><code class="language-plaintext highlighter-rouge">potassium.dh</code> provides raw X25519 agreement and public-key derivation.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">crypto_kdf_hkdf_*</code></td>
+      <td><code class="language-plaintext highlighter-rouge">potassium.kdf</code> provides HKDF-SHA-256 and HKDF-SHA-512 extract and expand into caller-owned storage.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">crypto_hash_*</code> and <code class="language-plaintext highlighter-rouge">crypto_generichash_*</code></td>
@@ -111,32 +119,8 @@ For compatibility with libsodium’s <code class="language-plaintext highlighter
 
 <h2 id="contrib">Contrib</h2>
 
-<p>Import <code class="language-plaintext highlighter-rouge">potassium.contrib</code> for constructions that extend the libsodium API.
-<code class="language-plaintext highlighter-rouge">potassium::contrib::scram_sha256</code> implements credential derivation and mutual authentication for SCRAM-SHA-256 and SCRAM-SHA-256-PLUS.
-At enrollment, generate a fresh random salt and store it and the iteration count alongside the verifier’s 32-byte <code class="language-plaintext highlighter-rouge">StoredKey</code> and 32-byte <code class="language-plaintext highlighter-rouge">ServerKey</code>, in that order.
-On the client, derived credentials can be cached for the same password, salt, and iteration count and must be protected like the password. <a href="https://www.rfc-editor.org/rfc/rfc7677.html">RFC 7677</a></p>
-
-<p>Pass UTF-8 passwords as <code class="language-plaintext highlighter-rouge">std::string</code>, <code class="language-plaintext highlighter-rouge">std::u8string</code>, or the corresponding views, already processed with SASLprep or unchanged by it.
-Use <code class="language-plaintext highlighter-rouge">client_exchange</code> and <code class="language-plaintext highlighter-rouge">server_exchange</code> to generate nonces and construct and validate the four SCRAM wire messages.
-The application prepares the client username, selects a server verifier for the username returned by <code class="language-plaintext highlighter-rouge">receive_client_first</code>, and transports the messages within its SASL protocol.
-The returned username is an unauthenticated lookup key until <code class="language-plaintext highlighter-rouge">server_exchange::finish</code> succeeds.
-The client authenticates the server only after <code class="language-plaintext highlighter-rouge">client_exchange::finish</code> succeeds.
-The client accepts iteration counts from 4096 to 1,000,000 by default, with configurable bounds.
-Both exchanges close on success or failure, and <code class="language-plaintext highlighter-rouge">reset()</code> allows their storage to be reused.</p>
-
-<p>The exchange API uses the authentication identity as the authorization identity.
-For mechanism negotiation, pass the peer’s advertised mechanisms and local <code class="language-plaintext highlighter-rouge">channel_binding</code> to <code class="language-plaintext highlighter-rouge">client_exchange::start</code> with <code class="language-plaintext highlighter-rouge">client_negotiation</code>.
-The client selects PLUS when the advertisement includes it and the transport supplies binding data.
-Pass the selected mechanism to the SASL transport and provide the selected and advertised mechanisms and local binding to <code class="language-plaintext highlighter-rouge">server_exchange::receive_client_first</code> with <code class="language-plaintext highlighter-rouge">server_negotiation</code>.
-The client sends GS2 <code class="language-plaintext highlighter-rouge">y</code> when it can bind but the advertisement offers only the plain mechanism, and a binding-capable server rejects that flag as a possible downgrade.
-Set <code class="language-plaintext highlighter-rouge">require_channel_binding</code> to require PLUS on the client, and advertise only PLUS to require it on the server. <a href="https://www.rfc-editor.org/rfc/rfc5802.html">RFC 5802</a></p>
-
-<p>Each peer supplies a channel-binding type and raw binary data obtained independently from the secure channel for the exchange.
-SCRAM-SHA-256-PLUS authenticates the Base64 encoding of the GS2 header followed by those bytes in the <code class="language-plaintext highlighter-rouge">c=</code> attribute.
-For TLS 1.3, use the <code class="language-plaintext highlighter-rouge">tls-exporter</code> type and obtain 32 bytes from the TLS exporter using the <code class="language-plaintext highlighter-rouge">EXPORTER-Channel-Binding</code> label and an empty context. <a href="https://www.rfc-editor.org/rfc/rfc9266.html">RFC 9266</a></p>
-
-<p>For an existing protocol implementation, the standalone primitives accept the exact <code class="language-plaintext highlighter-rouge">client-first-message-bare</code>, <code class="language-plaintext highlighter-rouge">server-first-message</code>, and <code class="language-plaintext highlighter-rouge">client-final-message-without-proof</code> wire fragments through <code class="language-plaintext highlighter-rouge">auth_message</code>.
-The caller of those primitives handles GS2 framing, Base64, nonce and channel binding checks, and iteration-count policy.</p>
+<p>Contrib provides additions beyond the libsodium API, including Noise and SCRAM.
+See the <a href="/libpotassium/docs/CONTRIB.html">Contrib documentation</a> for usage details.</p>
 
 <h2 id="build-and-test">Build and test</h2>
 
@@ -227,7 +211,7 @@ cmake <span class="nt">--build</span> <span class="nt">--preset</span> docs
 
 <p>Open <code class="language-plaintext highlighter-rouge">build/docs/docs/html/index.html</code> to browse the documentation.
 The documentation option defaults to <code class="language-plaintext highlighter-rouge">OFF</code>.
-If enabled while Doxygen is missing, CMake warns and skips the documentation target.</p>
+If enabled, Doxygen is required at configure time.</p>
 
 <h2 id="contributing">Contributing</h2>
 

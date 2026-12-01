@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,20 +119,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('conceptpotassi
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::KeyPairGenerator Concept Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8core.html">potassium.core</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::KeyPairGenerator Concept Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__core.html">Core facilities</a> &raquo; <a class="el" href="group__potassium__keys.html">Typed keys</a> &#124; module <a class="el" href="module__potassium_8core.html">potassium.core</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>A generator writes a matching public and private key into both destinations or throws.  
-<a href="#details">More...</a></p>
 <h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">class</span> G, <span class="keyword">class</span> A&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptpotassium_1_1KeyPairGenerator.html">KeyPairGenerator</a> = <span class="keyword">requires</span>(G&amp;&amp; generate, <a class="code hl_class" href="classpotassium_1_1public__key.html">public_key&lt;A&gt;</a>&amp; pub, std::span&lt;std::byte, algorithm_traits&lt;A&gt;::secret_key_size&gt; secret)</div>
 <div class="line">{</div>
 <div class="line">    { std::forward&lt;G&gt;(generate)(pub, std::move(secret)) } -&gt; std::same_as&lt;void&gt;;</div>
 <div class="line">}</div>
-<div class="ttc" id="aclasspotassium_1_1public__key_html"><div class="ttname"><a href="classpotassium_1_1public__key.html">potassium::public_key</a></div><div class="ttdoc">Copyable public key. Default initialization yields zero bytes.</div><div class="ttdef"><b>Definition</b> crypto.cpp:310</div></div>
-<div class="ttc" id="aconceptpotassium_1_1KeyPairGenerator_html"><div class="ttname"><a href="conceptpotassium_1_1KeyPairGenerator.html">potassium::KeyPairGenerator</a></div><div class="ttdoc">A generator writes a matching public and private key into both destinations or throws.</div><div class="ttdef"><b>Definition</b> crypto.cpp:334</div></div>
+<div class="ttc" id="aclasspotassium_1_1public__key_html"><div class="ttname"><a href="classpotassium_1_1public__key.html">potassium::public_key</a></div><div class="ttdef"><b>Definition</b> crypto.cpp:355</div></div>
+<div class="ttc" id="aconceptpotassium_1_1KeyPairGenerator_html"><div class="ttname"><a href="conceptpotassium_1_1KeyPairGenerator.html">potassium::KeyPairGenerator</a></div><div class="ttdef"><b>Definition</b> crypto.cpp:380</div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A generator writes a matching public and private key into both destinations or throws. </p>
 </div></div><!-- contents -->

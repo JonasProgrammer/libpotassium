@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,12 +119,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classpotassium
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::key_buffer_storage&lt; KeyTag &gt; Class Template Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8core.html">potassium.core</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::key_buffer_storage&lt; KeyTag &gt; Class Template Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__core.html">Core facilities</a> &raquo; <a class="el" href="group__potassium__keys.html">Typed keys</a> &#124; module <a class="el" href="module__potassium_8core.html">potassium.core</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Immobile stack key, wiped on destruction.  
- <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -224,6 +222,34 @@ template&lt;class KeyTag&gt; </div>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a15d0a4aeb7fedc8acbf8b0607369f261" name="a15d0a4aeb7fedc8acbf8b0607369f261"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15d0a4aeb7fedc8acbf8b0607369f261">&#9670;&#160;</a></span>ref()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class KeyTag&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classpotassium_1_1key__ref.html">key_ref</a>&lt; KeyTag &gt; <a class="el" href="classpotassium_1_1key__buffer__storage.html">potassium::key_buffer_storage</a>&lt; KeyTag &gt;::ref </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const &amp;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section pre"><dt>Precondition</dt><dd>The owner remains alive while the view is in use. </dd></dl>
+
+</div>
+</div>
 <a id="ad3d79ce8c4d42bf94889e3887ad83ee6" name="ad3d79ce8c4d42bf94889e3887ad83ee6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad3d79ce8c4d42bf94889e3887ad83ee6">&#9670;&#160;</a></span>operator key_ref&lt; KeyTag &gt;()</h2>
 
@@ -250,34 +276,6 @@ template&lt;class KeyTag&gt; </div>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>A borrowed view of this key. </dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#a15d0a4aeb7fedc8acbf8b0607369f261">ref()</a> </dd></dl>
-
-</div>
-</div>
-<a id="a15d0a4aeb7fedc8acbf8b0607369f261" name="a15d0a4aeb7fedc8acbf8b0607369f261"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a15d0a4aeb7fedc8acbf8b0607369f261">&#9670;&#160;</a></span>ref()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;class KeyTag&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classpotassium_1_1key__ref.html">key_ref</a>&lt; KeyTag &gt; <a class="el" href="classpotassium_1_1key__buffer__storage.html">potassium::key_buffer_storage</a>&lt; KeyTag &gt;::ref </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const &amp;</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<dl class="section pre"><dt>Precondition</dt><dd>The owner remains alive while the view is in use. </dd></dl>
 
 </div>
 </div>

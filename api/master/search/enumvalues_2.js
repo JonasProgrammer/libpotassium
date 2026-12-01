@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['final_0',['final',['../namespacepotassium_1_1secretstream.html#a08ae4c0da1bccf0dda80b0c4fafe4554a2a1585a864d9e67627c6ae04c807a2c5',1,'potassium::secretstream']]]
+  ['ephemeral_0',['ephemeral',['../group__potassium__noise__handshake.html#gga19fe0bde5d9fd7ff0deb2c55d44adf16a9a2692129ef5a8168ba61901cf6dfa27',1,'potassium::contrib::noise']]]
 ];

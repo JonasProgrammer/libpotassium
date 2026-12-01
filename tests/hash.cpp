@@ -4,6 +4,7 @@
 #include <catch2/catch_template_test_macros.hpp>
 #include <catch2/catch_test_macros.hpp>
 
+import potassium.core;
 import potassium.hash;
 import std;
 
@@ -76,19 +77,13 @@ static_assert(accepts_key<default_hash, key&> && accepts_key<default_hash, key c
 static_assert(!accepts_key<h::sha256, key&> && !accepts_key<default_hash, std::span<std::byte const, 32>>);
 static_assert(!std::constructible_from<keyed_stream, key&&>);
 
-std::string hex(std::span<std::byte const> bytes)
-{
-    std::string result;
-    for (auto b : bytes) result += std::format("{:02x}", std::to_integer<unsigned>(b));
-    return result;
-}
-
 template <h::hash_algorithm A>
 void check_vector(std::span<std::byte const> message, std::string_view expected)
 {
     auto result = h::hash<A>(message);
     CAPTURE(expected);
-    CHECK(hex(result.bytes()) == expected);
+    std::array<char, 2 * h::hash_traits<A>::digest_size + 1> hex;
+    CHECK(potassium::bin2hex(result.bytes(), hex) == expected);
 
     h::digest_buffer<A> output;
     h::hash_into<A>(message, output.storage);

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['zero_0',['zero',['../namespacepotassium.html#a8741967ea455a8877b197111a558f3e4',1,'potassium']]]
+  ['version_5fstring_0',['version_string',['../namespacepotassium.html#a5d034d3581ed04078d6d7563b937d350',1,'potassium']]]
 ];

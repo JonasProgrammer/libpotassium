@@ -5,14 +5,34 @@ module;
 #include <sodium.h>
 
 /// @brief Authenticated encryption of ordered records with XChaCha20-Poly1305.
+/// @see @ref potassium_secretstream
 export module potassium.secretstream;
 
 export import potassium.core;
 import std;
 
-/// Stateful authenticated encryption of ordered records.
+/// @defgroup potassium_secretstream Encrypted record streams
+/// @brief Encrypt and authenticate an ordered sequence of records.
+///
+/// Import @c potassium.secretstream to use this API.
+///
+/// Create a @ref potassium::secretstream::sender "sender" with @ref potassium::secretstream::start_push "start_push" and send its public header before the first encrypted record.
+/// Create a @ref potassium::secretstream::receiver "receiver" with @ref potassium::secretstream::start_pull "start_pull", the same key and the header.
+/// Keep record boundaries and supply each record's associated data verbatim when opening it.
+/// Pass an empty span for records with no associated data.
+///
+/// The sender marks its last record with @ref potassium::secretstream::record_tag::final "record_tag::final".
+/// After processing the stream, check @ref potassium::secretstream::receiver::finished "finished()" to detect a missing final record.
+/// Both peers close and wipe their state upon processing a final record.
+/// To reuse the allocation, call `std::move(stream).close_for_reuse()` on the sender or receiver and pass the returned handle to a new stream.
+
+/// @brief Stateful authenticated encryption of ordered records.
+/// @see @ref potassium_secretstream
 export namespace potassium::secretstream
 {
+/// @addtogroup potassium_secretstream
+/// @{
+
 /// @struct potassium::secretstream::key_tag
 /// @brief Confidential key purpose for secretstream.
 struct key_tag;
@@ -25,6 +45,7 @@ inline constexpr std::size_t record_overhead = 17;
 
 /// Maximum plaintext length for an individual record.
 inline constexpr std::size_t messagebytes_max = std::min<std::uintmax_t>(std::numeric_limits<std::size_t>::max() - record_overhead, 64ull * (0xffffffffull - 1));
+/// @}
 }  // namespace potassium::secretstream
 
 export namespace potassium
@@ -48,6 +69,9 @@ class stream_state;
 
 export namespace potassium::secretstream
 {
+/// @addtogroup potassium_secretstream
+/// @{
+
 /// Borrowed key for stream initialization.
 using stream_key_ref = key_ref<key_tag>;
 
@@ -142,42 +166,66 @@ struct pull_result
 class sender;
 class receiver;
 
-/// Initialize a sender in guarded storage and generate its public header.
-/// @return A sender, errc::allocation_failed, or errc::crypto_failed.
+/// @brief Initialize a sender using newly allocated guarded storage and generate its public header.
+/// @param key Shared secret key for both ends of the stream.
+/// @return The initialized sender, or @c errc::crypto_failed if initialization fails.
+/// Allocation failure yields @c errc::allocation_failed.
 std::expected<sender, errc> start_push(stream_key_ref key, std::nothrow_t) noexcept;
 
-/// Initialize a sender in guarded storage and generate its public header.
-/// @throws std::bad_alloc If allocation fails.
+/// @brief Initialize a sender using newly allocated guarded storage and generate its public header.
+/// @param key Shared secret key for both ends of the stream.
 /// @throws crypto_error If initialization fails.
+/// @throws std::bad_alloc If required storage cannot be allocated.
 sender start_push(stream_key_ref key);
 
-/// Initialize a sender using storage supplied by the caller.
-/// @param storage Storage consumed by initialization.
-/// @return A sender or errc::crypto_failed if the handle is empty or initialization fails.
+/// @brief Initialize a sender using caller storage and generate its public header.
+/// @param key Shared secret key for both ends of the stream.
+/// @param storage Idle storage consumed by initialization.
+/// @pre The state storage is disjoint from the key.
+/// @return The initialized sender, or @c errc::crypto_failed if the storage handle is empty or initialization fails.
 std::expected<sender, errc> start_push(stream_key_ref key, state_storage&& storage, std::nothrow_t) noexcept;
 
-/// @overload
-/// @throws crypto_error If the handle is empty or initialization fails.
+/// @brief Initialize a sender using caller storage and generate its public header.
+/// @param key Shared secret key for both ends of the stream.
+/// @param storage Idle storage consumed by initialization.
+/// @pre The state storage is disjoint from the key.
+/// @throws crypto_error If the storage handle is empty or initialization fails.
 sender start_push(stream_key_ref key, state_storage&& storage);
 
-/// Initialize a receiver in guarded storage using the sender's header.
-/// @note Record authentication uses the key and header supplied here.
-/// @return A receiver, errc::allocation_failed, or errc::crypto_failed.
+/// @brief Initialize a receiver with the sender's header in newly allocated guarded storage.
+/// @param key Shared secret key for both ends of the stream.
+/// @param header The public header received from the sender.
+/// @note Record authentication depends on the supplied key and header.
+/// @return The initialized receiver, or @c errc::crypto_failed if initialization fails.
+/// Allocation failure yields @c errc::allocation_failed.
 std::expected<receiver, errc> start_pull(stream_key_ref key, stream_header const& header, std::nothrow_t) noexcept;
 
-/// Initialize a receiver in guarded storage using the sender's header.
-/// @throws std::bad_alloc If allocation fails.
+/// @brief Initialize a receiver with the sender's header in newly allocated guarded storage.
+/// @param key Shared secret key for both ends of the stream.
+/// @param header The public header received from the sender.
+/// @note Record authentication depends on the supplied key and header.
 /// @throws crypto_error If initialization fails.
+/// @throws std::bad_alloc If required storage cannot be allocated.
 receiver start_pull(stream_key_ref key, stream_header const& header);
 
-/// Initialize a receiver using storage supplied by the caller and the sender's header.
-/// @param storage Storage consumed by initialization.
-/// @return A receiver or errc::crypto_failed if the handle is empty or initialization fails.
+/// @brief Initialize a receiver with the sender's header in caller storage.
+/// @param key Shared secret key for both ends of the stream.
+/// @param header The public header received from the sender.
+/// @param storage Idle storage consumed by initialization.
+/// @pre The state storage is disjoint from the key and header.
+/// @note Record authentication depends on the supplied key and header.
+/// @return The initialized receiver, or @c errc::crypto_failed if the storage handle is empty or initialization fails.
 std::expected<receiver, errc> start_pull(stream_key_ref key, stream_header const& header, state_storage&& storage, std::nothrow_t) noexcept;
 
-/// @overload
-/// @throws crypto_error If the handle is empty or initialization fails.
+/// @brief Initialize a receiver with the sender's header in caller storage.
+/// @param key Shared secret key for both ends of the stream.
+/// @param header The public header received from the sender.
+/// @param storage Idle storage consumed by initialization.
+/// @pre The state storage is disjoint from the key and header.
+/// @note Record authentication depends on the supplied key and header.
+/// @throws crypto_error If the storage handle is empty or initialization fails.
 receiver start_pull(stream_key_ref key, stream_header const& header, state_storage&& storage);
+/// @}
 }  // namespace potassium::secretstream
 
 /// @cond INTERNAL
@@ -208,6 +256,9 @@ private:
 
 export namespace potassium::secretstream
 {
+/// @addtogroup potassium_secretstream
+/// @{
+
 /// Move-only state for sealing an ordered stream of records.
 class sender
 {
@@ -225,35 +276,60 @@ public:
     /// @return An empty handle if the storage was already moved out.
     [[nodiscard]] state_storage close_for_reuse() && noexcept { return state_.release(); }
 
-    /// Seal a record with optional associated data.
-    /// @return A record, errc::allocation_failed, or errc::crypto_failed.
+    /// @brief Seal a record and return its encrypted bytes.
+    /// @param message Bytes to encrypt.
+    /// @param ad Associated data to authenticate without encrypting it. Pass an empty span if unused.
+    /// @param tag The authenticated record type.
+    /// @note A final record or backend error closes the sender and wipes its state.
+    /// @return The encrypted record, or @c errc::crypto_failed if the stream is closed, the tag or input lengths are invalid or sealing fails.
+    /// Allocation failure yields @c errc::allocation_failed.
     std::expected<std::vector<std::byte>, errc> push(std::span<std::byte const> message, std::span<std::byte const> ad, record_tag tag, std::nothrow_t) noexcept;
 
-    /// @overload
-    /// @throws std::bad_alloc If allocation fails.
-    /// @throws crypto_error If the stream is closed or sealing fails.
+    /// @brief Seal a record and return its encrypted bytes.
+    /// @param message Bytes to encrypt.
+    /// @param ad Associated data to authenticate without encrypting it. Pass an empty span if unused.
+    /// @param tag The authenticated record type.
+    /// @note A final record or backend error closes the sender and wipes its state.
+    /// @throws crypto_error If the stream is closed, the tag or input lengths are invalid or sealing fails.
+    /// @throws std::bad_alloc If required storage cannot be allocated.
     std::vector<std::byte> push(std::span<std::byte const> message, std::span<std::byte const> ad, record_tag tag = record_tag::message);
 
-    /// Seal a record into caller storage.
-    /// @pre Output is disjoint from all inputs and holds message.size() plus record_overhead bytes.
-    /// @return Success or errc::crypto_failed.
+    /// @brief Seal a record into caller storage.
+    /// @param message Bytes to encrypt.
+    /// @param ad Associated data to authenticate without encrypting it. Pass an empty span if unused.
+    /// @param[out] out The encrypted record destination, with exactly `message.size() + record_overhead` bytes.
+    /// @param tag The authenticated record type.
+    /// @pre The output is disjoint from all inputs.
+    /// @note On an active stream, an incorrect destination size leaves the stream ready to retry.
+    /// @note A final record or backend error closes the sender and wipes its state.
+    /// @return Success, or @c errc::crypto_failed if the stream is closed, the tag or input lengths are invalid, the destination has the wrong size or sealing fails.
     std::expected<void, errc> push_into(std::span<std::byte const> message, std::span<std::byte const> ad, std::span<std::byte> out, record_tag tag, std::nothrow_t) noexcept;
 
-    /// @overload
-    /// @throws crypto_error If the stream is closed or sealing fails.
+    /// @brief Seal a record into caller storage.
+    /// @param message Bytes to encrypt.
+    /// @param ad Associated data to authenticate without encrypting it. Pass an empty span if unused.
+    /// @param[out] out The encrypted record destination, with exactly `message.size() + record_overhead` bytes.
+    /// @param tag The authenticated record type.
+    /// @pre The output is disjoint from all inputs.
+    /// @note On an active stream, an incorrect destination size leaves the stream ready to retry.
+    /// @note A final record or backend error closes the sender and wipes its state.
+    /// @throws crypto_error If the stream is closed, the tag or input lengths are invalid, the destination has the wrong size or sealing fails.
     void push_into(std::span<std::byte const> message, std::span<std::byte const> ad, std::span<std::byte> out, record_tag tag = record_tag::message);
 
-    /// Rekey the sender between records.
+    /// @brief Rekey the sender between records.
     /// @pre The receiver rekeys at the same position in the stream.
-    /// @return Success or errc::crypto_failed if the stream is closed.
+    /// @return Success, or @c errc::crypto_failed if the stream is closed.
     std::expected<void, errc> rekey(std::nothrow_t) noexcept;
 
-    /// @overload
+    /// @brief Rekey the sender between records.
+    /// @pre The receiver rekeys at the same position in the stream.
     /// @throws crypto_error If the stream is closed.
     void rekey();
 
 private:
+    /// @cond INTERNAL
     friend std::expected<sender, errc> start_push(stream_key_ref key, state_storage&& storage, std::nothrow_t) noexcept;
+    /// @endcond
     explicit sender(state_storage&& storage) noexcept;
     std::expected<void, errc> push_record(std::span<std::byte const> message, std::span<std::byte const> ad, std::span<std::byte> out, record_tag tag) noexcept;
 
@@ -270,7 +346,8 @@ public:
     /// Wipe the previous state and take the source state and final authentication result.
     receiver& operator=(receiver&& other) noexcept;
 
-    /// @return Whether this stream successfully authenticated a final record.
+    /// @brief Check whether the receiver authenticated a final record.
+    /// @note Check this after the last received record to detect truncation.
     [[nodiscard]] bool finished() const noexcept { return finished_; }
 
     /// Close the receiver, wipe its state and return storage for a new stream.
@@ -278,36 +355,64 @@ public:
     /// @return An empty handle if the storage was already moved out.
     [[nodiscard]] state_storage close_for_reuse() && noexcept { return state_.release(); }
 
-    /// Open a record with optional associated data.
-    /// @return Guarded plaintext and tag, errc::allocation_failed, or errc::crypto_failed.
+    /// @brief Authenticate a record and return its plaintext and tag.
+    /// @param record The complete next encrypted record.
+    /// @param ad The associated data supplied when sealing this record.
+    /// @note A final record closes the receiver and wipes its state.
+    /// @note Invalid record or associated-data lengths, authentication failure or an unrecognized tag close the receiver and wipe its state.
+    /// @return Guarded plaintext and its authenticated tag, or @c errc::crypto_failed if the stream is closed, the tag or input lengths are invalid or authentication fails.
+    /// Allocation failure yields @c errc::allocation_failed.
     std::expected<pull_result, errc> pull(std::span<std::byte const> record, std::span<std::byte const> ad, std::nothrow_t) noexcept;
 
-    /// @overload
-    /// @throws std::bad_alloc If allocation fails.
-    /// @throws crypto_error If the stream is closed or opening fails.
+    /// @brief Authenticate a record and return its plaintext and tag.
+    /// @param record The complete next encrypted record.
+    /// @param ad The associated data supplied when sealing this record.
+    /// @note A final record closes the receiver and wipes its state.
+    /// @note Invalid record or associated-data lengths, authentication failure or an unrecognized tag close the receiver and wipe its state.
+    /// @return Guarded plaintext and its authenticated tag.
+    /// @throws crypto_error If the stream is closed, the tag or input lengths are invalid or authentication fails.
+    /// @throws std::bad_alloc If required storage cannot be allocated.
     pull_result pull(std::span<std::byte const> record, std::span<std::byte const> ad);
 
-    /// Open a record into caller storage and return its authenticated tag.
-    /// @pre Output is disjoint from all inputs and, for a record of at least record_overhead bytes, holds record.size() minus record_overhead bytes.
-    /// @note Authentication failure may clear the output.
-    /// @return The authenticated tag or errc::crypto_failed.
+    /// @brief Authenticate a record, write its plaintext to caller storage and return its tag.
+    /// @param record The complete next encrypted record.
+    /// @param ad The associated data supplied when sealing this record.
+    /// @param[out] out The plaintext destination, with exactly `record.size() - record_overhead` bytes for a valid record length.
+    /// @pre The output is disjoint from all inputs.
+    /// @note On an active stream with valid input lengths, an incorrect destination size leaves the stream ready to retry.
+    /// @note Authentication failure or an unrecognized tag wipes the output.
+    /// @note A final record closes the receiver and wipes its state.
+    /// @note Invalid record or associated-data lengths, authentication failure or an unrecognized tag close the receiver and wipe its state.
+    /// @return The authenticated record tag, or @c errc::crypto_failed if the stream is closed, the tag or input lengths are invalid, the destination has the wrong size or authentication fails.
     std::expected<record_tag, errc> pull_into(std::span<std::byte const> record, std::span<std::byte const> ad, std::span<std::byte> out, std::nothrow_t) noexcept;
 
-    /// @overload
-    /// @throws crypto_error If the stream is closed or opening fails.
+    /// @brief Authenticate a record, write its plaintext to caller storage and return its tag.
+    /// @param record The complete next encrypted record.
+    /// @param ad The associated data supplied when sealing this record.
+    /// @param[out] out The plaintext destination, with exactly `record.size() - record_overhead` bytes for a valid record length.
+    /// @pre The output is disjoint from all inputs.
+    /// @note On an active stream with valid input lengths, an incorrect destination size leaves the stream ready to retry.
+    /// @note Authentication failure or an unrecognized tag wipes the output.
+    /// @note A final record closes the receiver and wipes its state.
+    /// @note Invalid record or associated-data lengths, authentication failure or an unrecognized tag close the receiver and wipe its state.
+    /// @return The authenticated record tag.
+    /// @throws crypto_error If the stream is closed, the tag or input lengths are invalid, the destination has the wrong size or authentication fails.
     record_tag pull_into(std::span<std::byte const> record, std::span<std::byte const> ad, std::span<std::byte> out);
 
-    /// Rekey the receiver between records.
+    /// @brief Rekey the receiver between records.
     /// @pre The sender rekeys at the same position in the stream.
-    /// @return Success or errc::crypto_failed if the stream is closed.
+    /// @return Success, or @c errc::crypto_failed if the stream is closed.
     std::expected<void, errc> rekey(std::nothrow_t) noexcept;
 
-    /// @overload
+    /// @brief Rekey the receiver between records.
+    /// @pre The sender rekeys at the same position in the stream.
     /// @throws crypto_error If the stream is closed.
     void rekey();
 
 private:
+    /// @cond INTERNAL
     friend std::expected<receiver, errc> start_pull(stream_key_ref key, stream_header const& header, state_storage&& storage, std::nothrow_t) noexcept;
+    /// @endcond
     explicit receiver(state_storage&& storage) noexcept;
     std::expected<std::size_t, errc> plaintext_size(std::size_t record_size, std::size_t ad_size) noexcept;
     std::expected<record_tag, errc> pull_record(std::span<std::byte const> record, std::span<std::byte const> ad, std::span<std::byte> out) noexcept;
@@ -315,4 +420,6 @@ private:
     detail::stream_state state_;
     bool finished_ = false;
 };
+
+/// @}
 }  // namespace potassium::secretstream

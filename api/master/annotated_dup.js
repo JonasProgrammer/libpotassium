@@ -19,6 +19,37 @@ var annotated_dup =
         [ "keypair", "structpotassium_1_1box_1_1keypair.html", "structpotassium_1_1box_1_1keypair" ]
       ] ],
       [ "contrib", null, [
+        [ "noise", "namespacepotassium_1_1contrib_1_1noise.html", [
+          [ "detail", null, [
+            [ "handshake", "classpotassium_1_1contrib_1_1noise_1_1detail_1_1handshake.html", "classpotassium_1_1contrib_1_1noise_1_1detail_1_1handshake" ],
+            [ "inplace_state", "classpotassium_1_1contrib_1_1noise_1_1detail_1_1inplace__state.html", "classpotassium_1_1contrib_1_1noise_1_1detail_1_1inplace__state" ],
+            [ "sha_provider", "structpotassium_1_1contrib_1_1noise_1_1detail_1_1sha__provider.html", "structpotassium_1_1contrib_1_1noise_1_1detail_1_1sha__provider" ],
+            [ "state_storage", "classpotassium_1_1contrib_1_1noise_1_1detail_1_1state__storage.html", "classpotassium_1_1contrib_1_1noise_1_1detail_1_1state__storage" ],
+            [ "transport_direction", "classpotassium_1_1contrib_1_1noise_1_1detail_1_1transport__direction.html", "classpotassium_1_1contrib_1_1noise_1_1detail_1_1transport__direction" ]
+          ] ],
+          [ "cipher_traits", "structpotassium_1_1contrib_1_1noise_1_1cipher__traits.html", null ],
+          [ "cipher_traits&lt; potassium::aead::chacha20poly1305_ietf &gt;", "structpotassium_1_1contrib_1_1noise_1_1cipher__traits_3_01potassium_1_1aead_1_1chacha20poly1305__ietf_01_4.html", "structpotassium_1_1contrib_1_1noise_1_1cipher__traits_3_01potassium_1_1aead_1_1chacha20poly1305__ietf_01_4" ],
+          [ "dh_traits", "structpotassium_1_1contrib_1_1noise_1_1dh__traits.html", null ],
+          [ "dh_traits&lt; potassium::dh::x25519 &gt;", "structpotassium_1_1contrib_1_1noise_1_1dh__traits_3_01potassium_1_1dh_1_1x25519_01_4.html", "structpotassium_1_1contrib_1_1noise_1_1dh__traits_3_01potassium_1_1dh_1_1x25519_01_4" ],
+          [ "handshake_keypair_ref", "structpotassium_1_1contrib_1_1noise_1_1handshake__keypair__ref.html", "structpotassium_1_1contrib_1_1noise_1_1handshake__keypair__ref" ],
+          [ "handshake_parameters", "structpotassium_1_1contrib_1_1noise_1_1handshake__parameters.html", "structpotassium_1_1contrib_1_1noise_1_1handshake__parameters" ],
+          [ "handshake_state_type", "classpotassium_1_1contrib_1_1noise_1_1handshake__state__type.html", "classpotassium_1_1contrib_1_1noise_1_1handshake__state__type" ],
+          [ "hash_traits", "structpotassium_1_1contrib_1_1noise_1_1hash__traits.html", null ],
+          [ "hash_traits&lt; potassium::hash::sha256 &gt;", "structpotassium_1_1contrib_1_1noise_1_1hash__traits_3_01potassium_1_1hash_1_1sha256_01_4.html", null ],
+          [ "hash_traits&lt; potassium::hash::sha512 &gt;", "structpotassium_1_1contrib_1_1noise_1_1hash__traits_3_01potassium_1_1hash_1_1sha512_01_4.html", null ],
+          [ "message", "structpotassium_1_1contrib_1_1noise_1_1message.html", null ],
+          [ "message_layout", "classpotassium_1_1contrib_1_1noise_1_1message__layout.html", "classpotassium_1_1contrib_1_1noise_1_1message__layout" ],
+          [ "pattern_definition", "structpotassium_1_1contrib_1_1noise_1_1pattern__definition.html", null ],
+          [ "pattern_traits", "structpotassium_1_1contrib_1_1noise_1_1pattern__traits.html", null ],
+          [ "peer_public_key", "structpotassium_1_1contrib_1_1noise_1_1peer__public__key.html", "structpotassium_1_1contrib_1_1noise_1_1peer__public__key" ],
+          [ "pre_message", "structpotassium_1_1contrib_1_1noise_1_1pre__message.html", null ],
+          [ "protocol", "structpotassium_1_1contrib_1_1noise_1_1protocol.html", "structpotassium_1_1contrib_1_1noise_1_1protocol" ],
+          [ "public_key_field", "structpotassium_1_1contrib_1_1noise_1_1public__key__field.html", "structpotassium_1_1contrib_1_1noise_1_1public__key__field" ],
+          [ "transport_pair", "structpotassium_1_1contrib_1_1noise_1_1transport__pair.html", "structpotassium_1_1contrib_1_1noise_1_1transport__pair" ],
+          [ "transport_receive_result", "structpotassium_1_1contrib_1_1noise_1_1transport__receive__result.html", "structpotassium_1_1contrib_1_1noise_1_1transport__receive__result" ],
+          [ "transport_send_result", "structpotassium_1_1contrib_1_1noise_1_1transport__send__result.html", "structpotassium_1_1contrib_1_1noise_1_1transport__send__result" ],
+          [ "transport_state_type", "classpotassium_1_1contrib_1_1noise_1_1transport__state__type.html", "classpotassium_1_1contrib_1_1noise_1_1transport__state__type" ]
+        ] ],
         [ "scram_sha256", "namespacepotassium_1_1contrib_1_1scram__sha256.html", [
           [ "auth_message", "classpotassium_1_1contrib_1_1scram__sha256_1_1auth__message.html", "classpotassium_1_1contrib_1_1scram__sha256_1_1auth__message" ],
           [ "client_proof", "structpotassium_1_1contrib_1_1scram__sha256_1_1client__proof.html", "structpotassium_1_1contrib_1_1scram__sha256_1_1client__proof" ],
@@ -33,6 +64,9 @@ var annotated_dup =
           [ "client_exchange", "classpotassium_1_1contrib_1_1scram__sha256_1_1client__exchange.html", "classpotassium_1_1contrib_1_1scram__sha256_1_1client__exchange" ],
           [ "server_exchange", "classpotassium_1_1contrib_1_1scram__sha256_1_1server__exchange.html", "classpotassium_1_1contrib_1_1scram__sha256_1_1server__exchange" ]
         ] ]
+      ] ],
+      [ "detail", null, [
+        [ "hex_literal", "structpotassium_1_1detail_1_1hex__literal.html", null ]
       ] ],
       [ "hash", "namespacepotassium_1_1hash.html", [
         [ "detail", null, [
@@ -55,6 +89,10 @@ var annotated_dup =
         [ "hash_traits&lt; sha3_512 &gt;", "structpotassium_1_1hash_1_1hash__traits_3_01sha3__512_01_4.html", null ],
         [ "hasher", "classpotassium_1_1hash_1_1hasher.html", "classpotassium_1_1hash_1_1hasher" ],
         [ "keyed_hasher", "classpotassium_1_1hash_1_1keyed__hasher.html", "classpotassium_1_1hash_1_1keyed__hasher" ]
+      ] ],
+      [ "kdf", "namespacepotassium_1_1kdf.html", [
+        [ "prk_tag", "structpotassium_1_1kdf_1_1prk__tag.html", null ],
+        [ "hkdf_traits", "structpotassium_1_1kdf_1_1hkdf__traits.html", null ]
       ] ],
       [ "kem", "namespacepotassium_1_1kem.html", [
         [ "keypair", "structpotassium_1_1kem_1_1keypair.html", "structpotassium_1_1kem_1_1keypair" ],
@@ -88,6 +126,7 @@ var annotated_dup =
       [ "algorithm_traits&lt; aead::xchacha20poly1305_ietf &gt;", "structpotassium_1_1algorithm__traits_3_01aead_1_1xchacha20poly1305__ietf_01_4.html", null ],
       [ "algorithm_traits&lt; box::curve25519xchacha20poly1305 &gt;", "structpotassium_1_1algorithm__traits_3_01box_1_1curve25519xchacha20poly1305_01_4.html", null ],
       [ "algorithm_traits&lt; box::curve25519xsalsa20poly1305 &gt;", "structpotassium_1_1algorithm__traits_3_01box_1_1curve25519xsalsa20poly1305_01_4.html", null ],
+      [ "algorithm_traits&lt; dh::x25519 &gt;", "structpotassium_1_1algorithm__traits_3_01dh_1_1x25519_01_4.html", null ],
       [ "algorithm_traits&lt; kem::xwing &gt;", "structpotassium_1_1algorithm__traits_3_01kem_1_1xwing_01_4.html", null ],
       [ "algorithm_traits&lt; secretbox::xchacha20poly1305 &gt;", "structpotassium_1_1algorithm__traits_3_01secretbox_1_1xchacha20poly1305_01_4.html", null ],
       [ "algorithm_traits&lt; secretbox::xsalsa20poly1305 &gt;", "structpotassium_1_1algorithm__traits_3_01secretbox_1_1xsalsa20poly1305_01_4.html", null ],
@@ -117,7 +156,10 @@ var annotated_dup =
       [ "key_traits&lt; contrib::scram_sha256::client_credentials_tag &gt;", "structpotassium_1_1key__traits_3_01contrib_1_1scram__sha256_1_1client__credentials__tag_01_4.html", null ],
       [ "key_traits&lt; contrib::scram_sha256::expected_server_signature_tag &gt;", "structpotassium_1_1key__traits_3_01contrib_1_1scram__sha256_1_1expected__server__signature__tag_01_4.html", null ],
       [ "key_traits&lt; contrib::scram_sha256::server_verifier_tag &gt;", "structpotassium_1_1key__traits_3_01contrib_1_1scram__sha256_1_1server__verifier__tag_01_4.html", null ],
+      [ "key_traits&lt; dh::private_key_tag &gt;", "structpotassium_1_1key__traits_3_01dh_1_1private__key__tag_01_4.html", "structpotassium_1_1key__traits_3_01dh_1_1private__key__tag_01_4" ],
+      [ "key_traits&lt; dh::shared_secret_tag &gt;", "structpotassium_1_1key__traits_3_01dh_1_1shared__secret__tag_01_4.html", null ],
       [ "key_traits&lt; hash::blake2b_key_tag&lt; K &gt; &gt;", "structpotassium_1_1key__traits_3_01hash_1_1blake2b__key__tag_3_01K_01_4_01_4.html", "structpotassium_1_1key__traits_3_01hash_1_1blake2b__key__tag_3_01K_01_4_01_4" ],
+      [ "key_traits&lt; kdf::prk_tag&lt; A &gt; &gt;", "structpotassium_1_1key__traits_3_01kdf_1_1prk__tag_3_01A_01_4_01_4.html", null ],
       [ "key_traits&lt; kem::decapsulation_key_tag &gt;", "structpotassium_1_1key__traits_3_01kem_1_1decapsulation__key__tag_01_4.html", null ],
       [ "key_traits&lt; kem::seed_tag &gt;", "structpotassium_1_1key__traits_3_01kem_1_1seed__tag_01_4.html", "structpotassium_1_1key__traits_3_01kem_1_1seed__tag_01_4" ],
       [ "key_traits&lt; kem::shared_secret_tag &gt;", "structpotassium_1_1key__traits_3_01kem_1_1shared__secret__tag_01_4.html", null ],
@@ -146,15 +188,28 @@ var annotated_dup =
     [ "chacha20poly1305_ietf", "structpotassium_1_1aead_1_1chacha20poly1305__ietf.html", null ],
     [ "curve25519xchacha20poly1305", "structpotassium_1_1box_1_1curve25519xchacha20poly1305.html", null ],
     [ "curve25519xsalsa20poly1305", "structpotassium_1_1box_1_1curve25519xsalsa20poly1305.html", null ],
+    [ "decapsulation_key_tag", "structpotassium_1_1kem_1_1decapsulation__key__tag.html", null ],
+    [ "ed25519", "structpotassium_1_1sign_1_1ed25519.html", null ],
+    [ "ed25519ph", "structpotassium_1_1sign_1_1ed25519ph.html", null ],
+    [ "hkdf_sha256", "structpotassium_1_1kdf_1_1hkdf__sha256.html", null ],
+    [ "hkdf_sha512", "structpotassium_1_1kdf_1_1hkdf__sha512.html", null ],
     [ "hmac_sha256", "structpotassium_1_1auth_1_1hmac__sha256.html", null ],
     [ "hmac_sha512", "structpotassium_1_1auth_1_1hmac__sha512.html", null ],
     [ "hmac_sha512256", "structpotassium_1_1auth_1_1hmac__sha512256.html", null ],
     [ "key_tag", "structpotassium_1_1secretstream_1_1key__tag.html", null ],
+    [ "private_key_tag", "structpotassium_1_1dh_1_1private__key__tag.html", null ],
+    [ "seed_tag", "structpotassium_1_1kem_1_1seed__tag.html", null ],
+    [ "seed_tag", "structpotassium_1_1sign_1_1seed__tag.html", null ],
     [ "sha256", "structpotassium_1_1hash_1_1sha256.html", null ],
     [ "sha3_256", "structpotassium_1_1hash_1_1sha3__256.html", null ],
     [ "sha3_512", "structpotassium_1_1hash_1_1sha3__512.html", null ],
     [ "sha512", "structpotassium_1_1hash_1_1sha512.html", null ],
+    [ "shared_secret_tag", "structpotassium_1_1dh_1_1shared__secret__tag.html", null ],
+    [ "shared_secret_tag", "structpotassium_1_1kem_1_1shared__secret__tag.html", null ],
+    [ "signing_key_tag", "structpotassium_1_1sign_1_1signing__key__tag.html", null ],
+    [ "x25519", "structpotassium_1_1dh_1_1x25519.html", null ],
     [ "xchacha20poly1305", "structpotassium_1_1secretbox_1_1xchacha20poly1305.html", null ],
     [ "xchacha20poly1305_ietf", "structpotassium_1_1aead_1_1xchacha20poly1305__ietf.html", null ],
-    [ "xsalsa20poly1305", "structpotassium_1_1secretbox_1_1xsalsa20poly1305.html", null ]
+    [ "xsalsa20poly1305", "structpotassium_1_1secretbox_1_1xsalsa20poly1305.html", null ],
+    [ "xwing", "structpotassium_1_1kem_1_1xwing.html", null ]
 ];

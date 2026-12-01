@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,7 +119,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classpotassium
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::sign::state_storage Class Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8sign.html">potassium.sign</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::sign::state_storage Class Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__sign.html">Signatures</a> &raquo; <a class="el" href="group__potassium__sign__prehash.html">Multipart Ed25519ph</a> &#124; module <a class="el" href="module__potassium_8sign.html">potassium.sign</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -127,10 +128,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classpotassium
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a625faecaaff659c8ef517f06c49de7c6" id="r_a625faecaaff659c8ef517f06c49de7c6"><td class="memItemLeft"><a id="a625faecaaff659c8ef517f06c49de7c6" name="a625faecaaff659c8ef517f06c49de7c6"></a>
-&#160;</td><td class="memItemRight"><b>state_storage</b> ()</td></tr>
-<tr class="memdesc:a625faecaaff659c8ef517f06c49de7c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate state in guarded memory. <br /></td></tr>
-<tr class="memitem:aa1504b10daef3efb937f93a5b2770188" id="r_aa1504b10daef3efb937f93a5b2770188"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa1504b10daef3efb937f93a5b2770188">state_storage</a> (<a class="el" href="namespacepotassium_1_1sign.html#a1f63185ca52bd9fa00395d4d8e4a1b78">state_type</a> &amp;state) noexcept</td></tr>
+<tr class="memitem:a625faecaaff659c8ef517f06c49de7c6" id="r_a625faecaaff659c8ef517f06c49de7c6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a625faecaaff659c8ef517f06c49de7c6">state_storage</a> ()</td></tr>
+<tr class="memitem:aa1504b10daef3efb937f93a5b2770188" id="r_aa1504b10daef3efb937f93a5b2770188"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa1504b10daef3efb937f93a5b2770188">state_storage</a> (<a class="el" href="group__potassium__sign__prehash.html#ga1f63185ca52bd9fa00395d4d8e4a1b78">state_type</a> &amp;state) noexcept</td></tr>
 <tr class="memitem:a0f70aa1b53298afc988eecbfd1e26448" id="r_a0f70aa1b53298afc988eecbfd1e26448"><td class="memItemLeft"><a id="a0f70aa1b53298afc988eecbfd1e26448" name="a0f70aa1b53298afc988eecbfd1e26448"></a>
 &#160;</td><td class="memItemRight"><b>state_storage</b> (state_storage &amp;&amp;other) noexcept</td></tr>
 <tr class="memdesc:a0f70aa1b53298afc988eecbfd1e26448"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transfer storage and empty the source handle. <br /></td></tr>
@@ -147,8 +146,31 @@ class&#160;</td><td class="memItemRight"><b>prehash</b></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Move-only handle to idle Ed25519ph state storage. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a625faecaaff659c8ef517f06c49de7c6" name="a625faecaaff659c8ef517f06c49de7c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a625faecaaff659c8ef517f06c49de7c6">&#9670;&#160;</a></span>state_storage() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">potassium::sign::state_storage::state_storage </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Allocate state in guarded memory. </p><dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>If allocation fails. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="aa1504b10daef3efb937f93a5b2770188" name="aa1504b10daef3efb937f93a5b2770188"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa1504b10daef3efb937f93a5b2770188">&#9670;&#160;</a></span>state_storage()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1504b10daef3efb937f93a5b2770188">&#9670;&#160;</a></span>state_storage() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -159,7 +181,7 @@ class&#160;</td><td class="memItemRight"><b>prehash</b></td></tr>
         <tr>
           <td class="memname">potassium::sign::state_storage::state_storage </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespacepotassium_1_1sign.html#a1f63185ca52bd9fa00395d4d8e4a1b78">state_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>state</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="group__potassium__sign__prehash.html#ga1f63185ca52bd9fa00395d4d8e4a1b78">state_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>state</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>

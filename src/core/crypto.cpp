@@ -5,6 +5,14 @@ export module potassium.core:crypto;
 import :memory;
 import std;
 
+/// @defgroup potassium_keys Typed keys
+/// @ingroup potassium_core
+/// @brief Owning key storage, borrowed input and output views, and key generation.
+
+/// @defgroup potassium_encryption_types Encryption types
+/// @ingroup potassium_core
+/// @brief Shared algorithm traits, public keys, nonce helpers, and detached results.
+
 namespace potassium::detail
 {
 template <class Traits>
@@ -21,20 +29,26 @@ concept HasPublicKeySize = requires { typename std::integral_constant<std::size_
 
 export namespace potassium
 {
-/// Initialize libsodium. Returns false on initialization failure.
+/// @ingroup potassium_core
+/// Initialize libpotassium and libsodium.
+/// @return True on success, including if already initialized, or false on failure.
 bool init(std::nothrow_t const&) noexcept;
-/// Initialize libsodium or throw std::runtime_error on failure.
+/// @ingroup potassium_core
+/// Initialize libpotassium and libsodium.
+/// @throws std::runtime_error If initialization fails.
 void init();
 
+/// @ingroup potassium_core
 /// Operational failures returned by the nonthrowing API.
 enum class errc
 {
-    /// Encryption or authentication failed.
+    /// The cryptographic operation failed, for example because authentication failed.
     crypto_failed,
     /// The requested output storage could not be allocated.
     allocation_failed,
 };
 
+/// @ingroup potassium_core
 /// Exception raised when a cryptographic operation fails, including authentication failure.
 class crypto_error : public std::runtime_error
 {
@@ -43,23 +57,32 @@ public:
     crypto_error();
 };
 
+/// @ingroup potassium_core
+/// @brief Throw the exception corresponding to a nonthrowing operation's error.
 /// @param error Failure reported by a nonthrowing operation.
 /// @throws std::bad_alloc For errc::allocation_failed.
 /// @throws crypto_error For errc::crypto_failed.
 [[noreturn]] void throw_error(errc error);
-/// @param[out] bytes Destination to fill with cryptographically secure random bytes.
+/// @ingroup potassium_core
+/// @brief Fill a byte range using the cryptographically secure random generator.
+/// @param[out] bytes Destination for the random bytes.
 void random_fill(std::span<std::byte> bytes) noexcept;
-/// @param[out] bytes Storage to securely overwrite with zeros.
+/// @ingroup potassium_memory
+/// @brief Securely overwrite a byte range with zeros.
+/// @param[out] bytes Storage to overwrite.
 void wipe(std::span<std::byte> bytes) noexcept;
+/// @ingroup potassium_encryption_types
 /// Compile-time dimensions and limits of an algorithm.
 /// @tparam A Algorithm identity tag.
 template <class A>
 struct algorithm_traits;
 
+/// @ingroup potassium_encryption_types
 /// Traits providing compile-time byte sizes and the message limit for secret-key authenticated encryption.
 template <class Traits>
 concept SecretKeyAlgorithmTraits = detail::AuthenticatedEncryptionTraits<Traits> && requires { typename std::integral_constant<std::size_t, Traits::key_size>; };
 
+/// @ingroup potassium_encryption_types
 /// Traits providing compile-time byte sizes and the message limit for public-key authenticated encryption.
 template <class Traits>
 concept PublicKeyAlgorithmTraits = detail::AuthenticatedEncryptionTraits<Traits> && detail::HasPublicKeySize<Traits> && requires {
@@ -68,19 +91,23 @@ concept PublicKeyAlgorithmTraits = detail::AuthenticatedEncryptionTraits<Traits>
     typename std::integral_constant<std::size_t, Traits::precomputed_key_size>;
 };
 
+/// @ingroup potassium_encryption_types
 /// Algorithm tag whose @ref potassium::algorithm_traits satisfy either authenticated-encryption trait contract.
 template <class A>
 concept Algorithm = SecretKeyAlgorithmTraits<algorithm_traits<A>> || PublicKeyAlgorithmTraits<algorithm_traits<A>>;
 
+/// @ingroup potassium_encryption_types
 /// Algorithm permitting randomly generated nonces unless its traits explicitly disable them.
 template <class A>
 concept RandomNonceAlgorithm = Algorithm<A> && (!requires { algorithm_traits<A>::random_nonce_enabled; } || algorithm_traits<A>::random_nonce_enabled);
 
+/// @ingroup potassium_keys
 /// Define size in bytes and optionally a default generator type for a confidential key purpose.
 /// @tparam KeyTag Tag identifying the purpose of the key.
 template <class KeyTag>
 struct key_traits;
 
+/// @ingroup potassium_keys
 /// Select all-zero key bytes.
 struct zero_t
 {
@@ -88,9 +115,11 @@ struct zero_t
     explicit constexpr zero_t() = default;
 };
 
+/// @ingroup potassium_keys
 /// Request a key initialized to all zero bytes.
 inline constexpr zero_t zero{};
 
+/// @ingroup potassium_keys
 /// Select storage whose contents the caller will fully overwrite.
 struct for_overwrite_t
 {
@@ -98,9 +127,11 @@ struct for_overwrite_t
     explicit constexpr for_overwrite_t() = default;
 };
 
+/// @ingroup potassium_keys
 /// Request key storage for immediate full overwrite.
 inline constexpr for_overwrite_t for_overwrite{};
 
+/// @ingroup potassium_keys
 /// A generator writes the entire destination on success and may throw on failure.
 template <class G, class KeyTag>
 concept KeyGenerator = requires(G&& generate, std::span<std::byte, key_traits<KeyTag>::size> out)
@@ -108,6 +139,7 @@ concept KeyGenerator = requires(G&& generate, std::span<std::byte, key_traits<Ke
     { std::forward<G>(generate)(std::move(out)) } -> std::same_as<void>;
 };
 
+/// @ingroup potassium_keys
 /// Generates a key for purposes that accept uniformly random bytes.
 struct random_key_generator
 {
@@ -115,6 +147,7 @@ struct random_key_generator
     void operator()(std::span<std::byte> out) const noexcept { random_fill(out); }
 };
 
+/// @ingroup potassium_keys
 /// Read-only borrowed key. @pre The source storage outlives every use.
 template <class KeyTag>
 class key_ref
@@ -144,6 +177,7 @@ private:
     span_type bytes_;
 };
 
+/// @ingroup potassium_encryption_types
 /// Read-only borrowed nonce. @pre The source storage outlives every use.
 template <Algorithm A>
 class nonce_ref
@@ -173,13 +207,17 @@ private:
     span_type bytes_;
 };
 
+/// @ingroup potassium_memory
 /// Fixed-length guarded storage. The allocator wipes released bytes.
 class secure_buffer
 {
     std::vector<std::byte, allocator<std::byte>> storage_;
 
 public:
-    /// @param size Number of zero-initialized bytes in the guarded allocation.
+    /// @brief Allocate a zero-initialized guarded buffer.
+    /// @param size Number of bytes in the buffer.
+    /// @throws std::bad_alloc If allocation fails.
+    /// @throws std::length_error If the requested size exceeds the container's capacity limit.
     explicit secure_buffer(std::size_t size);
     /// Transfers ownership of the guarded storage.
     secure_buffer(secure_buffer&&) noexcept = default;
@@ -196,6 +234,7 @@ public:
     std::span<std::byte const> bytes() const&& = delete;
 };
 
+/// @ingroup potassium_encryption_types
 /// Copyable public nonce imported from wire bytes or returned by generate_nonce.
 template <Algorithm A>
 class nonce_buffer
@@ -224,6 +263,7 @@ public:
     operator nonce_ref<A>() const&& = delete;
 };
 
+/// @ingroup potassium_encryption_types
 /// Copyable public authentication tag for a detached ciphertext.
 template <Algorithm A>
 struct mac_buffer
@@ -241,6 +281,7 @@ struct mac_buffer
     std::span<std::byte const, algorithm_traits<A>::mac_size> bytes() const&& = delete;
 };
 
+/// @ingroup potassium_encryption_types
 /// Detached ciphertext and its authentication tag.
 template <Algorithm A>
 struct detached_ciphertext
@@ -251,6 +292,7 @@ struct detached_ciphertext
     mac_buffer<A> mac;
 };
 
+/// @ingroup potassium_encryption_types
 /// Detached ciphertext with its authentication tag and generated nonce.
 template <Algorithm A>
 struct detached_seal_result
@@ -263,6 +305,7 @@ struct detached_seal_result
     nonce_buffer<A> nonce;
 };
 
+/// @ingroup potassium_encryption_types
 /// Authentication tag and generated nonce for caller-owned ciphertext.
 template <Algorithm A>
 struct detached_mac_nonce
@@ -273,6 +316,7 @@ struct detached_mac_nonce
     nonce_buffer<A> nonce;
 };
 
+/// @ingroup potassium_encryption_types
 /// Read-only borrowed public key. @pre The source storage outlives every use.
 template <class A>
     requires detail::HasPublicKeySize<algorithm_traits<A>>
@@ -303,6 +347,7 @@ private:
     span_type bytes_;
 };
 
+/// @ingroup potassium_encryption_types
 /// Copyable public key. Default initialization yields zero bytes.
 template <class A>
     requires detail::HasPublicKeySize<algorithm_traits<A>>
@@ -329,6 +374,7 @@ public:
     operator public_key_ref<A>() const&& = delete;
 };
 
+/// @ingroup potassium_keys
 /// A generator writes a matching public and private key into both destinations or throws.
 template <class G, class A>
 concept KeyPairGenerator = requires(G&& generate, public_key<A>& pub, std::span<std::byte, algorithm_traits<A>::secret_key_size> secret)
@@ -342,6 +388,7 @@ template <class KeyTag>
 concept HasDefaultKeyGenerator = std::default_initializable<typename key_traits<KeyTag>::generator> && KeyGenerator<typename key_traits<KeyTag>::generator, KeyTag>;
 }
 
+/// @ingroup potassium_keys
 /// Immobile stack key, wiped on destruction.
 template <class KeyTag>
 class key_buffer_storage
@@ -402,6 +449,7 @@ public:
     operator key_ref<KeyTag>() const&& = delete ("A key view can dangle when borrowed from a temporary owner");
 };
 
+/// @ingroup potassium_keys
 /// Move-only guarded key, generated directly in its allocation.
 template <class KeyTag>
 class secret_key
@@ -481,6 +529,7 @@ public:
     operator key_ref<KeyTag>() const&& = delete ("A key view can dangle when borrowed from a temporary owner");
 };
 
+/// @ingroup potassium_keys
 /// Borrowed writable destination for a specific key purpose.
 template <class KeyTag>
 class key_out
@@ -514,8 +563,10 @@ private:
     span_type bytes_;
 };
 
-/// Generate a guarded key and translate allocation or cryptographic failure.
+/// @ingroup potassium_keys
+/// @brief Generate a guarded key with the key purpose's default generator.
 /// @pre A custom default generator reports failure only through std::bad_alloc or crypto_error.
+/// @return The generated key, errc::allocation_failed, or errc::crypto_failed.
 template <class KeyTag>
     requires detail::HasDefaultKeyGenerator<KeyTag>
 std::expected<secret_key<KeyTag>, errc> make_secret_key(std::nothrow_t) noexcept
@@ -532,8 +583,10 @@ catch (crypto_error const&)
     return std::unexpected(errc::crypto_failed);
 }
 
-/// Generate a guarded key using the same error contract as the nonthrowing factory.
-/// @throws std::bad_alloc If guarded allocation fails.
+/// @ingroup potassium_keys
+/// @brief Generate a guarded key with the key purpose's default generator.
+/// @pre A custom default generator reports failure only through std::bad_alloc or crypto_error.
+/// @throws std::bad_alloc If guarded allocation fails or the generator throws std::bad_alloc.
 /// @throws crypto_error If the key generator reports a cryptographic failure.
 template <class KeyTag>
     requires detail::HasDefaultKeyGenerator<KeyTag>
@@ -544,6 +597,8 @@ secret_key<KeyTag> make_secret_key()
     return std::move(*result);
 }
 
+/// @ingroup potassium_encryption_types
+/// @brief Generate a nonce for an algorithm that permits random nonces.
 /// @tparam A Algorithm whose nonce size determines the number of random bytes.
 /// @return A freshly generated nonce for A.
 template <RandomNonceAlgorithm A>

@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -122,7 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classpotassium
 </div><!--header-->
 <div class="contents">
 
-<p>Common ownership and consumption rules for streaming hashes.  
+<p>Shared public operations inherited by <a class="el" href="classpotassium_1_1hash_1_1hasher.html" title="potassium::hash::hasher">potassium::hash::hasher</a> and <a class="el" href="classpotassium_1_1hash_1_1keyed__hasher.html" title="potassium::hash::keyed_hasher">potassium::hash::keyed_hasher</a>.  
  <a href="#details">More...</a></p>
 <div class="dynheader">
 Inheritance diagram for potassium::hash::detail::stream_state&lt; A, Storage, Result &gt;:</div>
@@ -149,9 +150,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab9c4d3b6e7a991238a234b93bc043ad8" id="r_ab9c4d3b6e7a991238a234b93bc043ad8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab9c4d3b6e7a991238a234b93bc043ad8">update</a> (std::span&lt; std::byte const &gt; message) &amp;noexcept</td></tr>
 <tr class="memdesc:ab9c4d3b6e7a991238a234b93bc043ad8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Absorb a chunk.  <br /></td></tr>
 <tr class="memitem:a633cca6b607822080db6b6456ec20fc1" id="r_a633cca6b607822080db6b6456ec20fc1"><td class="memItemLeft">Result&#160;</td><td class="memItemRight"><a class="el" href="#a633cca6b607822080db6b6456ec20fc1">finalize</a> () &amp;&amp;noexcept</td></tr>
-<tr class="memdesc:a633cca6b607822080db6b6456ec20fc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finish the digest and erase the state.  <br /></td></tr>
 <tr class="memitem:a4faaea936d66944074a6101c13bcee1f" id="r_a4faaea936d66944074a6101c13bcee1f"><td class="memItemLeft">std::pair&lt; Result, <a class="el" href="#a2a08d242532ae053a30ab9ee4ce5d6f1">token_type</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4faaea936d66944074a6101c13bcee1f">finalize_for_reuse</a> () &amp;&amp;noexcept</td></tr>
-<tr class="memdesc:a4faaea936d66944074a6101c13bcee1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finish and hand the wiped storage to the caller.  <br /></td></tr>
+<tr class="memdesc:a4faaea936d66944074a6101c13bcee1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finish the stream and make its wiped storage available for reuse.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
@@ -175,68 +175,8 @@ template&lt;class... Key&gt; </td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;class A, class Storage, class Result&gt;<br />
-class potassium::hash::detail::stream_state&lt; A, Storage, Result &gt;</div><p>Common ownership and consumption rules for streaming hashes. </p>
+class potassium::hash::detail::stream_state&lt; A, Storage, Result &gt;</div><p>Shared public operations inherited by <a class="el" href="classpotassium_1_1hash_1_1hasher.html" title="potassium::hash::hasher">potassium::hash::hasher</a> and <a class="el" href="classpotassium_1_1hash_1_1keyed__hasher.html" title="potassium::hash::keyed_hasher">potassium::hash::keyed_hasher</a>. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a633cca6b607822080db6b6456ec20fc1" name="a633cca6b607822080db6b6456ec20fc1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a633cca6b607822080db6b6456ec20fc1">&#9670;&#160;</a></span>finalize()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;class A, class Storage, class Result&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">Result <a class="el" href="classpotassium_1_1hash_1_1detail_1_1stream__state.html">potassium::hash::detail::stream_state</a>&lt; A, Storage, Result &gt;::finalize </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> &amp;&amp;</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Finish the digest and erase the state. </p>
-<dl class="section pre"><dt>Precondition</dt><dd>The stream is active. </dd></dl>
-
-</div>
-</div>
-<a id="a4faaea936d66944074a6101c13bcee1f" name="a4faaea936d66944074a6101c13bcee1f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4faaea936d66944074a6101c13bcee1f">&#9670;&#160;</a></span>finalize_for_reuse()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;class A, class Storage, class Result&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::pair&lt; Result, <a class="el" href="#a2a08d242532ae053a30ab9ee4ce5d6f1">token_type</a> &gt; <a class="el" href="classpotassium_1_1hash_1_1detail_1_1stream__state.html">potassium::hash::detail::stream_state</a>&lt; A, Storage, Result &gt;::finalize_for_reuse </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> &amp;&amp;</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Finish and hand the wiped storage to the caller. </p>
-<dl class="section pre"><dt>Precondition</dt><dd>The stream is active. </dd></dl>
-
-</div>
-</div>
 <a id="a69c9f9d229fe5a10d6a0e0ec758c1d5e" name="a69c9f9d229fe5a10d6a0e0ec758c1d5e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a69c9f9d229fe5a10d6a0e0ec758c1d5e">&#9670;&#160;</a></span>reset()</h2>
 
@@ -295,7 +235,73 @@ template&lt;class A, class Storage, class Result&gt; </div>
 </div><div class="memdoc">
 
 <p>Absorb a chunk. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">message</td><td>Next message chunk, possibly empty. </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section pre"><dt>Precondition</dt><dd>The stream is active. </dd></dl>
+
+</div>
+</div>
+<a id="a633cca6b607822080db6b6456ec20fc1" name="a633cca6b607822080db6b6456ec20fc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a633cca6b607822080db6b6456ec20fc1">&#9670;&#160;</a></span>finalize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class A, class Storage, class Result&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Result <a class="el" href="classpotassium_1_1hash_1_1detail_1_1stream__state.html">potassium::hash::detail::stream_state</a>&lt; A, Storage, Result &gt;::finalize </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> &amp;&amp;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Finish the digest and erase the state. </p><dl class="section pre"><dt>Precondition</dt><dd>The stream is active. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The final digest or authentication tag. </dd></dl>
+
+</div>
+</div>
+<a id="a4faaea936d66944074a6101c13bcee1f" name="a4faaea936d66944074a6101c13bcee1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4faaea936d66944074a6101c13bcee1f">&#9670;&#160;</a></span>finalize_for_reuse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class A, class Storage, class Result&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::pair&lt; Result, <a class="el" href="#a2a08d242532ae053a30ab9ee4ce5d6f1">token_type</a> &gt; <a class="el" href="classpotassium_1_1hash_1_1detail_1_1stream__state.html">potassium::hash::detail::stream_state</a>&lt; A, Storage, Result &gt;::finalize_for_reuse </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> &amp;&amp;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Finish the stream and make its wiped storage available for reuse. </p>
+<dl class="section pre"><dt>Precondition</dt><dd>The stream is active. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The digest or tag and a storage token for a token-taking reset. </dd></dl>
 
 </div>
 </div>

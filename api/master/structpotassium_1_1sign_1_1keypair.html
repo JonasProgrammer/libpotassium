@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,7 +119,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structpotassiu
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::sign::keypair Struct Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8sign.html">potassium.sign</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::sign::keypair Struct Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__sign.html">Signatures</a> &raquo; <a class="el" href="group__potassium__sign__keys.html">Signing keys</a> &#124; module <a class="el" href="module__potassium_8sign.html">potassium.sign</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -133,10 +134,10 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:aad7b992d000b0082cb6aa944556efba4" id="r_aad7b992d000b0082cb6aa944556efba4"><td class="memItemLeft"><a id="aad7b992d000b0082cb6aa944556efba4" name="aad7b992d000b0082cb6aa944556efba4"></a>
-<a class="el" href="classpotassium_1_1public__key.html">potassium::public_key</a>&lt; ed25519 &gt;&#160;</td><td class="memItemRight"><b>public_key</b></td></tr>
+<a class="el" href="classpotassium_1_1public__key.html">potassium::public_key</a>&lt; <a class="el" href="structpotassium_1_1sign_1_1ed25519.html">ed25519</a> &gt;&#160;</td><td class="memItemRight"><b>public_key</b></td></tr>
 <tr class="memdesc:aad7b992d000b0082cb6aa944556efba4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Publishable verification key. <br /></td></tr>
 <tr class="memitem:ae582ae1ecd4c05b379e34faf0b7e254a" id="r_ae582ae1ecd4c05b379e34faf0b7e254a"><td class="memItemLeft"><a id="ae582ae1ecd4c05b379e34faf0b7e254a" name="ae582ae1ecd4c05b379e34faf0b7e254a"></a>
-<a class="el" href="classpotassium_1_1secret__key.html">potassium::secret_key</a>&lt; signing_key_tag &gt;&#160;</td><td class="memItemRight"><b>secret_key</b></td></tr>
+<a class="el" href="classpotassium_1_1secret__key.html">potassium::secret_key</a>&lt; <a class="el" href="structpotassium_1_1sign_1_1signing__key__tag.html">signing_key_tag</a> &gt;&#160;</td><td class="memItemRight"><b>secret_key</b></td></tr>
 <tr class="memdesc:ae582ae1ecd4c05b379e34faf0b7e254a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Private signing key in guarded memory. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -188,7 +189,13 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<dl class="section pre"><dt>Precondition</dt><dd>Populate both halves with a matching pair before use. </dd></dl>
+<p>Allocate storage for a key pair to populate later. </p><dl class="section pre"><dt>Precondition</dt><dd>Populate both halves with a matching pair before use. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>If allocation fails. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

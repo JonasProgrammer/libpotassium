@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,19 +119,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('conceptpotassi
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::KeyGenerator Concept Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8core.html">potassium.core</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::KeyGenerator Concept Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__core.html">Core facilities</a> &raquo; <a class="el" href="group__potassium__keys.html">Typed keys</a> &#124; module <a class="el" href="module__potassium_8core.html">potassium.core</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>A generator writes the entire destination on success and may throw on failure.  
-<a href="#details">More...</a></p>
 <h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">class</span> G, <span class="keyword">class</span> KeyTag&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptpotassium_1_1KeyGenerator.html">KeyGenerator</a> = <span class="keyword">requires</span>(G&amp;&amp; generate, std::span&lt;std::byte, key_traits&lt;KeyTag&gt;::size&gt; out)</div>
 <div class="line">{</div>
 <div class="line">    { std::forward&lt;G&gt;(generate)(std::move(out)) } -&gt; std::same_as&lt;void&gt;;</div>
 <div class="line">}</div>
-<div class="ttc" id="aconceptpotassium_1_1KeyGenerator_html"><div class="ttname"><a href="conceptpotassium_1_1KeyGenerator.html">potassium::KeyGenerator</a></div><div class="ttdoc">A generator writes the entire destination on success and may throw on failure.</div><div class="ttdef"><b>Definition</b> crypto.cpp:106</div></div>
+<div class="ttc" id="aconceptpotassium_1_1KeyGenerator_html"><div class="ttname"><a href="conceptpotassium_1_1KeyGenerator.html">potassium::KeyGenerator</a></div><div class="ttdef"><b>Definition</b> crypto.cpp:137</div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A generator writes the entire destination on success and may throw on failure. </p>
 </div></div><!-- contents -->

@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,7 +119,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structpotassiu
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::raw_allocator Struct Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8core.html">potassium.core</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::raw_allocator Struct Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__core.html">Core facilities</a> &raquo; <a class="el" href="group__potassium__memory.html">Secure memory</a> &#124; module <a class="el" href="module__potassium_8core.html">potassium.core</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -189,9 +190,14 @@ Static Public Member Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="#aa62a388d74b99bc6d3f3e8b5075e8810" title="Allocates raw storage, returning nullptr on failure.">allocate_raw(size_type, std::nothrow_t const&amp;)</a> </dd>
-<dd>
-deallocate_raw(void*) </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#aa62a388d74b99bc6d3f3e8b5075e8810" title="Allocates raw storage, returning nullptr on failure.">allocate_raw(size_type, std::nothrow_t const&amp;)</a> </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bytes</td><td>Number of bytes to allocate. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#aae35f360c0a86a93059733d71b63bda9" title="Wipes and releases storage.">deallocate(void*, size_type)</a> </dd></dl>
 
 </div>
 </div>
@@ -223,9 +229,14 @@ deallocate_raw(void*) </dd></dl>
 </div><div class="memdoc">
 
 <p>Allocates raw storage, returning nullptr on failure. </p>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="#ae4f72bbf6f2582e3011d28ef427ac75d" title="Allocates raw storage.">allocate_raw(size_type)</a> </dd>
-<dd>
-deallocate_raw(void*) </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#ae4f72bbf6f2582e3011d28ef427ac75d" title="Allocates raw storage.">allocate_raw(size_type)</a> </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bytes</td><td>Number of bytes to allocate. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#aae35f360c0a86a93059733d71b63bda9" title="Wipes and releases storage.">deallocate(void*, size_type)</a> </dd></dl>
 
 </div>
 </div>
@@ -272,7 +283,7 @@ deallocate_raw(void*) </dd></dl>
 </dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#a52bfe4e2cb97beca5df55537447ea318" title="Allocates array storage, returning nullptr on overflow or failure.">allocate_raw(size_type, size_type, std::nothrow_t const&amp;)</a> </dd>
 <dd>
-deallocate_raw(void*) </dd></dl>
+<a class="el" href="#aae35f360c0a86a93059733d71b63bda9" title="Wipes and releases storage.">deallocate(void*, size_type)</a> </dd></dl>
 
 </div>
 </div>
@@ -309,9 +320,15 @@ deallocate_raw(void*) </dd></dl>
 </div><div class="memdoc">
 
 <p>Allocates array storage, returning nullptr on overflow or failure. </p>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a122d0dcaa6e66f39aaf28b97cda4537d" title="Allocates raw storage for an array.">allocate_raw(size_type, size_type)</a> </dd>
-<dd>
-deallocate_raw(void*) </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a122d0dcaa6e66f39aaf28b97cda4537d" title="Allocates raw storage for an array.">allocate_raw(size_type, size_type)</a> </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">count</td><td>Number of array elements. </td></tr>
+    <tr><td class="paramname">element_size</td><td>Number of bytes per element. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#aae35f360c0a86a93059733d71b63bda9" title="Wipes and releases storage.">deallocate(void*, size_type)</a> </dd></dl>
 
 </div>
 </div>

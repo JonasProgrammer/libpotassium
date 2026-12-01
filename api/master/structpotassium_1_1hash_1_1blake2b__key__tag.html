@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,16 +119,16 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structpotassiu
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::hash::blake2b_key_tag&lt; K &gt; Struct Template Reference<span class="mlabels"><span class="mlabel export">export</span></span></div></div>
+  <div class="headertitle"><div class="title">potassium::hash::blake2b_key_tag&lt; K &gt; Struct Template Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__hash.html">Hashing and keyed digests</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Confidential BLAKE2b key purpose, independent of digest length.  
+<p>Confidential BLAKE2b key purpose, parameterized by key length independently of digest length.  
  <a href="#details">More...</a></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;std::size_t K = crypto_generichash_blake2b_KEYBYTES&gt;<br />
 requires (K &gt;= crypto_generichash_blake2b_KEYBYTES_MIN &amp;&amp; K &lt;= crypto_generichash_blake2b_KEYBYTES_MAX)<br />
-struct potassium::hash::blake2b_key_tag&lt; K &gt;</div><p>Confidential BLAKE2b key purpose, independent of digest length. </p>
+struct potassium::hash::blake2b_key_tag&lt; K &gt;</div><p>Confidential BLAKE2b key purpose, parameterized by key length independently of digest length. </p>
 </div><hr/>The documentation for this struct was generated from the following file:<ul>
 <li>src/hash/<b>hash.cpp</b></li>
 </ul>

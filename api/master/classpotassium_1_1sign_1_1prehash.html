@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,7 +119,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classpotassium
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::sign::prehash Class Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8sign.html">potassium.sign</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::sign::prehash Class Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__sign.html">Signatures</a> &raquo; <a class="el" href="group__potassium__sign__prehash.html">Multipart Ed25519ph</a> &#124; module <a class="el" href="module__potassium_8sign.html">potassium.sign</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -133,29 +134,255 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ac36e8e353ef44182caef49b7a638865f" id="r_ac36e8e353ef44182caef49b7a638865f"><td class="memItemLeft"><a id="ac36e8e353ef44182caef49b7a638865f" name="ac36e8e353ef44182caef49b7a638865f"></a>
 <a class="el" href="#a0539527b2c8c29198c7abbe1f7edb89b">prehash</a> &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (<a class="el" href="#a0539527b2c8c29198c7abbe1f7edb89b">prehash</a> &amp;&amp;other) noexcept</td></tr>
 <tr class="memdesc:ac36e8e353ef44182caef49b7a638865f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wipe the previous state and take the source state. <br /></td></tr>
-<tr class="memitem:aad99524e80b949c0e54a07b323f73bde" id="r_aad99524e80b949c0e54a07b323f73bde"><td class="memItemLeft">std::expected&lt; void, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aad99524e80b949c0e54a07b323f73bde">update</a> (std::span&lt; std::byte const &gt; chunk, std::nothrow_t) noexcept</td></tr>
-<tr class="memitem:a407d413f31dda6adc7a769a68844a7c9" id="r_a407d413f31dda6adc7a769a68844a7c9"><td class="memItemLeft"><a id="a407d413f31dda6adc7a769a68844a7c9" name="a407d413f31dda6adc7a769a68844a7c9"></a>
-void&#160;</td><td class="memItemRight"><b>update</b> (std::span&lt; std::byte const &gt; chunk)</td></tr>
-<tr class="memdesc:a407d413f31dda6adc7a769a68844a7c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. <br /></td></tr>
-<tr class="memitem:ad2636aa0e717954d409c0c308ebf5de9" id="r_ad2636aa0e717954d409c0c308ebf5de9"><td class="memItemLeft">std::expected&lt; <a class="el" href="namespacepotassium_1_1sign.html#a826c194895f285507af860b63eb81ae4">prehash_signature</a>, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad2636aa0e717954d409c0c308ebf5de9">finish_sign</a> (<a class="el" href="namespacepotassium_1_1sign.html#a7768e3109c3d3844e5a354f4fabab75f">signing_key_ref</a> key, std::nothrow_t) noexcept</td></tr>
-<tr class="memitem:a0287fc4b67e83ce398f7a99893ebc7be" id="r_a0287fc4b67e83ce398f7a99893ebc7be"><td class="memItemLeft"><a id="a0287fc4b67e83ce398f7a99893ebc7be" name="a0287fc4b67e83ce398f7a99893ebc7be"></a>
-<a class="el" href="namespacepotassium_1_1sign.html#a826c194895f285507af860b63eb81ae4">prehash_signature</a>&#160;</td><td class="memItemRight"><b>finish_sign</b> (<a class="el" href="namespacepotassium_1_1sign.html#a7768e3109c3d3844e5a354f4fabab75f">signing_key_ref</a> key)</td></tr>
-<tr class="memdesc:a0287fc4b67e83ce398f7a99893ebc7be"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. <br /></td></tr>
-<tr class="memitem:a61ab8cbb1de5fc9211b28585281a8a22" id="r_a61ab8cbb1de5fc9211b28585281a8a22"><td class="memItemLeft">std::expected&lt; void, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a61ab8cbb1de5fc9211b28585281a8a22">finish_verify</a> (<a class="el" href="namespacepotassium_1_1sign.html#ad6e6a85192aff7364a5490ca4796bf1f">verification_key_ref</a> key, <a class="el" href="namespacepotassium_1_1sign.html#a826c194895f285507af860b63eb81ae4">prehash_signature</a> const &amp;sig, std::nothrow_t) noexcept</td></tr>
-<tr class="memitem:a1322cc2aef9e85df481247a71990cd11" id="r_a1322cc2aef9e85df481247a71990cd11"><td class="memItemLeft"><a id="a1322cc2aef9e85df481247a71990cd11" name="a1322cc2aef9e85df481247a71990cd11"></a>
-void&#160;</td><td class="memItemRight"><b>finish_verify</b> (<a class="el" href="namespacepotassium_1_1sign.html#ad6e6a85192aff7364a5490ca4796bf1f">verification_key_ref</a> key, <a class="el" href="namespacepotassium_1_1sign.html#a826c194895f285507af860b63eb81ae4">prehash_signature</a> const &amp;sig)</td></tr>
-<tr class="memdesc:a1322cc2aef9e85df481247a71990cd11"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. <br /></td></tr>
+<tr class="memitem:a0bbe7130973e4dbf8205968a96056bb7" id="r_a0bbe7130973e4dbf8205968a96056bb7"><td class="memItemLeft"><a id="a0bbe7130973e4dbf8205968a96056bb7" name="a0bbe7130973e4dbf8205968a96056bb7"></a>
+&#160;</td><td class="memItemRight"><b>~prehash</b> ()</td></tr>
+<tr class="memdesc:a0bbe7130973e4dbf8205968a96056bb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Close the operation and wipe its state. <br /></td></tr>
+<tr class="memitem:aad99524e80b949c0e54a07b323f73bde" id="r_aad99524e80b949c0e54a07b323f73bde"><td class="memItemLeft">std::expected&lt; void, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aad99524e80b949c0e54a07b323f73bde">update</a> (std::span&lt; std::byte const &gt; chunk, std::nothrow_t) noexcept</td></tr>
+<tr class="memdesc:aad99524e80b949c0e54a07b323f73bde"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add the next chunk to an active operation.  <br /></td></tr>
+<tr class="memitem:a407d413f31dda6adc7a769a68844a7c9" id="r_a407d413f31dda6adc7a769a68844a7c9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a407d413f31dda6adc7a769a68844a7c9">update</a> (std::span&lt; std::byte const &gt; chunk)</td></tr>
+<tr class="memdesc:a407d413f31dda6adc7a769a68844a7c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add the next chunk to an active operation.  <br /></td></tr>
+<tr class="memitem:ad2636aa0e717954d409c0c308ebf5de9" id="r_ad2636aa0e717954d409c0c308ebf5de9"><td class="memItemLeft">std::expected&lt; <a class="el" href="group__potassium__sign__prehash.html#ga826c194895f285507af860b63eb81ae4">prehash_signature</a>, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad2636aa0e717954d409c0c308ebf5de9">finish_sign</a> (<a class="el" href="group__potassium__sign__keys.html#ga7768e3109c3d3844e5a354f4fabab75f">signing_key_ref</a> key, std::nothrow_t) noexcept</td></tr>
+<tr class="memdesc:ad2636aa0e717954d409c0c308ebf5de9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sign the accumulated message and wipe its state.  <br /></td></tr>
+<tr class="memitem:a0287fc4b67e83ce398f7a99893ebc7be" id="r_a0287fc4b67e83ce398f7a99893ebc7be"><td class="memItemLeft"><a class="el" href="group__potassium__sign__prehash.html#ga826c194895f285507af860b63eb81ae4">prehash_signature</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0287fc4b67e83ce398f7a99893ebc7be">finish_sign</a> (<a class="el" href="group__potassium__sign__keys.html#ga7768e3109c3d3844e5a354f4fabab75f">signing_key_ref</a> key)</td></tr>
+<tr class="memdesc:a0287fc4b67e83ce398f7a99893ebc7be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sign the accumulated message and wipe its state.  <br /></td></tr>
+<tr class="memitem:a61ab8cbb1de5fc9211b28585281a8a22" id="r_a61ab8cbb1de5fc9211b28585281a8a22"><td class="memItemLeft">std::expected&lt; void, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a61ab8cbb1de5fc9211b28585281a8a22">finish_verify</a> (<a class="el" href="group__potassium__sign__keys.html#gad6e6a85192aff7364a5490ca4796bf1f">verification_key_ref</a> key, <a class="el" href="group__potassium__sign__prehash.html#ga826c194895f285507af860b63eb81ae4">prehash_signature</a> const &amp;sig, std::nothrow_t) noexcept</td></tr>
+<tr class="memdesc:a61ab8cbb1de5fc9211b28585281a8a22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify the accumulated message and wipe its state, including on verification failure.  <br /></td></tr>
+<tr class="memitem:a1322cc2aef9e85df481247a71990cd11" id="r_a1322cc2aef9e85df481247a71990cd11"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1322cc2aef9e85df481247a71990cd11">finish_verify</a> (<a class="el" href="group__potassium__sign__keys.html#gad6e6a85192aff7364a5490ca4796bf1f">verification_key_ref</a> key, <a class="el" href="group__potassium__sign__prehash.html#ga826c194895f285507af860b63eb81ae4">prehash_signature</a> const &amp;sig)</td></tr>
+<tr class="memdesc:a1322cc2aef9e85df481247a71990cd11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verify the accumulated message and wipe its state, including on verification failure.  <br /></td></tr>
 <tr class="memitem:a11abe791fd8d5901d0b0f7cfc38a0571" id="r_a11abe791fd8d5901d0b0f7cfc38a0571"><td class="memItemLeft"><a class="el" href="classpotassium_1_1sign_1_1state__storage.html">state_storage</a>&#160;</td><td class="memItemRight"><a class="el" href="#a11abe791fd8d5901d0b0f7cfc38a0571">close_for_reuse</a> () &amp;&amp;noexcept</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
-Friends</h2></td></tr>
-<tr class="memitem:a17e0218889e38ca1accad5f69f349a61" id="r_a17e0218889e38ca1accad5f69f349a61"><td class="memItemLeft"><a id="a17e0218889e38ca1accad5f69f349a61" name="a17e0218889e38ca1accad5f69f349a61"></a>
-std::expected&lt; <a class="el" href="#a0539527b2c8c29198c7abbe1f7edb89b">prehash</a>, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><b>start_prehash</b> (<a class="el" href="classpotassium_1_1sign_1_1state__storage.html">state_storage</a> &amp;&amp;storage, std::nothrow_t)</td></tr>
-<tr class="memdesc:a17e0218889e38ca1accad5f69f349a61"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start an Ed25519ph operation, consuming the supplied storage handle. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Move-only Ed25519ph operation for signing or verifying a multipart message. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="aad99524e80b949c0e54a07b323f73bde" name="aad99524e80b949c0e54a07b323f73bde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad99524e80b949c0e54a07b323f73bde">&#9670;&#160;</a></span>update() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; void, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::sign::prehash::update </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>chunk</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Add the next chunk to an active operation. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">chunk</td><td>The next bytes of the message, in order. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The chunk is disjoint from the operation state. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>A backend error closes the operation and wipes its state. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Success, or <code><a class="el" href="group__potassium__core.html#gga66ae76a466284a0c8cb92accee64d069a946393c497563fb913ea112bee06a0c3" title="The cryptographic operation failed, for example because authentication failed.">errc::crypto_failed</a></code> if the operation is closed or updating the state fails. </dd></dl>
+
+</div>
+</div>
+<a id="a407d413f31dda6adc7a769a68844a7c9" name="a407d413f31dda6adc7a769a68844a7c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a407d413f31dda6adc7a769a68844a7c9">&#9670;&#160;</a></span>update() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void potassium::sign::prehash::update </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>chunk</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Add the next chunk to an active operation. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">chunk</td><td>The next bytes of the message, in order. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The chunk is disjoint from the operation state. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>A backend error closes the operation and wipes its state. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">crypto_error</td><td>If the operation is closed or updating the state fails. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad2636aa0e717954d409c0c308ebf5de9" name="ad2636aa0e717954d409c0c308ebf5de9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2636aa0e717954d409c0c308ebf5de9">&#9670;&#160;</a></span>finish_sign() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; <a class="el" href="group__potassium__sign__prehash.html#ga826c194895f285507af860b63eb81ae4">prehash_signature</a>, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::sign::prehash::finish_sign </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__potassium__sign__keys.html#ga7768e3109c3d3844e5a354f4fabab75f">signing_key_ref</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sign the accumulated message and wipe its state. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>Private Ed25519 signing key. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The signing key is disjoint from the operation state. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Finalization wipes the state even if signing fails. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The detached Ed25519ph signature, or <code><a class="el" href="group__potassium__core.html#gga66ae76a466284a0c8cb92accee64d069a946393c497563fb913ea112bee06a0c3" title="The cryptographic operation failed, for example because authentication failed.">errc::crypto_failed</a></code> if the operation is closed or signing fails. </dd></dl>
+
+</div>
+</div>
+<a id="a0287fc4b67e83ce398f7a99893ebc7be" name="a0287fc4b67e83ce398f7a99893ebc7be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0287fc4b67e83ce398f7a99893ebc7be">&#9670;&#160;</a></span>finish_sign() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="group__potassium__sign__prehash.html#ga826c194895f285507af860b63eb81ae4">prehash_signature</a> potassium::sign::prehash::finish_sign </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__potassium__sign__keys.html#ga7768e3109c3d3844e5a354f4fabab75f">signing_key_ref</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sign the accumulated message and wipe its state. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>Private Ed25519 signing key. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The signing key is disjoint from the operation state. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Finalization wipes the state even if signing fails. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The detached Ed25519ph signature. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">crypto_error</td><td>If the operation is closed or signing fails. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a61ab8cbb1de5fc9211b28585281a8a22" name="a61ab8cbb1de5fc9211b28585281a8a22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61ab8cbb1de5fc9211b28585281a8a22">&#9670;&#160;</a></span>finish_verify() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; void, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::sign::prehash::finish_verify </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__potassium__sign__keys.html#gad6e6a85192aff7364a5490ca4796bf1f">verification_key_ref</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__potassium__sign__prehash.html#ga826c194895f285507af860b63eb81ae4">prehash_signature</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>sig</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Verify the accumulated message and wipe its state, including on verification failure. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>Public Ed25519 verification key. </td></tr>
+    <tr><td class="paramname">sig</td><td>The detached signature to verify. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The verification key and signature are disjoint from the operation state. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Success, or <code><a class="el" href="group__potassium__core.html#gga66ae76a466284a0c8cb92accee64d069a946393c497563fb913ea112bee06a0c3" title="The cryptographic operation failed, for example because authentication failed.">errc::crypto_failed</a></code> if the operation is closed or verification fails. </dd></dl>
+
+</div>
+</div>
+<a id="a1322cc2aef9e85df481247a71990cd11" name="a1322cc2aef9e85df481247a71990cd11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1322cc2aef9e85df481247a71990cd11">&#9670;&#160;</a></span>finish_verify() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void potassium::sign::prehash::finish_verify </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="group__potassium__sign__keys.html#gad6e6a85192aff7364a5490ca4796bf1f">verification_key_ref</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group__potassium__sign__prehash.html#ga826c194895f285507af860b63eb81ae4">prehash_signature</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>sig</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verify the accumulated message and wipe its state, including on verification failure. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>Public Ed25519 verification key. </td></tr>
+    <tr><td class="paramname">sig</td><td>The detached signature to verify. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The verification key and signature are disjoint from the operation state. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">crypto_error</td><td>If the operation is closed or verification fails. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a11abe791fd8d5901d0b0f7cfc38a0571" name="a11abe791fd8d5901d0b0f7cfc38a0571"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a11abe791fd8d5901d0b0f7cfc38a0571">&#9670;&#160;</a></span>close_for_reuse()</h2>
 
@@ -178,102 +405,7 @@ std::expected&lt; <a class="el" href="#a0539527b2c8c29198c7abbe1f7edb89b">prehas
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Close the operation, wipe its state and return the storage for another operation. Also works after finalization. </p>
-
-</div>
-</div>
-<a id="ad2636aa0e717954d409c0c308ebf5de9" name="ad2636aa0e717954d409c0c308ebf5de9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad2636aa0e717954d409c0c308ebf5de9">&#9670;&#160;</a></span>finish_sign()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::expected&lt; <a class="el" href="namespacepotassium_1_1sign.html#a826c194895f285507af860b63eb81ae4">prehash_signature</a>, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::sign::prehash::finish_sign </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="namespacepotassium_1_1sign.html#a7768e3109c3d3844e5a354f4fabab75f">signing_key_ref</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Sign the accumulated message and wipe its state. </p><dl class="section pre"><dt>Precondition</dt><dd>The signing key is disjoint from the operation state. </dd></dl>
-
-</div>
-</div>
-<a id="a61ab8cbb1de5fc9211b28585281a8a22" name="a61ab8cbb1de5fc9211b28585281a8a22"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a61ab8cbb1de5fc9211b28585281a8a22">&#9670;&#160;</a></span>finish_verify()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::expected&lt; void, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::sign::prehash::finish_verify </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="namespacepotassium_1_1sign.html#ad6e6a85192aff7364a5490ca4796bf1f">verification_key_ref</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="namespacepotassium_1_1sign.html#a826c194895f285507af860b63eb81ae4">prehash_signature</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>sig</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Verify the accumulated message and wipe its state, including on verification failure. </p><dl class="section pre"><dt>Precondition</dt><dd>The verification key and signature are disjoint from the operation state. </dd></dl>
-
-</div>
-</div>
-<a id="aad99524e80b949c0e54a07b323f73bde" name="aad99524e80b949c0e54a07b323f73bde"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aad99524e80b949c0e54a07b323f73bde">&#9670;&#160;</a></span>update()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::expected&lt; void, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::sign::prehash::update </td>
-          <td>(</td>
-          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>chunk</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Add the next chunk to an active operation. </p><dl class="section pre"><dt>Precondition</dt><dd>The chunk is disjoint from the operation state. </dd></dl>
+<p>Close the operation, wipe its state and return the storage for another operation. Also works after finalization. </p><dl class="section return"><dt>Returns</dt><dd>An empty handle if the storage was already moved out. </dd></dl>
 
 </div>
 </div>

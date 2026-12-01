@@ -1,8 +1,17 @@
 // SPDX-FileCopyrightText: 2026 libpotassium team
 // SPDX-License-Identifier: BSL-1.0
 
-/// @brief Core functionality and utility not related to a specific submodule.
+/// @defgroup potassium_core Core facilities
+/// @brief Initialization, errors, hexadecimal conversion, typed keys, and secure storage.
+///
+/// Import @c potassium.core or @c potassium.
+/// Call @ref potassium::init() before using the API.
+/// The version constants are available through @c potassium.
+
+/// @brief Core functionality shared by the cryptographic modules.
+/// @see potassium_core
 export module potassium.core;
 
 export import :memory;
 export import :crypto;
+export import :hex;

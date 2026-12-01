@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['mechanism_0',['mechanism',['../namespacepotassium_1_1contrib_1_1scram__sha256.html#a570f74680eb40095fcf8076cd72fc9be',1,'potassium::contrib::scram_sha256']]]
+  ['field_5fkind_0',['field_kind',['../group__potassium__noise__handshake.html#ga19fe0bde5d9fd7ff0deb2c55d44adf16',1,'potassium::contrib::noise']]]
 ];

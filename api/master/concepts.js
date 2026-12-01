@@ -4,6 +4,14 @@ var concepts =
       [ "auth", "namespacepotassium_1_1auth.html", [
         [ "hmac_algorithm", "conceptpotassium_1_1auth_1_1hmac__algorithm.html", null ]
       ] ],
+      [ "contrib", null, [
+        [ "noise", "namespacepotassium_1_1contrib_1_1noise.html", [
+          [ "CipherFunction", "conceptpotassium_1_1contrib_1_1noise_1_1CipherFunction.html", null ],
+          [ "DhFunction", "conceptpotassium_1_1contrib_1_1noise_1_1DhFunction.html", null ],
+          [ "HashFunction", "conceptpotassium_1_1contrib_1_1noise_1_1HashFunction.html", null ],
+          [ "valid_pattern", "conceptpotassium_1_1contrib_1_1noise_1_1valid__pattern.html", null ]
+        ] ]
+      ] ],
       [ "detail", null, [
         [ "AuthenticatedEncryptionTraits", "conceptpotassium_1_1detail_1_1AuthenticatedEncryptionTraits.html", null ],
         [ "HasPublicKeySize", "conceptpotassium_1_1detail_1_1HasPublicKeySize.html", null ],
@@ -25,6 +33,9 @@ var concepts =
         [ "Hasher", "conceptpotassium_1_1hash_1_1Hasher.html", null ],
         [ "SimpleHasher", "conceptpotassium_1_1hash_1_1SimpleHasher.html", null ],
         [ "KeyedHasher", "conceptpotassium_1_1hash_1_1KeyedHasher.html", null ]
+      ] ],
+      [ "kdf", "namespacepotassium_1_1kdf.html", [
+        [ "hkdf_algorithm", "conceptpotassium_1_1kdf_1_1hkdf__algorithm.html", null ]
       ] ],
       [ "SecretKeyAlgorithmTraits", "conceptpotassium_1_1SecretKeyAlgorithmTraits.html", null ],
       [ "PublicKeyAlgorithmTraits", "conceptpotassium_1_1PublicKeyAlgorithmTraits.html", null ],

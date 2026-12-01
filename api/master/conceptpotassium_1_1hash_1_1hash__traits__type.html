@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,12 +119,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('conceptpotassi
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::hash::hash_traits_type Concept Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8hash.html">potassium.hash</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::hash::hash_traits_type Concept Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__hash.html">Hashing and keyed digests</a> &raquo; <a class="el" href="group__potassium__hash__storage.html">Hash state and traits</a> &#124; module <a class="el" href="module__potassium_8hash.html">potassium.hash</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Traits describing a fixed-size unkeyed digest and its storage policy.  
-<a href="#details">More...</a></p>
 <h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">class</span> T&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptpotassium_1_1hash_1_1hash__traits__type.html">hash_traits_type</a> = <span class="keyword">requires</span></div>
@@ -132,8 +130,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('conceptpotassi
 <div class="line">    <span class="keyword">requires</span> T::digest_size &gt; 0;</div>
 <div class="line">    <span class="keyword">requires</span> <a class="code hl_concept" href="conceptpotassium_1_1hash_1_1hash__state__storage.html">hash_state_storage&lt;typename T::default_storage, typename T::state_type&gt;</a>;</div>
 <div class="line">}</div>
-<div class="ttc" id="aconceptpotassium_1_1hash_1_1hash__state__storage_html"><div class="ttname"><a href="conceptpotassium_1_1hash_1_1hash__state__storage.html">potassium::hash::hash_state_storage</a></div><div class="ttdoc">Storage owns a state, erases it on release, and transfers ownership on any move.</div><div class="ttdef"><b>Definition</b> hash.cpp:186</div></div>
-<div class="ttc" id="aconceptpotassium_1_1hash_1_1hash__traits__type_html"><div class="ttname"><a href="conceptpotassium_1_1hash_1_1hash__traits__type.html">potassium::hash::hash_traits_type</a></div><div class="ttdoc">Traits describing a fixed-size unkeyed digest and its storage policy.</div><div class="ttdef"><b>Definition</b> hash.cpp:398</div></div>
+<div class="ttc" id="aconceptpotassium_1_1hash_1_1hash__state__storage_html"><div class="ttname"><a href="conceptpotassium_1_1hash_1_1hash__state__storage.html">potassium::hash::hash_state_storage</a></div><div class="ttdef"><b>Definition</b> hash.cpp:227</div></div>
+<div class="ttc" id="aconceptpotassium_1_1hash_1_1hash__traits__type_html"><div class="ttname"><a href="conceptpotassium_1_1hash_1_1hash__traits__type.html">potassium::hash::hash_traits_type</a></div><div class="ttdef"><b>Definition</b> hash.cpp:451</div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Traits describing a fixed-size unkeyed digest and its storage policy. </p>
 </div></div><!-- contents -->

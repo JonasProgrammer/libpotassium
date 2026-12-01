@@ -30,9 +30,12 @@ target_sources(potassium PUBLIC
         src/contrib/scram_sha256.cpp
         src/core/core_iface.cpp
         src/core/crypto.cpp
+        src/core/hex.cpp
         src/core/memory.cpp
+        src/dh/dh.cpp
         src/hash/hash.cpp
         src/internal/internal.cpp
+        src/kdf/kdf.cpp
         src/kem/kem.cpp
         src/secretbox/secretbox.cpp
         src/secretstream/secretstream.cpp
@@ -49,13 +52,17 @@ target_sources(potassium PUBLIC
         src/contrib/scram_sha256_impl.cpp
         src/core/crypto_impl.cpp
         src/core/memory_impl.cpp
+        src/dh/dh_impl.cpp
         src/hash/hash_impl.cpp
+        src/kdf/kdf_impl.cpp
         src/kem/kem_impl.cpp
         src/secretbox/secretbox_impl.cpp
         src/secretstream/secretstream_impl.cpp
         src/sign/sign_impl.cpp
 )
 target_link_libraries(potassium PUBLIC PkgConfig::libsodium)
+
+add_subdirectory(src/contrib/noise)
 
 if (LIBPOTASSIUM_HASH_ASSERTS)
     target_compile_definitions(potassium PUBLIC POTASSIUM_HASH_ASSERTS)

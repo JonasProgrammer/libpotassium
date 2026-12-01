@@ -30,18 +30,28 @@ var module__potassium_8core =
     [ "KeyGenerator", "conceptpotassium_1_1KeyGenerator.html", null ],
     [ "KeyPairGenerator", "conceptpotassium_1_1KeyPairGenerator.html", null ],
     [ "HasDefaultKeyGenerator", "conceptpotassium_1_1detail_1_1HasDefaultKeyGenerator.html", null ],
-    [ "potassium::errc", "module__potassium_8core.html#a66ae76a466284a0c8cb92accee64d069", [
-      [ "potassium::errc::crypto_failed", "module__potassium_8core.html#a66ae76a466284a0c8cb92accee64d069a946393c497563fb913ea112bee06a0c3", null ],
-      [ "potassium::errc::allocation_failed", "module__potassium_8core.html#a66ae76a466284a0c8cb92accee64d069ab4c08943c8c4b605e233af8e495d8b42", null ]
+    [ "potassium::errc", "module__potassium_8core.html#ga66ae76a466284a0c8cb92accee64d069", [
+      [ "potassium::errc::crypto_failed", "module__potassium_8core.html#gga66ae76a466284a0c8cb92accee64d069a946393c497563fb913ea112bee06a0c3", null ],
+      [ "potassium::errc::allocation_failed", "module__potassium_8core.html#gga66ae76a466284a0c8cb92accee64d069ab4c08943c8c4b605e233af8e495d8b42", null ]
     ] ],
-    [ "potassium::init", "module__potassium_8core.html#ada2c29a21330399318f9932fe630aa11", null ],
-    [ "potassium::init", "module__potassium_8core.html#a9b3a46297efeede33aa5434664f90a82", null ],
-    [ "potassium::throw_error", "module__potassium_8core.html#acc0bff4c6177e9e24b1b462914720a8f", null ],
-    [ "potassium::random_fill", "module__potassium_8core.html#adc7e430268e96e5f59558c4675bd8237", null ],
-    [ "potassium::wipe", "module__potassium_8core.html#a14082badc715bd43bddf6e544859688a", null ],
-    [ "potassium::make_secret_key", "module__potassium_8core.html#ad15446ed0818f2edf770293aad574f33", null ],
-    [ "potassium::make_secret_key", "module__potassium_8core.html#a6232edcdbb9eef9a5a3deb5a1e56c199", null ],
-    [ "potassium::generate_nonce", "module__potassium_8core.html#aa213e4fd8307fe5cb98d193cfac14da7", null ],
-    [ "potassium::zero", "module__potassium_8core.html#a8741967ea455a8877b197111a558f3e4", null ],
-    [ "potassium::for_overwrite", "module__potassium_8core.html#a4d455310561137d10ca7c8fc64d486d5", null ]
+    [ "potassium::init", "module__potassium_8core.html#gada2c29a21330399318f9932fe630aa11", null ],
+    [ "potassium::init", "module__potassium_8core.html#ga9b3a46297efeede33aa5434664f90a82", null ],
+    [ "potassium::throw_error", "module__potassium_8core.html#gacc0bff4c6177e9e24b1b462914720a8f", null ],
+    [ "potassium::random_fill", "module__potassium_8core.html#gadc7e430268e96e5f59558c4675bd8237", null ],
+    [ "potassium::wipe", "module__potassium_8core.html#ga14082badc715bd43bddf6e544859688a", null ],
+    [ "potassium::make_secret_key", "module__potassium_8core.html#gad15446ed0818f2edf770293aad574f33", null ],
+    [ "potassium::make_secret_key", "module__potassium_8core.html#ga6232edcdbb9eef9a5a3deb5a1e56c199", null ],
+    [ "potassium::generate_nonce", "module__potassium_8core.html#gaa213e4fd8307fe5cb98d193cfac14da7", null ],
+    [ "potassium::bin2hex", "module__potassium_8core.html#ga3ed973b764c67f8039fa6a9dfefcca35", null ],
+    [ "potassium::hex2bin", "module__potassium_8core.html#ga0071c4b7bbd6c42c27daa8858e8ab62c", null ],
+    [ "potassium::hex2bin", "module__potassium_8core.html#ga5e257e14e9a460e3e1d766a8555d2dc8", null ],
+    [ "potassium::hex2bin", "module__potassium_8core.html#ga723c50fc510688f3c4b672fdb96d80ab", null ],
+    [ "potassium::hex2bin", "module__potassium_8core.html#ga81baa4863aac9cd6c5edf32ea5e9ae75", null ],
+    [ "potassium::hex2bin", "module__potassium_8core.html#gafac9bc61ccbfc209da560e43b4b8be67", null ],
+    [ "potassium::hex2bin", "module__potassium_8core.html#ga64cab8e0acf94626d7bab4c4d63f294f", null ],
+    [ "potassium::hex2bin", "module__potassium_8core.html#gab62f25201cde3837299e4fc06b9bd235", null ],
+    [ "potassium::hex_bytes", "module__potassium_8core.html#gacc362a0ee7b2785bbff85d65998217b2", null ],
+    [ "potassium::literals::operator\"\"_hex_bytes", "module__potassium_8core.html#ga46b59b008129f103f7a57f471b027220", null ],
+    [ "potassium::zero", "module__potassium_8core.html#ga8741967ea455a8877b197111a558f3e4", null ],
+    [ "potassium::for_overwrite", "module__potassium_8core.html#ga4d455310561137d10ca7c8fc64d486d5", null ]
 ];

@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,7 +119,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classpotassium
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::aead::aes256gcm_precomputed Class Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8aead.html">potassium.aead</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::aead::aes256gcm_precomputed Class Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__aead.html">Authenticated encryption (AEAD)</a> &raquo; <a class="el" href="group__potassium__aead__precompute.html">AES256-GCM key precomputation</a> &#124; module <a class="el" href="module__potassium_8aead.html">potassium.aead</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -142,7 +143,6 @@ Public Member Functions</h2></td></tr>
 Friends</h2></td></tr>
 <tr class="memitem:a2614541a3ca1a7431f6934f43316c8c7" id="r_a2614541a3ca1a7431f6934f43316c8c7"><td class="memItemLeft"><a id="a2614541a3ca1a7431f6934f43316c8c7" name="a2614541a3ca1a7431f6934f43316c8c7"></a>
 detail::aes256gcm_state_ref&#160;</td><td class="memItemRight"><b>detail::borrow_key</b> (<a class="el" href="#a7e45b928135874fa8ed97eb1596f0d58">aes256gcm_precomputed</a> const &amp;) noexcept</td></tr>
-<tr class="memitem:aef19c5b12bfac50ea7e883f61f373bc8" id="r_aef19c5b12bfac50ea7e883f61f373bc8"><td class="memItemLeft">std::expected&lt; <a class="el" href="#a7e45b928135874fa8ed97eb1596f0d58">aes256gcm_precomputed</a>, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aef19c5b12bfac50ea7e883f61f373bc8">precompute_into</a> (<a class="el" href="classpotassium_1_1key__ref.html">key_ref</a>&lt; <a class="el" href="structpotassium_1_1aead_1_1aes256gcm.html">aes256gcm</a> &gt; key, <a class="el" href="classpotassium_1_1aead_1_1aes256gcm__state__storage.html">aes256gcm_state_storage</a> &amp;&amp;storage, std::nothrow_t)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Move-only AES256-GCM key schedule usable with the message operations. </p>
@@ -170,44 +170,6 @@ detail::aes256gcm_state_ref&#160;</td><td class="memItemRight"><b>detail::borrow
 </table>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>Whether the schedule is usable. </dd></dl>
-
-</div>
-</div>
-<a name="doc-related-members" id="doc-related-members"></a><h2 id="header-doc-related-members" class="groupheader">Friends And Related Symbol Documentation</h2>
-<a id="aef19c5b12bfac50ea7e883f61f373bc8" name="aef19c5b12bfac50ea7e883f61f373bc8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aef19c5b12bfac50ea7e883f61f373bc8">&#9670;&#160;</a></span>precompute_into</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::expected&lt; <a class="el" href="#a7e45b928135874fa8ed97eb1596f0d58">aes256gcm_precomputed</a>, <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069">errc</a> &gt; precompute_into </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classpotassium_1_1key__ref.html">key_ref</a>&lt; <a class="el" href="structpotassium_1_1aead_1_1aes256gcm.html">aes256gcm</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classpotassium_1_1aead_1_1aes256gcm__state__storage.html">aes256gcm_state_storage</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>storage</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Expand a key directly in existing state storage. </p><dl class="section pre"><dt>Precondition</dt><dd>Key bytes are disjoint from the state storage. </dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>The precomputed key or <a class="el" href="namespacepotassium.html#a66ae76a466284a0c8cb92accee64d069a946393c497563fb913ea112bee06a0c3" title="Encryption or authentication failed.">errc::crypto_failed</a> if storage is empty, AES256-GCM is unavailable or precomputation fails. </dd></dl>
-<dl class="section note"><dt>Note</dt><dd>On failure the caller retains its storage, with no key material in it. </dd></dl>
 
 </div>
 </div>

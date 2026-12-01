@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>libpotassium | WIP. Opinoinated libsodium wrapper in C++.</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="libpotassium" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="WIP. Opinoinated libsodium wrapper in C++." />
+<meta property="og:description" content="WIP. Opinoinated libsodium wrapper in C++." />
+<link rel="canonical" href="https://jonasprogrammer.github.io/libpotassium/docs/design/noise.html" />
+<meta property="og:url" content="https://jonasprogrammer.github.io/libpotassium/docs/design/noise.html" />
+<meta property="og:site_name" content="libpotassium" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="libpotassium" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"WIP. Opinoinated libsodium wrapper in C++.","headline":"libpotassium","url":"https://jonasprogrammer.github.io/libpotassium/docs/design/noise.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <link rel="stylesheet" href="/libpotassium/assets/css/style.css?v=fb0a5ce0f65b94d07fc5ee502b4ee3e7b59b4e41">
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/libpotassium/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body>
+    <div class="container-lg px-3 my-5 markdown-body">
+      
+      <h1><a href="https://jonasprogrammer.github.io/libpotassium/">libpotassium</a></h1>
+      
+
+      <!-- SPDX-FileCopyrightText: 2026 libpotassium team -->
+<!-- SPDX-License-Identifier: BSL-1.0 -->
+
+<h1 id="experimental-noise-protocol-framework">Experimental Noise protocol framework</h1>
+
+<p>Call <code class="language-plaintext highlighter-rouge">potassium::init()</code> once before starting a handshake.
+An application chooses a Noise pattern to express what its peers already know and which party must prove possession of which key.
+The C++ API requires that choice explicitly and supplies an interoperable default algorithm suite, <code class="language-plaintext highlighter-rouge">25519_ChaChaPoly_SHA256</code>.
+For example, selecting <code class="language-plaintext highlighter-rouge">XX</code> gives both parties a way to learn the other’s static public key during the exchange.
+The application decides whether each learned key belongs to its intended peer.
+The protocol baseline is <a href="https://noiseprotocol.org/noise_rev34.pdf">The Noise Protocol Framework, revision 34</a>.</p>
+
+<h2 id="module-and-build-boundary">Module and build boundary</h2>
+
+<p>The public API is in the named module <code class="language-plaintext highlighter-rouge">potassium.contrib.noise</code>, namespace <code class="language-plaintext highlighter-rouge">potassium::contrib::noise</code>, with sources under <code class="language-plaintext highlighter-rouge">src/contrib/noise/</code>.
+The module has its own <code class="language-plaintext highlighter-rouge">potassium_noise</code> CMake library with a public <code class="language-plaintext highlighter-rouge">CXX_MODULES</code> file set, public C++26 compile feature, and <code class="language-plaintext highlighter-rouge">target_link_libraries(potassium_noise PUBLIC potassium)</code>.
+A consumer links <code class="language-plaintext highlighter-rouge">potassium_noise</code> and writes <code class="language-plaintext highlighter-rouge">import potassium.contrib.noise;</code>.
+Keep imports from <code class="language-plaintext highlighter-rouge">potassium</code> and <code class="language-plaintext highlighter-rouge">potassium.contrib</code> to Noise out of the dependency graph so the existing target can build alone and Noise can build against its public interfaces.
+Noise imports <code class="language-plaintext highlighter-rouge">std</code> and public potassium primitive modules by name.
+Only libpotassium’s primitive implementations call the backend.
+A downstream target needs only <code class="language-plaintext highlighter-rouge">target_link_libraries(app PRIVATE potassium_noise)</code> to consume the module.
+Moving this source directory and target to a separate project would require a discoverable libpotassium target and compatible module toolchain.</p>
+
+<h2 id="message-boundary">Message boundary</h2>
+
+<p>One successful handshake step consumes or produces the fields of one Noise message.
+An <code class="language-plaintext highlighter-rouge">e</code> or <code class="language-plaintext highlighter-rouge">s</code> token contributes one field, each DH token contributes zero, and the implicit payload always contributes one, even when empty.
+The application supplies one span per field in wire order and owns their backing buffers.
+For a contiguous packet these can be subspans of the same allocation, and scatter/gather callers can use distinct allocations.
+Provide a query on the current step that reports the public-key field lengths and payload overhead before any state mutation.
+On input the application can use those lengths and the enclosing message boundary to identify the remaining payload field.
+Noise checks field count, keyed field expansion, and the 65,535-byte aggregate limit with overflow-safe arithmetic before processing peer input.
+It operates on opaque payload bytes and leaves concatenation, length prefixes, parsing application data and network I/O to the caller.</p>
+
+<p>For <code class="language-plaintext highlighter-rouge">XX</code> with the default suite, the responder’s second message has three fields of lengths 32, 48 and <code class="language-plaintext highlighter-rouge">payload_size + 16</code> bytes.
+These are the clear ephemeral key, the encrypted static key with its tag, and the encrypted payload with its tag.
+The payload’s associated data already commits to the first two fields.</p>
+
+<h2 id="compile-time-handshake-patterns">Compile-time handshake patterns</h2>
+
+<p><code class="language-plaintext highlighter-rouge">potassium.contrib.noise</code> exports incomplete identity tags for the 12 fundamental interactive patterns <code class="language-plaintext highlighter-rouge">nn</code>, <code class="language-plaintext highlighter-rouge">nk</code>, <code class="language-plaintext highlighter-rouge">nx</code>, <code class="language-plaintext highlighter-rouge">kn</code>, <code class="language-plaintext highlighter-rouge">kk</code>, <code class="language-plaintext highlighter-rouge">kx</code>, <code class="language-plaintext highlighter-rouge">xn</code>, <code class="language-plaintext highlighter-rouge">xk</code>, <code class="language-plaintext highlighter-rouge">xx</code>, <code class="language-plaintext highlighter-rouge">in</code>, <code class="language-plaintext highlighter-rouge">ik</code>, and <code class="language-plaintext highlighter-rouge">ix</code>. <a href="https://noiseprotocol.org/noise.html#interactive-handshake-patterns-fundamental">Noise revision 34, section 7.5</a>
+<code class="language-plaintext highlighter-rouge">n</code>, <code class="language-plaintext highlighter-rouge">k</code>, and <code class="language-plaintext highlighter-rouge">x</code> are the built-in one-way patterns, which use only the initiator-to-responder <code class="language-plaintext highlighter-rouge">c1</code> from <code class="language-plaintext highlighter-rouge">Split</code>. <a href="https://noiseprotocol.org/noise.html#one-way-handshake-patterns">Noise revision 34, section 7.4</a>
+Defer the named deferred-pattern catalog, <code class="language-plaintext highlighter-rouge">fallback</code>, and pre-shared key (PSK) modifiers.
+PSK support would add a <code class="language-plaintext highlighter-rouge">psk</code> token, three-output key derivation, key mixing at every <code class="language-plaintext highlighter-rouge">e</code> including pre-messages, and the PSK-specific validity rule.</p>
+
+<p>A <code class="language-plaintext highlighter-rouge">pattern_traits&lt;Tag&gt;</code> specialization associates a pattern tag with a <code class="language-plaintext highlighter-rouge">pattern_definition</code> containing the explicit Noise pattern name, the initiator and responder pre-messages in that order, and the ordered handshake messages.
+The DSL uses incomplete token tags <code class="language-plaintext highlighter-rouge">e</code>, <code class="language-plaintext highlighter-rouge">s</code>, <code class="language-plaintext highlighter-rouge">ee</code>, <code class="language-plaintext highlighter-rouge">es</code>, <code class="language-plaintext highlighter-rouge">se</code>, and <code class="language-plaintext highlighter-rouge">ss</code>, with DH token letters always in initiator-responder order.
+The initiator sends the first handshake message and the sender alternates, so each <code class="language-plaintext highlighter-rouge">message&lt;...&gt;</code> only specifies its tokens.
+<code class="language-plaintext highlighter-rouge">message&lt;&gt;</code> sends a payload with no explicit tokens, and every message processes its payload after its tokens, including a zero-length payload.
+A pre-message specifies public keys already shared outside the handshake and has no payload.
+Initialization mixes the prologue, then the initiator’s pre-message keys, then the responder’s, preserving token order within each. <a href="https://noiseprotocol.org/noise.html#handshake-pattern-basics">Noise revision 34, sections 5.3 and 7.1</a></p>
+
+<p>The library describes <code class="language-plaintext highlighter-rouge">XX</code> with the same DSL available to callers.</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">namespace</span> <span class="n">potassium</span><span class="o">::</span><span class="n">contrib</span><span class="o">::</span><span class="n">noise</span>
+<span class="p">{</span>
+<span class="k">struct</span> <span class="nc">xx</span><span class="p">;</span>
+
+<span class="k">template</span> <span class="o">&lt;</span><span class="p">&gt;</span>
+<span class="k">struct</span> <span class="nc">pattern_traits</span><span class="o">&lt;</span><span class="n">xx</span><span class="o">&gt;</span>
+<span class="p">{</span>
+    <span class="k">using</span> <span class="n">definition</span> <span class="o">=</span> <span class="n">pattern_definition</span><span class="o">&lt;</span><span class="s">"XX"</span><span class="p">,</span> <span class="n">pre_message</span><span class="o">&lt;&gt;</span><span class="p">,</span> <span class="n">pre_message</span><span class="o">&lt;&gt;</span><span class="p">,</span> <span class="n">message</span><span class="o">&lt;</span><span class="n">e</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">message</span><span class="o">&lt;</span><span class="n">e</span><span class="p">,</span> <span class="n">ee</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">es</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">message</span><span class="o">&lt;</span><span class="n">s</span><span class="p">,</span> <span class="n">se</span><span class="o">&gt;&gt;</span><span class="p">;</span>
+<span class="p">};</span>
+<span class="p">}</span>  <span class="c1">// namespace potassium::contrib::noise</span>
+</code></pre></div></div>
+
+<p>This custom example supplies the responder’s static public key in advance and adds an initiator payload-only message after the response.</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">import</span> <span class="n">potassium</span><span class="p">.</span><span class="n">contrib</span><span class="p">.</span><span class="n">noise</span><span class="p">;</span>
+
+<span class="k">namespace</span> <span class="n">app</span>
+<span class="p">{</span>
+<span class="k">struct</span> <span class="nc">acme1</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">namespace</span> <span class="n">noise</span> <span class="o">=</span> <span class="n">potassium</span><span class="o">::</span><span class="n">contrib</span><span class="o">::</span><span class="n">noise</span><span class="p">;</span>
+
+<span class="k">template</span> <span class="o">&lt;</span><span class="p">&gt;</span>
+<span class="k">struct</span> <span class="nc">potassium</span><span class="o">::</span><span class="n">contrib</span><span class="o">::</span><span class="n">noise</span><span class="o">::</span><span class="n">pattern_traits</span><span class="o">&lt;</span><span class="n">app</span><span class="o">::</span><span class="n">acme1</span><span class="o">&gt;</span>
+<span class="p">{</span>
+    <span class="k">using</span> <span class="n">definition</span> <span class="o">=</span>
+            <span class="n">noise</span><span class="o">::</span><span class="n">pattern_definition</span><span class="o">&lt;</span><span class="s">"ACME1"</span><span class="p">,</span> <span class="n">noise</span><span class="o">::</span><span class="n">pre_message</span><span class="o">&lt;&gt;</span><span class="p">,</span> <span class="n">noise</span><span class="o">::</span><span class="n">pre_message</span><span class="o">&lt;</span><span class="n">noise</span><span class="o">::</span><span class="n">s</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">noise</span><span class="o">::</span><span class="n">message</span><span class="o">&lt;</span><span class="n">noise</span><span class="o">::</span><span class="n">e</span><span class="p">,</span> <span class="n">noise</span><span class="o">::</span><span class="n">es</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">noise</span><span class="o">::</span><span class="n">message</span><span class="o">&lt;</span><span class="n">noise</span><span class="o">::</span><span class="n">e</span><span class="p">,</span> <span class="n">noise</span><span class="o">::</span><span class="n">ee</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">noise</span><span class="o">::</span><span class="n">message</span><span class="o">&lt;&gt;&gt;</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div></div>
+
+<p>Both peers use the same definition and pattern name when constructing <code class="language-plaintext highlighter-rouge">Noise_&lt;pattern&gt;_&lt;dh&gt;_&lt;cipher&gt;_&lt;hash&gt;</code>.
+The validator requires a nonempty uppercase ASCII alphanumeric pattern name, reserves standardized names for their assigned definitions, and checks the complete protocol name’s 255-byte limit when the pattern is combined with a suite.
+The application assigns a unique wire name to each custom pattern definition because peers bind that name into their transcript. <a href="https://noiseprotocol.org/noise.html#protocol-names-and-modifiers">Noise revision 34, sections 8 and 14</a></p>
+
+<h3 id="pattern-validation">Pattern validation</h3>
+
+<p>Validate built-in and custom definitions at compile time with the same token walk, reporting the offending role, message, or token where possible.
+The validated definition records the input keys required for each role and the ordered messages the handshake executes.</p>
+
+<ul>
+  <li>Require each pre-message to be empty, <code class="language-plaintext highlighter-rouge">e</code>, <code class="language-plaintext highlighter-rouge">s</code>, or <code class="language-plaintext highlighter-rouge">e, s</code>, and require at least one handshake message.</li>
+  <li>Treat a single-message handshake as one-way and a handshake of two or more messages as interactive.</li>
+  <li>Track which keys each role possesses and which public keys the peer has received, starting with the pre-messages, and require each side to have its local private key and the remote public key at every DH.</li>
+  <li>Allow one <code class="language-plaintext highlighter-rouge">e</code> and one <code class="language-plaintext highlighter-rouge">s</code> per sender across the pre-messages and handshake messages, and one occurrence of each DH token across the handshake.</li>
+  <li>At each encrypted send, including the implicit payload and each enabled transport direction after <code class="language-plaintext highlighter-rouge">Split</code>, require the sender’s ephemeral public key to have been shared.</li>
+  <li>For initiator encryption, require <code class="language-plaintext highlighter-rouge">ee</code> once <code class="language-plaintext highlighter-rouge">se</code> has occurred and <code class="language-plaintext highlighter-rouge">es</code> once <code class="language-plaintext highlighter-rouge">ss</code> has occurred.</li>
+  <li>For responder encryption, require <code class="language-plaintext highlighter-rouge">ee</code> once <code class="language-plaintext highlighter-rouge">es</code> has occurred and <code class="language-plaintext highlighter-rouge">se</code> once <code class="language-plaintext highlighter-rouge">ss</code> has occurred.</li>
+  <li>Require a DH contribution before splitting into transport keys.</li>
+</ul>
+
+<p>The checks follow Noise’s DH and encryption invariants, and the library additionally rejects a pattern that would derive transport keys entirely from public inputs. <a href="https://noiseprotocol.org/noise.html#handshake-pattern-validity">Noise revision 34, sections 7.3 and 14</a>
+Applications provide fresh ephemeral key pairs for any <code class="language-plaintext highlighter-rouge">e</code> pre-messages and are responsible for reviewing a custom pattern’s authentication and payload security properties. <a href="https://noiseprotocol.org/noise.html#security-considerations">Noise revision 34, sections 7.7 and 14</a></p>
+
+<h2 id="cryptographic-providers">Cryptographic providers</h2>
+
+<p>Parameterize the Noise suite on independent compile-time DH, cipher, and hash providers so handshake patterns can use any compatible combination without runtime dispatch.
+Use incomplete algorithm and key-purpose tags for identity and complete provider types or traits for operations and sizes.
+The contract follows the <a href="https://noiseprotocol.org/noise.html#crypto-functions">Noise cryptographic functions</a>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Provider</th>
+      <th>Contract</th>
+      <th>Initial implementation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>DH</td>
+      <td>Publish <code class="language-plaintext highlighter-rouge">DHLEN</code> and typed public and private key views, generate a fresh key pair into supplied storage, and derive exactly <code class="language-plaintext highlighter-rouge">DHLEN</code> bytes of raw shared material into confidential storage.</td>
+      <td>Expose <code class="language-plaintext highlighter-rouge">25519</code> through a new public <code class="language-plaintext highlighter-rouge">potassium.dh</code> wrapper whose backend uses <code class="language-plaintext highlighter-rouge">crypto_scalarmult_curve25519_base</code> and <code class="language-plaintext highlighter-rouge">crypto_scalarmult_curve25519</code>, using the backend’s rejection of low-order inputs as a DH error.</td>
+    </tr>
+    <tr>
+      <td>Cipher</td>
+      <td>Accept a 32-byte key, an explicit <code class="language-plaintext highlighter-rouge">uint64_t</code> nonce, associated data, and exact caller buffers for combined authenticated encryption and decryption with a 16-byte tag.</td>
+      <td>Adapt <code class="language-plaintext highlighter-rouge">aead::chacha20poly1305_ietf</code> with <code class="language-plaintext highlighter-rouge">seal_into</code> and <code class="language-plaintext highlighter-rouge">open_into</code>, encoding the nonce as four zero bytes followed by the little-endian counter.</td>
+    </tr>
+    <tr>
+      <td>Hash</td>
+      <td>Publish <code class="language-plaintext highlighter-rouge">HASHLEN</code> (32 or 64) and <code class="language-plaintext highlighter-rouge">BLOCKLEN</code>, hash one or more input spans in order, and derive HKDF blocks using HMAC of the same hash.</td>
+      <td>Adapt <code class="language-plaintext highlighter-rouge">hash::sha256</code> with <code class="language-plaintext highlighter-rouge">hash_into</code> and incremental <code class="language-plaintext highlighter-rouge">hasher</code> (32-byte digest, 64-byte block), plus HKDF-SHA-256.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The cipher adapter owns nonce encoding, and the Noise state owns counter initialization, advancement, and exhaustion.
+Reserve the maximum nonce for Noise rekeying, which is deferred from the initial API.
+The current AEAD caller-buffer APIs require output disjoint from all inputs, which still permits allocation-free processing with caller-owned output buffers.</p>
+
+<p>Use RFC 5869 extract with the current chaining key as salt and Noise input key material as IKM, then expand with empty <code class="language-plaintext highlighter-rouge">info</code> into two or three consecutive <code class="language-plaintext highlighter-rouge">HASHLEN</code>-byte blocks.
+<code class="language-plaintext highlighter-rouge">MixKey</code> and <code class="language-plaintext highlighter-rouge">Split</code> use two blocks, including empty IKM for <code class="language-plaintext highlighter-rouge">Split</code>, while <code class="language-plaintext highlighter-rouge">MixKeyAndHash</code> uses three blocks for PSK patterns.
+The state copies the first 32 bytes of cipher-key blocks into the cipher key and retains the full length of chaining keys and transcript digests.
+Write pseudorandom keys and derived blocks into confidential storage and wipe temporary material as soon as the state has consumed it.
+The Noise SHA providers use <code class="language-plaintext highlighter-rouge">kdf::extract_into</code> and <code class="language-plaintext highlighter-rouge">kdf::expand_into</code> for their matching HMAC-based derivation.
+The public <code class="language-plaintext highlighter-rouge">potassium.kdf</code> module wraps the SHA-256 and SHA-512 HKDF families and writes outputs directly into caller-owned storage. <a href="https://www.rfc-editor.org/rfc/rfc5869.html">RFC 5869</a>, <a href="https://doc.libsodium.org/key_derivation/hkdf">libsodium HKDF</a></p>
+
+<p>A reusable raw X25519 wrapper can own key generation, public-key derivation for imported private keys, and raw shared-material derivation with separate private-key and shared-material purposes.
+Reuse <code class="language-plaintext highlighter-rouge">public_key&lt;A&gt;</code> and <code class="language-plaintext highlighter-rouge">public_key_ref&lt;A&gt;</code> by defining <code class="language-plaintext highlighter-rouge">algorithm_traits&lt;A&gt;::public_key_size</code>, which is their only dimension requirement.
+<code class="language-plaintext highlighter-rouge">box::precompute</code> produces a construction-specific <code class="language-plaintext highlighter-rouge">beforenm</code> key, and <code class="language-plaintext highlighter-rouge">potassium.kem</code> implements X-Wing, so the initial suite needs a raw X25519 operation. <a href="https://doc.libsodium.org/advanced/scalar_multiplication">libsodium X25519</a>, <a href="https://noiseprotocol.org/noise.html#the-25519-dh-functions">Noise 25519</a></p>
+
+<p>Keep protocol-specific naming, nonce encoding, HKDF output roles, and transcript handling in the Noise module.
+Reuse <code class="language-plaintext highlighter-rouge">key_ref</code>, <code class="language-plaintext highlighter-rouge">key_out</code>, <code class="language-plaintext highlighter-rouge">key_buffer_storage</code>, guarded storage, and <code class="language-plaintext highlighter-rouge">wipe</code> as appropriate for derived and held material.
+Derive the protocol name from the pattern and the providers’ canonical wire names at compile time, producing <code class="language-plaintext highlighter-rouge">Noise_XX_25519_ChaChaPoly_SHA256</code> for <code class="language-plaintext highlighter-rouge">XX</code> with the initial suite.
+Validate names and the 255-byte limit against the specification, and bind the exact case-sensitive ASCII bytes with no terminating NUL into <code class="language-plaintext highlighter-rouge">InitializeSymmetric</code>.
+An alternative provider may claim an existing wire name only if it implements the same wire algorithm, including nonce encoding and derivation semantics. <a href="https://noiseprotocol.org/noise.html#protocol-names-and-modifiers">Noise protocol names</a></p>
+
+<p>The suite declaration is <code class="language-plaintext highlighter-rouge">protocol&lt;Pattern, Dh, Cipher, Hash&gt;</code>.
+Only the last three arguments have defaults.
+The supplied hash providers accept <code class="language-plaintext highlighter-rouge">potassium::hash::sha256</code> and <code class="language-plaintext highlighter-rouge">potassium::hash::sha512</code>, each with its matching HKDF.
+The algorithm arguments are identity tags.
+The public customization points are <code class="language-plaintext highlighter-rouge">dh_traits&lt;Dh&gt;</code>, <code class="language-plaintext highlighter-rouge">cipher_traits&lt;Cipher&gt;</code>, and <code class="language-plaintext highlighter-rouge">hash_traits&lt;Hash&gt;</code> in the Noise namespace.
+Put the <code class="language-plaintext highlighter-rouge">DhFunction</code>, <code class="language-plaintext highlighter-rouge">CipherFunction</code> and <code class="language-plaintext highlighter-rouge">HashFunction</code> concepts beside their consuming suite.
+A downstream module can make a trait specialization reachable for its own tag and instantiate the suite without editing the interpreter or registering the tag in libpotassium.</p>
+
+<p>Each specialization supplies a constexpr <code class="language-plaintext highlighter-rouge">wire_name</code> and a trivial <code class="language-plaintext highlighter-rouge">scratch_type</code> whose zeroed representation is ready for use.
+The storage owner supplies the alignment and wipes scratch on close and before storage reuse.
+In the following expressions, <code class="language-plaintext highlighter-rouge">out</code> denotes a disjoint writable destination of the required extent, and each fallible expression must be <code class="language-plaintext highlighter-rouge">noexcept</code> and return <code class="language-plaintext highlighter-rouge">std::expected&lt;void, potassium::errc&gt;</code>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Concept</th>
+      <th>Operations required on the trait for tag <code class="language-plaintext highlighter-rouge">A</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">DhFunction&lt;A&gt;</code></td>
+      <td><code class="language-plaintext highlighter-rouge">generate_into(scratch, public_out, private_out, std::nothrow)</code> and <code class="language-plaintext highlighter-rouge">agree_into(scratch, private_key, peer_public, shared_out, std::nothrow)</code>, with a common public and shared size of at least 32 bytes and a provider-defined private-key size.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">CipherFunction&lt;A&gt;</code></td>
+      <td><code class="language-plaintext highlighter-rouge">seal_into(scratch, key, counter, ad, plain, out, std::nothrow)</code> and <code class="language-plaintext highlighter-rouge">open_into(scratch, key, counter, ad, sealed, out, std::nothrow)</code> with the dimensions in the provider table.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">HashFunction&lt;A&gt;</code></td>
+      <td><code class="language-plaintext highlighter-rouge">digest_into(scratch, input_spans, out, std::nothrow)</code> and <code class="language-plaintext highlighter-rouge">hkdf_into(scratch, chaining_key, input, blocks_out, std::nothrow)</code>, where the initial engine requests two consecutive digest-sized blocks.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Concepts can check sizes, types and exception specifications.
+Wire equivalence, cryptographic strength, erasure of temporary secrets, and allocation-free execution with supplied scratch are semantic obligations of the provider.</p>
+
+<h2 id="handshake-execution">Handshake execution</h2>
+
+<p>The two roles run the same token interpreter over one pattern description.
+Role selection determines which local private key and remote public key participate in each DH.
+For example, <code class="language-plaintext highlighter-rouge">es</code> always pairs the initiator’s ephemeral with the responder’s static, including when it appears in a message sent by the responder.
+The role also selects the required startup inputs, such as a responder static key pair and a previously authenticated responder public key for the two sides of <code class="language-plaintext highlighter-rouge">NK</code>.
+Generate a fresh local ephemeral when executing an outbound <code class="language-plaintext highlighter-rouge">e</code>.
+A pre-message ephemeral requires an already established, single-use key pair supplied by the application.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Transition</th>
+      <th>Required effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Start</td>
+      <td>Initialize the transcript hash from the ASCII protocol name, zero-padded to the digest size or hashed if longer, and copy it into the chaining key with the cipher unkeyed.</td>
+    </tr>
+    <tr>
+      <td>Bind context</td>
+      <td>Mix the prologue even if empty, then mix each pre-message public key in canonical order.</td>
+    </tr>
+    <tr>
+      <td>Public ephemeral</td>
+      <td>Mix the exact transmitted public-key bytes into the transcript.</td>
+    </tr>
+    <tr>
+      <td>DH</td>
+      <td>Feed the raw agreement into Noise HKDF keyed by the chaining key, replace the chaining key with its first output, and install the first 32 bytes of its second output as the cipher key with counter zero.</td>
+    </tr>
+    <tr>
+      <td>Static or payload</td>
+      <td>Use the current transcript hash as AEAD associated data when keyed, or pass the bytes through when unkeyed, then hash the previous transcript hash followed by the exact wire field including any tag.</td>
+    </tr>
+    <tr>
+      <td>Finish</td>
+      <td>Split the final chaining key with empty HKDF input, take the first 32 bytes of each output as its directional cipher key, and preserve the final handshake hash for channel binding.</td>
+    </tr>
+    <tr>
+      <td>Transport</td>
+      <td>Use empty associated data and a separate implicit counter per direction, starting at zero and rejecting the reserved all-ones value.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The application chooses what to send at each step according to the pattern’s payload security properties.
+For example, <code class="language-plaintext highlighter-rouge">XX</code> sends the first payload in the clear and learns the responder’s static key in the second message.
+Keep negotiation, credential verification, out-of-order transport and rekey coordination outside the initial API.
+The processing and payload-security rules are defined in <a href="https://noiseprotocol.org/noise.html#processing-rules">Noise sections 5 and 7</a>.</p>
+
+<h2 id="handshake-state-and-field-operations">Handshake state and field operations</h2>
+
+<p><code class="language-plaintext highlighter-rouge">start_initiator&lt;Protocol&gt;(parameters)</code> and <code class="language-plaintext highlighter-rouge">start_responder&lt;Protocol&gt;(parameters)</code> create distinct move-only <code class="language-plaintext highlighter-rouge">initiator_handshake&lt;Protocol&gt;</code> and <code class="language-plaintext highlighter-rouge">responder_handshake&lt;Protocol&gt;</code> types.
+Their parameter types require exactly the pre-existing local key pairs and peer pre-message keys identified for that role, plus an optional prologue defaulting to empty.
+Start copies required key material into the session and consumes the prologue synchronously, so the caller need not keep parameter views alive.
+Each handshake tracks the next flight and publishes its direction, ordered wire fields, fixed field sizes and payload expansion through <code class="language-plaintext highlighter-rouge">next_message()</code>.
+<code class="language-plaintext highlighter-rouge">next_message()</code> returns an empty optional after the last flight or closure.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Operation</th>
+      <th>Arguments</th>
+      <th>Success</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">write_message_into</code></td>
+      <td>Plaintext payload, span of writable wire-field spans</td>
+      <td>Writes the next outbound Noise flight</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">read_message_into</code></td>
+      <td>Span of read-only wire-field spans, plaintext payload destination</td>
+      <td>Processes the next inbound Noise flight</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">remote_static</code></td>
+      <td>None</td>
+      <td>Optional snapshot of the peer static public key</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">split</code> on a mutable rvalue</td>
+      <td>Optional send and receive storage handles</td>
+      <td>Returns the permitted local directions and the final handshake hash</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code class="language-plaintext highlighter-rouge">remote_static()</code> exposes a configured pre-message key or the key learned from a successful inbound flight.
+For <code class="language-plaintext highlighter-rouge">XX</code>, the initiator can check its responder key pin after the second flight and abort before sending its static key in the third.
+Applications validate learned identities according to their protocol.</p>
+
+<p>After the final successful flight, derive the permitted pending directional keys, record the final hash, and wipe the now-unused handshake secrets immediately.
+At this point the application can still inspect the peer static key, and the pending keys stay in confidential storage until split or close.
+<code class="language-plaintext highlighter-rouge">split()</code> releases the permitted directional states exactly once and wipes the pending keys before returning.</p>
+
+<h2 id="directional-transport">Directional transport</h2>
+
+<p>Split’s first key is for initiator-to-responder traffic and its second is for responder-to-initiator traffic.
+<code class="language-plaintext highlighter-rouge">split()</code> maps these protocol directions to the local <code class="language-plaintext highlighter-rouge">transport_sender&lt;Protocol&gt;</code> and <code class="language-plaintext highlighter-rouge">transport_receiver&lt;Protocol&gt;</code>.
+An interactive split returns both in a <code class="language-plaintext highlighter-rouge">transport_pair&lt;Protocol&gt;</code>.
+For a one-way pattern, discard and wipe the unused second key immediately and return only a sender to the initiator or a receiver to the responder, plus the handshake hash in either case.
+Each move-only direction starts with a private nonce counter of zero.
+<code class="language-plaintext highlighter-rouge">send.seal_into(plaintext, ciphertext)</code> and <code class="language-plaintext highlighter-rouge">receive.open_into(ciphertext, plaintext)</code> use empty associated data and advance only their own counter on success.
+The ciphertext is one ordered Noise record with a 16-byte tag and a total length of at most 65,535 bytes.
+The caller supplies exact buffers and delivers records in order.
+The reserved counter value <code class="language-plaintext highlighter-rouge">2^64 - 1</code> is never used for a record.
+When a counter reaches that value the direction wipes its state and reports closure through <code class="language-plaintext highlighter-rouge">closed()</code>.</p>
+
+<h2 id="storage-and-failure-semantics">Storage and failure semantics</h2>
+
+<p><code class="language-plaintext highlighter-rouge">handshake_state_storage&lt;Protocol&gt;</code> and <code class="language-plaintext highlighter-rouge">transport_state_storage&lt;Protocol&gt;</code> are move-only handles that allocate guarded storage by default.
+Each can instead borrow a dedicated <code class="language-plaintext highlighter-rouge">handshake_state_type&lt;Protocol&gt;</code> or <code class="language-plaintext highlighter-rouge">transport_state_type&lt;Protocol&gt;</code> from a custom owner or from <code class="language-plaintext highlighter-rouge">inplace_handshake_state&lt;Protocol&gt;::get()</code> or <code class="language-plaintext highlighter-rouge">inplace_transport_state&lt;Protocol&gt;::get()</code>.
+The borrowed state must stay alive at a stable address and be reserved exclusively for the handle and its successors.
+Start and split operations consume supplied handles on success, and initialization failure wipes partial state and leaves the supplied handles with the caller.
+Each operation requires exclusive access to its handle and output spans until the call returns.
+Default <code class="language-plaintext highlighter-rouge">split()</code> acquires all required transport allocations before transferring any keys, so an allocation failure leaves the completed handshake ready to retry.
+Moves transfer handles, and destruction and replacement wipe released confidential state.
+<code class="language-plaintext highlighter-rouge">std::move(operation).close_for_reuse()</code> wipes any remaining confidential state and returns its storage handle for a new operation.
+After split or terminal failure, the closed handle still supports <code class="language-plaintext highlighter-rouge">close_for_reuse()</code> so the caller can recover its wiped allocation.
+With supplied state and I/O spans, start, message processing and split are allocation-free.</p>
+
+<p>Every fallible operation has a throwing overload and a <code class="language-plaintext highlighter-rouge">noexcept</code> overload ending in <code class="language-plaintext highlighter-rouge">std::nothrow_t const&amp;</code> and returning <code class="language-plaintext highlighter-rouge">std::expected&lt;T, errc&gt;</code>.
+Operations that only write into spans return <code class="language-plaintext highlighter-rouge">std::expected&lt;void, errc&gt;</code> in the nonthrowing form.
+The throwing overload delegates and translates the error through <code class="language-plaintext highlighter-rouge">throw_error</code>.
+Preflight checks the turn, field count, exact sizes and total lengths before any mutation.
+Document that every output must be disjoint from all inputs and other outputs as a caller precondition with <code class="language-plaintext highlighter-rouge">@pre</code>, and validate lengths and counts from the peer at runtime.
+Preflight rejection returns <code class="language-plaintext highlighter-rouge">errc::crypto_failed</code> and preserves state and output.
+If a provider fails during handshake processing, including final key derivation, erase all outputs of the call, close and wipe the handshake, and return <code class="language-plaintext highlighter-rouge">errc::crypto_failed</code>.
+A transport authentication failure returns the same error and wipes the plaintext destination while preserving the receive key and counter.
+An unexpected transport encryption failure wipes the output and closes the send direction.
+Owning paths translate <code class="language-plaintext highlighter-rouge">std::bad_alloc</code> to <code class="language-plaintext highlighter-rouge">errc::allocation_failed</code> and catch only exceptions they can translate.</p>
+
+<h2 id="example-with-caller-owned-storage">Example with caller-owned storage</h2>
+
+<p>This <code class="language-plaintext highlighter-rouge">XX</code> initiator uses a 25519 and ChaChaPoly suite with empty handshake payloads.
+For this pattern, pass <code class="language-plaintext highlighter-rouge">initiator_parameters&lt;Protocol&gt;{.local_static = {static_public, static_private}, .prologue = prologue}</code> with matching static key spans.
+The application callbacks send wire fields in order and return a correctly framed inbound field list whose bytes remain alive through the read.
+The caller sizes the transport ciphertext destination to the message length plus 16 bytes.</p>
+
+<div class="language-cpp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">import</span> <span class="n">potassium</span><span class="p">.</span><span class="n">contrib</span><span class="p">.</span><span class="n">noise</span><span class="p">;</span>
+<span class="n">import</span> <span class="n">std</span><span class="p">;</span>
+
+<span class="k">namespace</span> <span class="n">noise</span> <span class="o">=</span> <span class="n">potassium</span><span class="o">::</span><span class="n">contrib</span><span class="o">::</span><span class="n">noise</span><span class="p">;</span>
+
+<span class="k">using</span> <span class="n">Protocol</span> <span class="o">=</span> <span class="n">noise</span><span class="o">::</span><span class="n">protocol</span><span class="o">&lt;</span><span class="n">noise</span><span class="o">::</span><span class="n">xx</span><span class="o">&gt;</span><span class="p">;</span>
+
+<span class="kt">bool</span> <span class="nf">run_xx</span><span class="p">(</span><span class="k">auto</span> <span class="k">const</span><span class="o">&amp;</span> <span class="n">parameters</span><span class="p">,</span> <span class="k">auto</span> <span class="k">const</span><span class="o">&amp;</span> <span class="n">expected_responder</span><span class="p">,</span> <span class="k">auto</span> <span class="n">send_fields</span><span class="p">,</span> <span class="k">auto</span> <span class="n">receive_fields</span><span class="p">,</span> <span class="n">std</span><span class="o">::</span><span class="n">span</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">byte</span> <span class="k">const</span><span class="o">&gt;</span> <span class="n">message</span><span class="p">,</span> <span class="n">std</span><span class="o">::</span><span class="n">span</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">byte</span><span class="o">&gt;</span> <span class="n">ciphertext</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="k">using</span> <span class="n">field</span> <span class="o">=</span> <span class="n">std</span><span class="o">::</span><span class="n">span</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">byte</span><span class="o">&gt;</span><span class="p">;</span>
+    <span class="n">noise</span><span class="o">::</span><span class="n">inplace_handshake_state</span><span class="o">&lt;</span><span class="n">Protocol</span><span class="o">&gt;</span> <span class="n">handshake_state</span><span class="p">;</span>
+    <span class="n">noise</span><span class="o">::</span><span class="n">inplace_transport_state</span><span class="o">&lt;</span><span class="n">Protocol</span><span class="o">&gt;</span> <span class="n">send_state</span><span class="p">,</span> <span class="n">receive_state</span><span class="p">;</span>
+    <span class="k">auto</span> <span class="n">handshake</span> <span class="o">=</span> <span class="n">noise</span><span class="o">::</span><span class="n">start_initiator</span><span class="o">&lt;</span><span class="n">Protocol</span><span class="o">&gt;</span><span class="p">(</span><span class="n">parameters</span><span class="p">,</span> <span class="n">noise</span><span class="o">::</span><span class="n">handshake_state_storage</span><span class="o">&lt;</span><span class="n">Protocol</span><span class="o">&gt;</span><span class="p">{</span><span class="n">handshake_state</span><span class="p">.</span><span class="n">get</span><span class="p">()});</span>
+
+    <span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">byte</span><span class="p">,</span> <span class="mi">32</span><span class="o">&gt;</span> <span class="n">ephemeral</span><span class="p">;</span>
+    <span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">field</span><span class="p">,</span> <span class="mi">2</span><span class="o">&gt;</span> <span class="n">first</span><span class="p">{</span><span class="n">ephemeral</span><span class="p">,</span> <span class="n">field</span><span class="p">{}};</span>
+    <span class="n">handshake</span><span class="p">.</span><span class="n">write_message_into</span><span class="p">({},</span> <span class="n">first</span><span class="p">);</span>
+    <span class="n">send_fields</span><span class="p">(</span><span class="n">first</span><span class="p">);</span>
+
+    <span class="k">auto</span> <span class="k">const</span> <span class="n">second</span> <span class="o">=</span> <span class="n">receive_fields</span><span class="p">();</span>
+    <span class="n">handshake</span><span class="p">.</span><span class="n">read_message_into</span><span class="p">(</span><span class="n">second</span><span class="p">,</span> <span class="p">{});</span>
+    <span class="k">auto</span> <span class="k">const</span> <span class="n">peer</span> <span class="o">=</span> <span class="n">handshake</span><span class="p">.</span><span class="n">remote_static</span><span class="p">();</span>
+    <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="n">peer</span> <span class="o">||</span> <span class="n">peer</span><span class="o">-&gt;</span><span class="n">storage</span> <span class="o">!=</span> <span class="n">expected_responder</span><span class="p">.</span><span class="n">storage</span><span class="p">)</span> <span class="k">return</span> <span class="nb">false</span><span class="p">;</span>
+
+    <span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">byte</span><span class="p">,</span> <span class="mi">48</span><span class="o">&gt;</span> <span class="n">encrypted_static</span><span class="p">;</span>
+    <span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">byte</span><span class="p">,</span> <span class="mi">16</span><span class="o">&gt;</span> <span class="n">encrypted_empty_payload</span><span class="p">;</span>
+    <span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">field</span><span class="p">,</span> <span class="mi">2</span><span class="o">&gt;</span> <span class="n">third</span><span class="p">{</span><span class="n">encrypted_static</span><span class="p">,</span> <span class="n">encrypted_empty_payload</span><span class="p">};</span>
+    <span class="n">handshake</span><span class="p">.</span><span class="n">write_message_into</span><span class="p">({},</span> <span class="n">third</span><span class="p">);</span>
+    <span class="n">send_fields</span><span class="p">(</span><span class="n">third</span><span class="p">);</span>
+
+    <span class="k">auto</span> <span class="n">transport</span> <span class="o">=</span> <span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">handshake</span><span class="p">).</span><span class="n">split</span><span class="p">(</span><span class="n">noise</span><span class="o">::</span><span class="n">transport_state_storage</span><span class="o">&lt;</span><span class="n">Protocol</span><span class="o">&gt;</span><span class="p">{</span><span class="n">send_state</span><span class="p">.</span><span class="n">get</span><span class="p">()},</span> <span class="n">noise</span><span class="o">::</span><span class="n">transport_state_storage</span><span class="o">&lt;</span><span class="n">Protocol</span><span class="o">&gt;</span><span class="p">{</span><span class="n">receive_state</span><span class="p">.</span><span class="n">get</span><span class="p">()});</span>
+    <span class="n">transport</span><span class="p">.</span><span class="n">send</span><span class="p">.</span><span class="n">seal_into</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">ciphertext</span><span class="p">);</span>
+    <span class="k">return</span> <span class="nb">true</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h2 id="interoperability-and-acceptance">Interoperability and acceptance</h2>
+
+<ul>
+  <li>Compare each side against fixed, independently produced vectors for the advertised patterns and suite, including every handshake field, the final handshake hash, and transport ciphertext in each permitted direction.
+The test fixtures select the full protocol name from the <a href="https://github.com/haskell-cryptography/cacophony/blob/8ee9d41e34a1a596cfa3ab12aa4069ff87dc1247/vectors/cacophony.txt">pinned Cacophony vectors</a>.
+Supply fixed ephemeral secrets through a test provider retaining the standard primitive semantics and protocol name.</li>
+  <li>Exercise a second conforming provider through the public import in a downstream translation unit, including a 64-byte hash suite that checks cipher-key truncation.
+Confirm a custom pattern with its own name yields a distinct transcript even when its token sequence matches a standard pattern.</li>
+  <li>Compile-check accepted and rejected declarations, including key availability in pre-messages, duplicate DH, and the restrictions on each possible transport sender.
+Check one-way sessions expose only their permitted direction.</li>
+  <li>Test an empty prologue and payload, a changed prologue, a low-order peer key, a corrupted static field or final tag, mismatched fields, the maximum message and one byte over, wrong turns, and the reserved nonce boundary.
+Assert the specified state and output behavior on both overload families.</li>
+  <li>Run the same exchange with guarded, borrowed and in-place storage, with allocation failure injected into each owning factory and split.
+Inspect borrowed storage after success, abort, move assignment and destruction, and count allocations across close and reuse.
+Verify that a failure in a late field cannot publish a successful step or leave recoverable plaintext in the destination.</li>
+</ul>
+
+<h2 id="design-decisions">Design decisions</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Choice</th>
+      <th>Reason and cost</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>D1</td>
+      <td>Give Noise a separate target and explicit import from the outset.</td>
+      <td>Extraction preserves the import path and existing consumers do not acquire a reverse dependency, at the cost of an extra link target.</td>
+    </tr>
+    <tr>
+      <td>D2</td>
+      <td>Require an explicit pattern and default the three algorithms.</td>
+      <td>Choosing a pattern determines peer authentication and the safety of early payloads, while the exact suite can have a stable interoperable default.</td>
+    </tr>
+    <tr>
+      <td>D3</td>
+      <td>Describe patterns and suites at compile time.</td>
+      <td>Both roles can use one validated description and fixed-size storage, while applications negotiating several suites must dispatch among compiled choices.</td>
+    </tr>
+    <tr>
+      <td>D4</td>
+      <td>Ship the base one-way and fundamental interactive patterns first.</td>
+      <td>These exercise pre-messages, both directions and the full base DH token set, while PSKs and fallback each need additional state and validation.</td>
+    </tr>
+    <tr>
+      <td>D5</td>
+      <td>Mutate the handshake only through whole steps over caller-owned fields.</td>
+      <td>This keeps transcript order under library control at the cost of requiring all field buffers for a step to be available together.</td>
+    </tr>
+    <tr>
+      <td>D6</td>
+      <td>Add raw DH and HKDF at the potassium primitive boundary and keep Noise naming, nonce formatting and the key schedule in contrib.</td>
+      <td>Both operations can serve other protocols without imposing Noise semantics on potassium users.</td>
+    </tr>
+    <tr>
+      <td>D7</td>
+      <td>Give each live transport direction exclusive storage and its own counter.</td>
+      <td>Split can hand the directions to independent owners without sharing a nonce allocator, at the cost of reserving storage for each live direction.</td>
+    </tr>
+    <tr>
+      <td>D8</td>
+      <td>Abort and wipe on handshake cryptographic failure.</td>
+      <td>A partially consumed step cannot accidentally reuse an ephemeral or nonce, while a retry after that point costs a fresh handshake.</td>
+    </tr>
+    <tr>
+      <td>D9</td>
+      <td>Pass the nothrow tag by const reference across the primitive and provider interfaces.</td>
+      <td>This preserves the <code class="language-plaintext highlighter-rouge">std::nothrow</code> call syntax and avoids a GCC 16.2 optimized tail call that overwrote a caller’s saved payload pointer when forwarding the empty tag by value.</td>
+    </tr>
+  </tbody>
+</table>
+
+
+      
+      <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+        This site is open source. <a href="https://github.com/JonasProgrammer/libpotassium/edit/gh-pages/docs/design/noise.md">Improve this page</a>.
+      </div>
+      
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
+    <script>anchors.add();</script>
+  </body>
+</html>

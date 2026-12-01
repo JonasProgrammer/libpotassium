@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['randomnoncealgorithm_0',['RandomNonceAlgorithm',['../conceptpotassium_1_1RandomNonceAlgorithm.html',1,'potassium']]]
+  ['publickeyalgorithmtraits_0',['PublicKeyAlgorithmTraits',['../conceptpotassium_1_1PublicKeyAlgorithmTraits.html',1,'potassium']]]
 ];

@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,12 +119,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classpotassium
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::nonce_buffer&lt; A &gt; Class Template Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8core.html">potassium.core</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::nonce_buffer&lt; A &gt; Class Template Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__core.html">Core facilities</a> &raquo; <a class="el" href="group__potassium__encryption__types.html">Encryption types</a> &#124; module <a class="el" href="module__potassium_8core.html">potassium.core</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Copyable public nonce imported from wire bytes or returned by generate_nonce.  
- <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -155,34 +153,6 @@ std::array&lt; std::byte, <a class="el" href="structpotassium_1_1algorithm__trai
 <div class="textblock"><div class="compoundTemplParams">template&lt;Algorithm A&gt;<br />
 class potassium::nonce_buffer&lt; A &gt;</div><p>Copyable public nonce imported from wire bytes or returned by generate_nonce. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a991f7a6c4a1501a5464cf3020d6d662b" name="a991f7a6c4a1501a5464cf3020d6d662b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a991f7a6c4a1501a5464cf3020d6d662b">&#9670;&#160;</a></span>operator nonce_ref&lt; A &gt;()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;Algorithm A&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classpotassium_1_1nonce__buffer.html">potassium::nonce_buffer</a>&lt; A &gt;::operator <a class="el" href="classpotassium_1_1nonce__ref.html">nonce_ref</a>&lt; A &gt; </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const &amp;</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<dl class="section return"><dt>Returns</dt><dd>A read-only view valid for the lifetime of this nonce. </dd></dl>
-
-</div>
-</div>
 <a id="a15824e72c3d3fb408ac0be5db842a40b" name="a15824e72c3d3fb408ac0be5db842a40b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a15824e72c3d3fb408ac0be5db842a40b">&#9670;&#160;</a></span>ref()</h2>
 
@@ -208,6 +178,34 @@ template&lt;Algorithm A&gt; </div>
 </table>
 </div><div class="memdoc">
 <dl class="section pre"><dt>Precondition</dt><dd>The owner remains alive while the view is in use. </dd></dl>
+
+</div>
+</div>
+<a id="a991f7a6c4a1501a5464cf3020d6d662b" name="a991f7a6c4a1501a5464cf3020d6d662b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a991f7a6c4a1501a5464cf3020d6d662b">&#9670;&#160;</a></span>operator nonce_ref&lt; A &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;Algorithm A&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classpotassium_1_1nonce__buffer.html">potassium::nonce_buffer</a>&lt; A &gt;::operator <a class="el" href="classpotassium_1_1nonce__ref.html">nonce_ref</a>&lt; A &gt; </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const &amp;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Returns</dt><dd>A read-only view valid for the lifetime of this nonce. </dd></dl>
 
 </div>
 </div>

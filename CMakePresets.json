@@ -54,7 +54,7 @@
     {
       "name": "docs",
       "configurePreset": "docs",
-      "targets": ["libpotassium_docs"]
+      "targets": ["potassium_docs"]
     }
   ],
   "testPresets": [

@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,18 +119,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('conceptpotassi
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::Algorithm Concept Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8core.html">potassium.core</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::Algorithm Concept Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__core.html">Core facilities</a> &raquo; <a class="el" href="group__potassium__encryption__types.html">Encryption types</a> &#124; module <a class="el" href="module__potassium_8core.html">potassium.core</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Algorithm tag whose <a class="el" href="structpotassium_1_1algorithm__traits.html" title="potassium::algorithm_traits">potassium::algorithm_traits</a> satisfy either authenticated-encryption trait contract.  
-<a href="#details">More...</a></p>
 <h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">class</span> A&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptpotassium_1_1Algorithm.html">Algorithm</a> = <a class="code hl_concept" href="conceptpotassium_1_1SecretKeyAlgorithmTraits.html">SecretKeyAlgorithmTraits&lt;algorithm_traits&lt;A&gt;</a>&gt; || <a class="code hl_concept" href="conceptpotassium_1_1PublicKeyAlgorithmTraits.html">PublicKeyAlgorithmTraits&lt;algorithm_traits&lt;A&gt;</a>&gt;</div>
-<div class="ttc" id="aconceptpotassium_1_1Algorithm_html"><div class="ttname"><a href="conceptpotassium_1_1Algorithm.html">potassium::Algorithm</a></div><div class="ttdoc">Algorithm tag whose potassium::algorithm_traits satisfy either authenticated-encryption trait contrac...</div><div class="ttdef"><b>Definition</b> crypto.cpp:73</div></div>
-<div class="ttc" id="aconceptpotassium_1_1PublicKeyAlgorithmTraits_html"><div class="ttname"><a href="conceptpotassium_1_1PublicKeyAlgorithmTraits.html">potassium::PublicKeyAlgorithmTraits</a></div><div class="ttdoc">Traits providing compile-time byte sizes and the message limit for public-key authenticated encryptio...</div><div class="ttdef"><b>Definition</b> crypto.cpp:65</div></div>
-<div class="ttc" id="aconceptpotassium_1_1SecretKeyAlgorithmTraits_html"><div class="ttname"><a href="conceptpotassium_1_1SecretKeyAlgorithmTraits.html">potassium::SecretKeyAlgorithmTraits</a></div><div class="ttdoc">Traits providing compile-time byte sizes and the message limit for secret-key authenticated encryptio...</div><div class="ttdef"><b>Definition</b> crypto.cpp:61</div></div>
+<div class="ttc" id="aconceptpotassium_1_1Algorithm_html"><div class="ttname"><a href="conceptpotassium_1_1Algorithm.html">potassium::Algorithm</a></div><div class="ttdef"><b>Definition</b> crypto.cpp:97</div></div>
+<div class="ttc" id="aconceptpotassium_1_1PublicKeyAlgorithmTraits_html"><div class="ttname"><a href="conceptpotassium_1_1PublicKeyAlgorithmTraits.html">potassium::PublicKeyAlgorithmTraits</a></div><div class="ttdef"><b>Definition</b> crypto.cpp:88</div></div>
+<div class="ttc" id="aconceptpotassium_1_1SecretKeyAlgorithmTraits_html"><div class="ttname"><a href="conceptpotassium_1_1SecretKeyAlgorithmTraits.html">potassium::SecretKeyAlgorithmTraits</a></div><div class="ttdef"><b>Definition</b> crypto.cpp:83</div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Algorithm tag whose <a class="el" href="structpotassium_1_1algorithm__traits.html" title="potassium::algorithm_traits">potassium::algorithm_traits</a> satisfy either authenticated-encryption trait contract. </p>
 </div></div><!-- contents -->

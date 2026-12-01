@@ -6,6 +6,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 import potassium.box;
+import potassium.core;
 import potassium.tests.nacl_vector;
 import std;
 
@@ -185,7 +186,6 @@ TEMPLATE_TEST_CASE("Box matches fixed vectors with the NaCl keypairs", "[box][ve
 {
     using A = TestType;
     using namespace test_vectors::nacl;
-    using test_vectors::hex_bytes;
 
     // XChaCha20 fixture derived using X25519, HChaCha20 with a zero input, and XChaCha20 SecretBox.
     constexpr auto xchacha_key = hex_bytes("8e47ca376bdc7e59d2ced8107ceb2c27f4a80e8575f996baffb1a869ffcd5179");

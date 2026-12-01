@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,12 +119,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('structpotassiu
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::key_traits&lt; box::keypair&lt; A &gt; &gt; Struct Template Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8box.html">potassium.box</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::key_traits&lt; box::keypair&lt; A &gt; &gt; Struct Template Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__box.html">Box</a> &raquo; <a class="el" href="group__potassium__box__keypairs.html">Key-pair generation</a> &#124; module <a class="el" href="module__potassium_8box.html">potassium.box</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Select the native Box generator for algorithms with a keypair backend.  
- <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
@@ -132,7 +130,7 @@ Classes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;class A&gt;<br />
-requires requires(<a class="el" href="classpotassium_1_1public__key.html">public_key</a>&lt;A&gt;&amp; pub, std::span&lt;std::byte, <a class="el" href="structpotassium_1_1algorithm__traits.html">algorithm_traits</a>&lt;A&gt;::secret_key_size&gt; secret) { <a class="el" href="namespacepotassium_1_1box.html#acb1e246e816bda28b9c4a6cc152a93af">box::generate_keypair_into</a>(pub, secret); }<br />
+requires requires(<a class="el" href="classpotassium_1_1public__key.html">public_key</a>&lt;A&gt;&amp; pub, std::span&lt;std::byte, <a class="el" href="structpotassium_1_1algorithm__traits.html">algorithm_traits</a>&lt;A&gt;::secret_key_size&gt; secret) { <a class="el" href="group__potassium__box__keypairs.html#gacb1e246e816bda28b9c4a6cc152a93af">box::generate_keypair_into</a>(pub, secret); }<br />
 struct potassium::key_traits&lt; box::keypair&lt; A &gt; &gt;</div><p>Select the native Box generator for algorithms with a keypair backend. </p>
 </div><hr/>The documentation for this struct was generated from the following file:<ul>
 <li>src/box/<b>box.cpp</b></li>

@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,7 +119,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('conceptpotassi
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::auth::hmac_algorithm Concept Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8hash.html">potassium.hash</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::auth::hmac_algorithm Concept Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__auth.html">HMAC authentication</a> &#124; module <a class="el" href="module__potassium_8hash.html">potassium.hash</a></div></div></div>
 </div><!--header-->
 <div class="contents">
 
@@ -127,7 +128,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('conceptpotassi
 <h2 id="header-conceptdef" class="groupheader">Concept definition</h2>
 <div class="fragment"><div class="line"><span class="keyword">template</span>&lt;<span class="keyword">class</span> A&gt;</div>
 <div class="line"><span class="keyword">concept </span><a class="code hl_concept" href="conceptpotassium_1_1auth_1_1hmac__algorithm.html">hmac_algorithm</a> = std::same_as&lt;A, hmac_sha256&gt; || std::same_as&lt;A, hmac_sha512&gt; || std::same_as&lt;A, hmac_sha512256&gt;</div>
-<div class="ttc" id="aconceptpotassium_1_1auth_1_1hmac__algorithm_html"><div class="ttname"><a href="conceptpotassium_1_1auth_1_1hmac__algorithm.html">potassium::auth::hmac_algorithm</a></div><div class="ttdoc">An HMAC algorithm supported by this module.</div><div class="ttdef"><b>Definition</b> hmac.cpp:28</div></div>
+<div class="ttc" id="aconceptpotassium_1_1auth_1_1hmac__algorithm_html"><div class="ttname"><a href="conceptpotassium_1_1auth_1_1hmac__algorithm.html">potassium::auth::hmac_algorithm</a></div><div class="ttdoc">An HMAC algorithm supported by this module.</div><div class="ttdef"><b>Definition</b> hmac.cpp:33</div></div>
 </div><!-- fragment --><a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>An HMAC algorithm supported by this module. </p>
 </div></div><!-- contents -->

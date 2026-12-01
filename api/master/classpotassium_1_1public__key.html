@@ -24,6 +24,7 @@ const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark'
 mermaid.initialize({ startOnLoad: true, theme: theme });
 </script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="reference.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -118,12 +119,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classpotassium
 </div>
 
 <div class="header">
-  <div class="headertitle"><div class="title">potassium::public_key&lt; A &gt; Class Template Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups">module <a class="el" href="module__potassium_8core.html">potassium.core</a></div></div></div>
+  <div class="headertitle"><div class="title">potassium::public_key&lt; A &gt; Class Template Reference<span class="mlabels"><span class="mlabel export">export</span></span><div class="ingroups"><a class="el" href="group__potassium__core.html">Core facilities</a> &raquo; <a class="el" href="group__potassium__encryption__types.html">Encryption types</a> &#124; module <a class="el" href="module__potassium_8core.html">potassium.core</a></div></div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Copyable public key. Default initialization yields zero bytes.  
- <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -153,34 +151,6 @@ std::array&lt; std::byte, <a class="el" href="structpotassium_1_1algorithm__trai
 requires detail::HasPublicKeySize&lt;<a class="el" href="structpotassium_1_1algorithm__traits.html">algorithm_traits</a>&lt;A&gt;&gt;<br />
 class potassium::public_key&lt; A &gt;</div><p>Copyable public key. Default initialization yields zero bytes. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a211fb04220a4f3544029518b35820c45" name="a211fb04220a4f3544029518b35820c45"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a211fb04220a4f3544029518b35820c45">&#9670;&#160;</a></span>operator public_key_ref&lt; A &gt;()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;class A&gt; </div>
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="classpotassium_1_1public__key.html">potassium::public_key</a>&lt; A &gt;::operator <a class="el" href="classpotassium_1_1public__key__ref.html">public_key_ref</a>&lt; A &gt; </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const &amp;</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<dl class="section return"><dt>Returns</dt><dd>A read-only view valid for the lifetime of this public key. </dd></dl>
-
-</div>
-</div>
 <a id="a14b3c4f8f8e73665017c6cb4159088f7" name="a14b3c4f8f8e73665017c6cb4159088f7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a14b3c4f8f8e73665017c6cb4159088f7">&#9670;&#160;</a></span>ref()</h2>
 
@@ -206,6 +176,34 @@ template&lt;class A&gt; </div>
 </table>
 </div><div class="memdoc">
 <dl class="section pre"><dt>Precondition</dt><dd>The owner remains alive while the view is in use. </dd></dl>
+
+</div>
+</div>
+<a id="a211fb04220a4f3544029518b35820c45" name="a211fb04220a4f3544029518b35820c45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a211fb04220a4f3544029518b35820c45">&#9670;&#160;</a></span>operator public_key_ref&lt; A &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class A&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classpotassium_1_1public__key.html">potassium::public_key</a>&lt; A &gt;::operator <a class="el" href="classpotassium_1_1public__key__ref.html">public_key_ref</a>&lt; A &gt; </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const &amp;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Returns</dt><dd>A read-only view valid for the lifetime of this public key. </dd></dl>
 
 </div>
 </div>

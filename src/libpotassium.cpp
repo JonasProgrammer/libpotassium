@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 libpotassium team
 // SPDX-License-Identifier: BSL-1.0
 
-/// @mainpage libpotassium API reference
+/// @mainpage <a href="https://jonasprogrammer.github.io/libpotassium/">libpotassium</a> API reference
 ///
 /// Import @c potassium for the main library or use a narrower module shown on each topic page.
 /// Call @ref potassium::init() successfully before using the library.

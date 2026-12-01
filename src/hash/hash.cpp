@@ -669,12 +669,13 @@ protected:
     {
     }
 
-    /// Release the previous state and transfer ownership.
+    /// Wipe and release the previous state, then transfer ownership.
     stream_state& operator=(stream_state&& other) noexcept
         requires std::is_nothrow_move_assignable_v<Storage>
     {
         if (this != &other)
         {
+            if (storage_.has_value()) erase(storage_.get());
             storage_ = std::move(other.storage_);
 #ifdef POTASSIUM_HASH_ASSERTS
             active_ = std::exchange(other.active_, false);

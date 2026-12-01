@@ -252,6 +252,21 @@ public:
 
 using observed_storage = observed_inplace<State>;
 
+struct observed_guarded : h::guarded_hash_state<State>
+{
+    static inline bool erased_before_assignment;
+
+    observed_guarded() = default;
+    observed_guarded(observed_guarded&&) noexcept = default;
+
+    observed_guarded& operator=(observed_guarded&& other) noexcept
+    {
+        erased_before_assignment = has_value() && potassium::is_zero(std::as_bytes(std::span{&get(), 1}));
+        h::guarded_hash_state<State>::operator=(std::move(other));
+        return *this;
+    }
+};
+
 template <class T>
 struct failing_guarded_storage : h::guarded_hash_state<T>
 {
@@ -398,13 +413,15 @@ TEST_CASE("A token restarts a moved-from keyed stream independently of its new o
 TEST_CASE("Moving a keyed hash stream preserves its computation", "[hash]")
 {
     key secret;
-    auto stream = h::make_keyed_hasher<default_hash>(secret);
+    auto stream = h::make_keyed_hasher<default_hash, observed_guarded>(secret);
     stream.update(secret.ref().bytes());
 
     auto moved = std::move(stream);
-    keyed_stream destination(secret);
-    destination.update({});
+    h::keyed_hasher<default_hash, observed_guarded> destination(secret);
+    destination.update(std::as_bytes(std::span{"abandoned input"sv}));
+    observed_guarded::erased_before_assignment = false;
     destination = std::move(moved);
+    CHECK(observed_guarded::erased_before_assignment);
     stream = std::move(destination);
 
     CHECK(std::move(stream).finalize() == h::hash<default_hash>(secret, secret.ref().bytes()));

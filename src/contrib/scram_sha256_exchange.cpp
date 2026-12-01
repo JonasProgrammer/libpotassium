@@ -1,9 +1,6 @@
 // SPDX-FileCopyrightText: 2026 libpotassium team
 // SPDX-License-Identifier: BSL-1.0
 
-module;
-#include <sodium.h>
-
 module potassium.contrib;
 
 import potassium.internal;
@@ -16,8 +13,7 @@ namespace
 constexpr std::string_view client_header = "n,,";
 constexpr std::string_view unbound_header = "y,,";
 constexpr auto gs2_plus_overhead = std::string_view{"p=,,"}.size();
-constexpr auto base64_variant = sodium_base64_VARIANT_ORIGINAL;
-constexpr auto client_final_overhead = std::string_view{"c=,r=,p="}.size() + sodium_base64_ENCODED_LEN(key_size, base64_variant) - 1;
+constexpr auto client_final_overhead = std::string_view{"c=,r=,p="}.size() + base64_encoded_size(key_size) - 1;
 
 bool valid_message(std::string_view message) noexcept
 {
@@ -122,10 +118,8 @@ std::optional<std::string> unescape_username(std::string_view username)
 void append_base64(std::string& result, std::span<std::byte const> bytes)
 {
     constexpr auto max_size = std::max(max_salt_size, max_channel_binding_size);
-    std::array<char, sodium_base64_ENCODED_LEN(max_size, base64_variant)> encoded;
-    auto size = sodium_base64_encoded_len(bytes.size(), base64_variant);
-    sodium_bin2base64(encoded.data(), size, internal::sodium_bytes(bytes.data()), bytes.size(), base64_variant);
-    result.append(encoded.data(), size - 1);
+    std::array<char, base64_encoded_size(max_size)> encoded;
+    result.append(bin2base64(bytes, encoded));
 }
 
 void encode_binding(std::string& out, std::string_view header, std::span<std::byte const> data)
@@ -140,13 +134,11 @@ void encode_binding(std::string& out, std::string_view header, std::span<std::by
 template <std::size_t N>
 std::optional<std::size_t> decode_base64(std::string_view encoded, std::array<std::byte, N>& decoded) noexcept
 {
-    std::array<char, sodium_base64_ENCODED_LEN(N, base64_variant)> canonical;
+    std::array<char, base64_encoded_size(N)> canonical;
     if (encoded.empty() || encoded.size() >= canonical.size()) return {};
-    std::size_t size = 0;
-    if (sodium_base642bin(internal::sodium_bytes(decoded.data()), decoded.size(), encoded.data(), encoded.size(), nullptr, &size, nullptr, base64_variant) != 0) return {};
-    sodium_bin2base64(canonical.data(), canonical.size(), internal::sodium_bytes(decoded.data()), size, base64_variant);
-    if (encoded != canonical.data()) return {};
-    return size;
+    auto bytes = base642bin(encoded, decoded, std::nothrow);
+    if (!bytes || encoded != bin2base64(*bytes, canonical)) return {};
+    return bytes->size();
 }
 
 void append_nonce(std::string& nonce)
@@ -299,7 +291,7 @@ std::expected<void, errc> client_exchange::finish_impl(std::string_view message)
     auto encoded = take_attribute(message, 'v');
     if (!encoded || !valid_extensions(message)) return fail();
     server_signature signature;
-    if (decode_base64(*encoded, signature.storage) != key_size || sodium_memcmp(expected_signature_.bytes().data(), signature.storage.data(), key_size) != 0) return fail();
+    if (decode_base64(*encoded, signature.storage) != key_size || !constant_time_equal(expected_signature_.bytes(), signature.storage)) return fail();
     close();
     return {};
 }

@@ -28,8 +28,10 @@ target_sources(potassium PUBLIC
         src/box/box.cpp
         src/contrib/contrib.cpp
         src/contrib/scram_sha256.cpp
+        src/core/base64.cpp
         src/core/core_iface.cpp
         src/core/crypto.cpp
+        src/core/helpers.cpp
         src/core/hex.cpp
         src/core/memory.cpp
         src/dh/dh.cpp
@@ -51,6 +53,7 @@ target_sources(potassium PUBLIC
         src/contrib/scram_sha256_exchange.cpp
         src/contrib/scram_sha256_impl.cpp
         src/core/crypto_impl.cpp
+        src/core/helpers_impl.cpp
         src/core/memory_impl.cpp
         src/dh/dh_impl.cpp
         src/hash/hash_impl.cpp

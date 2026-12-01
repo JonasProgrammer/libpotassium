@@ -38,6 +38,21 @@ void* raw_allocator::allocate_raw(size_type count, size_type element_size, std::
     return sodium_allocarray(count, element_size);
 }
 
+bool raw_allocator::protect(void* ptr, memory_protection protection) noexcept
+{
+    assert(ptr);
+    switch (protection)
+    {
+    case memory_protection::no_access:
+        return sodium_mprotect_noaccess(ptr) == 0;
+    case memory_protection::read_only:
+        return sodium_mprotect_readonly(ptr) == 0;
+    case memory_protection::read_write:
+        return sodium_mprotect_readwrite(ptr) == 0;
+    }
+    return false;
+}
+
 void raw_allocator::deallocate(void* ptr, size_type) noexcept
 {
     sodium_free(ptr);

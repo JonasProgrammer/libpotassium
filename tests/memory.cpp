@@ -251,3 +251,26 @@ TEST_CASE("Moving a memory lock guard keeps the buffer intact until release", "[
     }
     CHECK(std::ranges::all_of(buffer, [](std::byte value) { return value == std::byte{}; }));
 }
+
+TEST_CASE("Guarded allocations can change page protection", "[memory]")
+{
+    using potassium::memory_protection;
+    using potassium::raw_allocator;
+    auto const release = [](std::byte* ptr)
+    {
+        raw_allocator::deallocate(ptr, 1);
+    };
+    std::unique_ptr<std::byte, decltype(release)> storage{std::start_lifetime_as<std::byte>(raw_allocator::allocate_raw(1))};
+    *storage = std::byte{0x42};
+
+    if (!raw_allocator::protect(storage.get(), memory_protection::read_only)) SKIP("Guarded page protection is unavailable");
+    CHECK(*storage == std::byte{0x42});
+    REQUIRE(raw_allocator::protect(storage.get(), memory_protection::no_access));
+    REQUIRE(raw_allocator::protect(storage.get(), memory_protection::read_write));
+    CHECK(*storage == std::byte{0x42});
+    *storage = std::byte{0x43};
+    CHECK(*storage == std::byte{0x43});
+
+    REQUIRE(raw_allocator::protect(storage.get(), memory_protection::no_access));
+    // Deallocation must be able to wipe the allocation even when it is inaccessible.
+}

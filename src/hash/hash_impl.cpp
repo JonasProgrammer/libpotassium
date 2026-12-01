@@ -23,7 +23,7 @@ void check_status(int status) noexcept
 
 bool equal(std::span<std::byte const> left, std::span<std::byte const> right) noexcept
 {
-    return sodium_memcmp(left.data(), right.data(), left.size()) == 0;
+    return constant_time_equal(left, right);
 }
 
 void blake2b_ops::init(state_type& state, std::size_t size, std::span<std::byte const> key) noexcept

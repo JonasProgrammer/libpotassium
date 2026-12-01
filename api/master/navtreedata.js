@@ -25,7 +25,7 @@
 var NAVTREE =
 [
   [ "libpotassium", "index.html", [
-    [ "libpotassium API reference", "index.html", "index" ],
+    [ "<a href=\"https://jonasprogrammer.github.io/libpotassium/\">libpotassium</a> API reference", "index.html", "index" ],
     [ "Deprecated List", "deprecated.html", null ],
     [ "Topics", "topics.html", "topics" ],
     [ "Modules", "modules.html", [

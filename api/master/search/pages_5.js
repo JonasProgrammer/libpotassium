@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['reference_0',['libpotassium API reference',['../index.html',1,'']]]
+  ['reference_0',['&lt;a href=&quot;https://jonasprogrammer.github.io/libpotassium/&quot;&gt;libpotassium&lt;/a&gt; API reference',['../index.html',1,'']]]
 ];

@@ -43,7 +43,7 @@ var searchData=
   ['and_20state_40',['Handshake messages and state',['../group__potassium__noise__handshake.html',1,'']]],
   ['and_20traits_41',['Hash state and traits',['../group__potassium__hash__storage.html',1,'']]],
   ['anonymous_20sealed_20boxes_42',['Anonymous sealed boxes',['../group__potassium__box__xsalsa__anonymous.html',1,'Anonymous sealed boxes'],['../group__potassium__box__xchacha__anonymous.html',1,'Anonymous sealed boxes']]],
-  ['api_20reference_43',['libpotassium API reference',['../index.html',1,'']]],
+  ['api_20reference_43',['&lt;a href=&quot;https://jonasprogrammer.github.io/libpotassium/&quot;&gt;libpotassium&lt;/a&gt; API reference',['../index.html',1,'']]],
   ['assign_5ftoken_44',['assign_token',['../classpotassium_1_1hash_1_1inplace__hash__state.html#aa377e11938eff7e34368a2926a6c01c3',1,'potassium::hash::inplace_hash_state::assign_token()'],['../classpotassium_1_1hash_1_1guarded__hash__state.html#aeda5195cf6928bcdeca8701d7184d952',1,'potassium::hash::guarded_hash_state::assign_token()']]],
   ['auth_5fmessage_45',['auth_message',['../classpotassium_1_1contrib_1_1scram__sha256_1_1auth__message.html',1,'potassium::contrib::scram_sha256::auth_message'],['../classpotassium_1_1contrib_1_1scram__sha256_1_1auth__message.html#a65ed46cdacbb7d156e5960ac0d27bf46',1,'potassium::contrib::scram_sha256::auth_message::auth_message()']]],
   ['auth_5ftraits_46',['auth_traits',['../structpotassium_1_1auth_1_1auth__traits.html',1,'potassium::auth']]],

@@ -4,6 +4,9 @@
 
 libpotassium is an opinionated C++ wrapper for [libsodium](https://libsodium.org).
 
+Reference docs:
+- [master](https://jonasprogrammer.github.io/libpotassium/api/master/index.html)
+
 ## Mapping libsodium APIs
 
 For a supported libsodium family named `crypto_x_*`, import `potassium.x` and use the `potassium::x` namespace.

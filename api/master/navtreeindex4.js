@@ -1,5 +1,6 @@
 var NAVTREEINDEX4 =
 {
+"namespacemembers_func_e.html":[4,1,1,4],
 "namespacemembers_func_g.html":[4,1,1,5],
 "namespacemembers_func_h.html":[4,1,1,6],
 "namespacemembers_func_i.html":[4,1,1,7],
@@ -248,6 +249,5 @@ var NAVTREEINDEX4 =
 "structpotassium_1_1hash_1_1keyed__hash__traits_3_01A_01_4.html#a4cb24094a9d869c448715c49f9af685a":[2,6,2,6,1],
 "structpotassium_1_1hash_1_1keyed__hash__traits_3_01A_01_4.html#a6c7973eab7e0c0bf257e46617b7dd76e":[2,6,2,6,2],
 "structpotassium_1_1hash_1_1keyed__hash__traits_3_01blake2b_3_01N_01_4_01_4.html":[2,6,2,7],
-"structpotassium_1_1hash_1_1keyed__hash__traits_3_01blake2b_3_01N_01_4_01_4.html#a4096e3b7d832feb77f9adbae0332c243":[2,6,2,7,1],
-"structpotassium_1_1hash_1_1keyed__hash__traits_3_01blake2b_3_01N_01_4_01_4.html#a7071eb1e9ac17fb87231c0761851a449":[2,6,2,7,2]
+"structpotassium_1_1hash_1_1keyed__hash__traits_3_01blake2b_3_01N_01_4_01_4.html#a4096e3b7d832feb77f9adbae0332c243":[2,6,2,7,1]
 };

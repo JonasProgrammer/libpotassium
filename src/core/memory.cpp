@@ -14,7 +14,7 @@ namespace potassium
 
 namespace detail
 {
-inline constexpr std::size_t safe_alignment = 1024;
+inline constexpr std::size_t resource_alignment_limit = 1024;
 }
 
 /// @ingroup potassium_memory
@@ -30,7 +30,7 @@ export enum class memory_protection {
 
 /// @ingroup potassium_memory
 /// @brief Guarded heap storage for sensitive data.
-/// Libsodium attempts to lock pages and wipes the storage on release.
+/// With its page-backed allocator, libsodium attempts to lock pages and wipes the storage on release.
 /// Each allocation has page-level overhead.
 /// For page-backed allocations, a byte count divisible by the required alignment
 /// gives an aligned address when the alignment also divides the page size.
@@ -74,7 +74,7 @@ export struct raw_allocator
     /// @return True on success, or false if protection could not be changed.
     [[nodiscard]] static bool protect(void* ptr, memory_protection protection) noexcept;
 
-    /// @brief Wipes and releases storage.
+    /// @brief Releases storage, wiping it when using libsodium's page-backed allocator.
     /// @param ptr Pointer to release, or null.
     /// @param count Unused.
     /// @pre A non-null @p ptr points to a live allocation from @c allocate_raw.
@@ -111,19 +111,16 @@ struct allocator : raw_allocator
         else
             raw = allocate_raw(count, object_size);
 
-        if constexpr (alignof(T) > detail::safe_alignment)
+        if (reinterpret_cast<std::uintptr_t>(raw) % alignof(T) != 0) [[unlikely]]
         {
-            if (reinterpret_cast<std::uintptr_t>(raw) % alignof(T) != 0) [[unlikely]]
-            {
-                raw_allocator::deallocate(raw, count);
-                throw std::bad_alloc{};
-            }
+            raw_allocator::deallocate(raw, count);
+            throw std::bad_alloc{};
         }
 
         return std::start_lifetime_as_array<T>(raw, count);
     }
 
-    /// @brief Wipes and releases storage.
+    /// @brief Releases storage, wiping it when using libsodium's page-backed allocator.
     /// @param ptr Pointer returned by @c allocate.
     /// @param count Element count passed to @c allocate.
     /// @pre The allocation is live and any constructed elements have been destroyed.
@@ -200,8 +197,7 @@ public:
 /// @ingroup potassium_memory
 /// @brief Guarded heap resource for PMR containers and other byte allocations.
 /// Allocation sizes are rounded up to the requested alignment.
-/// Supports alignments up to 1024 bytes.
-/// Throws std::bad_alloc if the requested alignment exceeds this limit.
+/// Throws std::bad_alloc if the requested alignment exceeds 1024 bytes or the underlying allocation cannot satisfy it.
 /// Each allocation has page-level overhead.
 export class memory_resource final : public std::pmr::memory_resource
 {

@@ -51,6 +51,7 @@ var module__potassium_8hash =
     [ "potassium::hash::hash_into", "module__potassium_8hash.html#ga6ee9bc7f614552c3465b04c34c7c7052", null ],
     [ "potassium::hash::hash", "module__potassium_8hash.html#gac776799383a559bf9b110371f5e964df", null ],
     [ "potassium::hash::make_hasher", "module__potassium_8hash.html#ga1587414ecdfece525b8d7c10ccf76e4d", null ],
+    [ "potassium::hash::make_hasher", "module__potassium_8hash.html#ga5af5469af319bc350f72efa067875fae", null ],
     [ "potassium::hash::make_keyed_hasher", "module__potassium_8hash.html#ga78707a1f49964aded7d588d20c6d8c5d", null ],
     [ "potassium::hash::make_keyed_hasher", "module__potassium_8hash.html#ga72aa413a96f559792690bfb7c024a41b", null ]
 ];

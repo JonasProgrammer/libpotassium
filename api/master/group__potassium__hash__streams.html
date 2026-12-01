@@ -135,6 +135,8 @@ Classes</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:ga1587414ecdfece525b8d7c10ccf76e4d" id="r_ga1587414ecdfece525b8d7c10ccf76e4d"><td class="memTemplParams" colspan="2">template&lt;hash_algorithm A, class Storage = typename hash_traits&lt;A&gt;::default_storage&gt; </td></tr>
 <tr class="memitem:ga1587414ecdfece525b8d7c10ccf76e4d template"><td class="memItemLeft">std::expected&lt; <a class="el" href="classpotassium_1_1hash_1_1hasher.html">hasher</a>&lt; A, Storage &gt;, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga1587414ecdfece525b8d7c10ccf76e4d">potassium::hash::make_hasher</a> (std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:ga5af5469af319bc350f72efa067875fae" id="r_ga5af5469af319bc350f72efa067875fae"><td class="memTemplParams" colspan="2">template&lt;hash_algorithm A, class Storage = typename hash_traits&lt;A&gt;::default_storage&gt; </td></tr>
+<tr class="memitem:ga5af5469af319bc350f72efa067875fae template"><td class="memItemLeft"><a class="el" href="classpotassium_1_1hash_1_1hasher.html">hasher</a>&lt; A, Storage &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga5af5469af319bc350f72efa067875fae">potassium::hash::make_hasher</a> () noexcept(std::is_nothrow_default_constructible_v&lt; Storage &gt;)</td></tr>
 <tr class="memitem:ga78707a1f49964aded7d588d20c6d8c5d" id="r_ga78707a1f49964aded7d588d20c6d8c5d"><td class="memTemplParams" colspan="2">template&lt;keyed_hash_algorithm A, class Storage = typename keyed_hash_traits&lt;A&gt;::default_storage, detail::stream_key&lt; A &gt; K&gt; </td></tr>
 <tr class="memitem:ga78707a1f49964aded7d588d20c6d8c5d template"><td class="memItemLeft">std::expected&lt; <a class="el" href="classpotassium_1_1hash_1_1keyed__hasher.html">keyed_hasher</a>&lt; A, Storage &gt;, <a class="el" href="group__potassium__core.html#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga78707a1f49964aded7d588d20c6d8c5d">potassium::hash::make_keyed_hasher</a> (K &amp;&amp;key, std::nothrow_t) noexcept</td></tr>
 <tr class="memitem:ga72aa413a96f559792690bfb7c024a41b" id="r_ga72aa413a96f559792690bfb7c024a41b"><td class="memTemplParams" colspan="2">template&lt;keyed_hash_algorithm A, class Storage = typename keyed_hash_traits&lt;A&gt;::default_storage, detail::stream_key&lt; A &gt; K&gt; </td></tr>
@@ -145,7 +147,7 @@ Functions</h2></td></tr>
 <p>Feed message chunks to the stream's <code>update</code> member, then call <span class="tt">std::move(stream).finalize()</span>. To reuse storage, obtain both the result and token with <span class="tt">auto [result, token] = std::move(stream).finalize_for_reuse();</span> and pass the token to the corresponding <code>reset</code> overload with <span class="tt">std::move(token)</span>. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="ga1587414ecdfece525b8d7c10ccf76e4d" name="ga1587414ecdfece525b8d7c10ccf76e4d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ga1587414ecdfece525b8d7c10ccf76e4d">&#9670;&#160;</a></span>make_hasher()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1587414ecdfece525b8d7c10ccf76e4d">&#9670;&#160;</a></span>make_hasher() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -171,6 +173,40 @@ template&lt;hash_algorithm A, class Storage = typename hash_traits&lt;A&gt;::def
 <p>Construct an unkeyed stream in place, including with custom allocating storage.</p>
 <dl class="section pre"><dt>Precondition</dt><dd>Custom storage constructors report failure through std::bad_alloc. </dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>An initialized stream or <a class="el" href="group__potassium__core.html#gga66ae76a466284a0c8cb92accee64d069ab4c08943c8c4b605e233af8e495d8b42" title="The requested output storage could not be allocated.">errc::allocation_failed</a>. </dd></dl>
+
+</div>
+</div>
+<a id="ga5af5469af319bc350f72efa067875fae" name="ga5af5469af319bc350f72efa067875fae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5af5469af319bc350f72efa067875fae">&#9670;&#160;</a></span>make_hasher() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;hash_algorithm A, class Storage = typename hash_traits&lt;A&gt;::default_storage&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classpotassium_1_1hash_1_1hasher.html">hasher</a>&lt; A, Storage &gt; potassium::hash::make_hasher </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Construct an unkeyed stream or throw on allocation failure.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::bad_alloc</td><td>If storage allocation fails. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

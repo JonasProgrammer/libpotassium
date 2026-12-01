@@ -1,5 +1,6 @@
 var NAVTREEINDEX5 =
 {
+"structpotassium_1_1hash_1_1keyed__hash__traits_3_01blake2b_3_01N_01_4_01_4.html#a7071eb1e9ac17fb87231c0761851a449":[2,6,2,7,2],
 "structpotassium_1_1hash_1_1keyed__hash__traits_3_01blake2b_3_01N_01_4_01_4.html#a7830de081954d078d1d1d66fb8fd75dc":[2,6,2,7,0],
 "structpotassium_1_1hash_1_1sha256.html":[2,6,5],
 "structpotassium_1_1hash_1_1sha3__256.html":[2,6,7],

@@ -196,8 +196,9 @@ var NAVTREEINDEX2 =
 "group__potassium__hash__storage.html":[2,6,2],
 "group__potassium__hash__streams.html":[2,6,1],
 "group__potassium__hash__streams.html#ga1587414ecdfece525b8d7c10ccf76e4d":[2,6,1,2],
-"group__potassium__hash__streams.html#ga72aa413a96f559792690bfb7c024a41b":[2,6,1,4],
-"group__potassium__hash__streams.html#ga78707a1f49964aded7d588d20c6d8c5d":[2,6,1,3],
+"group__potassium__hash__streams.html#ga5af5469af319bc350f72efa067875fae":[2,6,1,3],
+"group__potassium__hash__streams.html#ga72aa413a96f559792690bfb7c024a41b":[2,6,1,5],
+"group__potassium__hash__streams.html#ga78707a1f49964aded7d588d20c6d8c5d":[2,6,1,4],
 "group__potassium__kdf.html":[2,7],
 "group__potassium__kdf.html#ga0feee03596b837d234136a48df60ff3d":[2,7,8],
 "group__potassium__kdf.html#ga127f91485926bbb03f4302828f764cd4":[2,7,13],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "group__potassium__noise__handshake.html#ga3012b3700ce40ea1894c20643ee2341d":[2,3,1,3,16],
 "group__potassium__noise__handshake.html#ga57e29d3aeb4d622d2d91e1f0f91431d9":[2,3,1,3,14],
 "group__potassium__noise__handshake.html#ga5d65bf668b0eff98eedf32821b048fb5":[2,3,1,3,19],
-"group__potassium__noise__handshake.html#ga760c7e58a0812a7f14ea745896d32d89":[2,3,1,3,7],
-"group__potassium__noise__handshake.html#ga892accf27dcfb65034a3d0fc79172fc5":[2,3,1,3,6]
+"group__potassium__noise__handshake.html#ga760c7e58a0812a7f14ea745896d32d89":[2,3,1,3,7]
 };

@@ -131,7 +131,7 @@ Inheritance diagram for potassium::allocator&lt; T &gt;:</div>
  <div class="center">
   <img src="structpotassium_1_1allocator.png" usemap="#potassium_3A_3Aallocator_3C_20T_20_3E_map" alt=""/>
   <map id="potassium_3A_3Aallocator_3C_20T_20_3E_map" name="potassium_3A_3Aallocator_3C_20T_20_3E_map">
-<area href="structpotassium_1_1raw__allocator.html" title="Guarded heap storage for sensitive data. Libsodium attempts to lock pages and wipes the storage on re..." alt="potassium::raw_allocator" shape="rect" coords="0,0,153,24"/>
+<area href="structpotassium_1_1raw__allocator.html" title="Guarded heap storage for sensitive data. With its page-backed allocator, libsodium attempts to lock p..." alt="potassium::raw_allocator" shape="rect" coords="0,0,153,24"/>
   </map>
 </div></div>
 <table class="memberdecls">
@@ -165,7 +165,7 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a68ecfda1ddbd1db2c1ca4da5f8cf43a3" id="r_a68ecfda1ddbd1db2c1ca4da5f8cf43a3"><td class="memItemLeft">static T *&#160;</td><td class="memItemRight"><a class="el" href="#a68ecfda1ddbd1db2c1ca4da5f8cf43a3">allocate</a> (<a class="el" href="structpotassium_1_1raw__allocator.html#ab543006d7eef45432a7509e30167f014">size_type</a> count)</td></tr>
 <tr class="memdesc:a68ecfda1ddbd1db2c1ca4da5f8cf43a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates storage for elements without constructing them.  <br /></td></tr>
 <tr class="memitem:afe3e3d0807f7b69aaef5cea0c883db11" id="r_afe3e3d0807f7b69aaef5cea0c883db11"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#afe3e3d0807f7b69aaef5cea0c883db11">deallocate</a> (T *ptr, <a class="el" href="structpotassium_1_1raw__allocator.html#ab543006d7eef45432a7509e30167f014">size_type</a> count) noexcept</td></tr>
-<tr class="memdesc:afe3e3d0807f7b69aaef5cea0c883db11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wipes and releases storage.  <br /></td></tr>
+<tr class="memdesc:afe3e3d0807f7b69aaef5cea0c883db11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases storage, wiping it when using libsodium's page-backed allocator.  <br /></td></tr>
 <tr class="inherit_header pub_static_methods_structpotassium_1_1raw__allocator"><td colspan="2">Static Public Member Functions inherited from <a class="el" href="structpotassium_1_1raw__allocator.html">potassium::raw_allocator</a></td></tr>
 <tr class="memitem:ae4f72bbf6f2582e3011d28ef427ac75d pub_static_methods_structpotassium_1_1raw__allocator" id="r_ae4f72bbf6f2582e3011d28ef427ac75d"><td class="memItemLeft">static void *&#160;</td><td class="memItemRight"><a class="el" href="structpotassium_1_1raw__allocator.html#ae4f72bbf6f2582e3011d28ef427ac75d">allocate_raw</a> (<a class="el" href="structpotassium_1_1raw__allocator.html#ab543006d7eef45432a7509e30167f014">size_type</a> bytes)</td></tr>
 <tr class="memdesc:ae4f72bbf6f2582e3011d28ef427ac75d pub_static_methods_structpotassium_1_1raw__allocator"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates raw storage.  <br /></td></tr>
@@ -177,7 +177,7 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memdesc:a52bfe4e2cb97beca5df55537447ea318 pub_static_methods_structpotassium_1_1raw__allocator"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocates array storage, returning nullptr on overflow or failure.  <br /></td></tr>
 <tr class="memitem:a96b755a855e27a86026fa20a9473b28b pub_static_methods_structpotassium_1_1raw__allocator" id="r_a96b755a855e27a86026fa20a9473b28b"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="structpotassium_1_1raw__allocator.html#a96b755a855e27a86026fa20a9473b28b">protect</a> (void *ptr, <a class="el" href="group__potassium__memory.html#gabc3b15d4bcb55d9bb147cf4814e862f4">memory_protection</a> protection) noexcept</td></tr>
 <tr class="memitem:aae35f360c0a86a93059733d71b63bda9 pub_static_methods_structpotassium_1_1raw__allocator" id="r_aae35f360c0a86a93059733d71b63bda9"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="structpotassium_1_1raw__allocator.html#aae35f360c0a86a93059733d71b63bda9">deallocate</a> (void *ptr, <a class="el" href="structpotassium_1_1raw__allocator.html#ab543006d7eef45432a7509e30167f014">size_type</a> count) noexcept</td></tr>
-<tr class="memdesc:aae35f360c0a86a93059733d71b63bda9 pub_static_methods_structpotassium_1_1raw__allocator"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wipes and releases storage.  <br /></td></tr>
+<tr class="memdesc:aae35f360c0a86a93059733d71b63bda9 pub_static_methods_structpotassium_1_1raw__allocator"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases storage, wiping it when using libsodium's page-backed allocator.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
@@ -253,7 +253,7 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p>Wipes and releases storage. </p>
+<p>Releases storage, wiping it when using libsodium's page-backed allocator. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">ptr</td><td>Pointer returned by <code>allocate</code>. </td></tr>

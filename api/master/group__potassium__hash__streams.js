@@ -12,6 +12,7 @@ var group__potassium__hash__streams =
       [ "reset", "classpotassium_1_1hash_1_1keyed__hasher.html#a1ce48f907e4c229d746bdbbbb881da2b", null ]
     ] ],
     [ "potassium::hash::make_hasher", "group__potassium__hash__streams.html#ga1587414ecdfece525b8d7c10ccf76e4d", null ],
+    [ "potassium::hash::make_hasher", "group__potassium__hash__streams.html#ga5af5469af319bc350f72efa067875fae", null ],
     [ "potassium::hash::make_keyed_hasher", "group__potassium__hash__streams.html#ga78707a1f49964aded7d588d20c6d8c5d", null ],
     [ "potassium::hash::make_keyed_hasher", "group__potassium__hash__streams.html#ga72aa413a96f559792690bfb7c024a41b", null ]
 ];

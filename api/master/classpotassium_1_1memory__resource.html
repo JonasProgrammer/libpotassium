@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classpotassium
 </div><!--header-->
 <div class="contents">
 
-<p>Guarded heap resource for PMR containers and other byte allocations. Allocation sizes are rounded up to the requested alignment. Supports alignments up to 1024 bytes. Throws std::bad_alloc if the requested alignment exceeds this limit. Each allocation has page-level overhead.  
+<p>Guarded heap resource for PMR containers and other byte allocations. Allocation sizes are rounded up to the requested alignment. Throws std::bad_alloc if the requested alignment exceeds 1024 bytes or the underlying allocation cannot satisfy it. Each allocation has page-level overhead.  
  <a href="#details">More...</a></p>
 <div class="dynheader">
 Inheritance diagram for potassium::memory_resource:</div>
@@ -132,7 +132,7 @@ Inheritance diagram for potassium::memory_resource:</div>
   <img src="classpotassium_1_1memory__resource.png" alt=""/>
  </div></div>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Guarded heap resource for PMR containers and other byte allocations. Allocation sizes are rounded up to the requested alignment. Supports alignments up to 1024 bytes. Throws std::bad_alloc if the requested alignment exceeds this limit. Each allocation has page-level overhead. </p>
+<div class="textblock"><p>Guarded heap resource for PMR containers and other byte allocations. Allocation sizes are rounded up to the requested alignment. Throws std::bad_alloc if the requested alignment exceeds 1024 bytes or the underlying allocation cannot satisfy it. Each allocation has page-level overhead. </p>
 </div><hr/>The documentation for this class was generated from the following file:<ul>
 <li>src/core/<b>memory.cpp</b></li>
 </ul>

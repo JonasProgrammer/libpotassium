@@ -908,6 +908,22 @@ catch (std::bad_alloc const&)
     return std::unexpected(errc::allocation_failed);
 }
 
+/// Construct an unkeyed stream or throw on allocation failure.
+/// @ingroup potassium_hash_streams
+/// @throws std::bad_alloc If storage allocation fails.
+template <hash_algorithm A, class Storage = typename hash_traits<A>::default_storage>
+hasher<A, Storage> make_hasher() noexcept(std::is_nothrow_default_constructible_v<Storage>)
+{
+    if constexpr (std::move_constructible<hasher<A, Storage>>)
+    {
+        auto result = make_hasher<A, Storage>(std::nothrow);
+        if (!result) throw_error(result.error());
+        return std::move(*result);
+    }
+    else
+        return hasher<A, Storage>{};
+}
+
 /// Construct in the result's storage, translating allocation failure.
 /// @ingroup potassium_hash_streams
 /// @param key Key used to initialize the stream.

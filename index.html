@@ -22,7 +22,7 @@
 {"@context":"https://schema.org","@type":"WebSite","description":"WIP. Opinoinated libsodium wrapper in C++.","headline":"libpotassium","name":"libpotassium","url":"https://jonasprogrammer.github.io/libpotassium/"}</script>
 <!-- End Jekyll SEO tag -->
 
-    <link rel="stylesheet" href="/libpotassium/assets/css/style.css?v=ba07678d737ef160b437d821f2599784da19fce1">
+    <link rel="stylesheet" href="/libpotassium/assets/css/style.css?v=60ea4c1fba2fcfaf564ca5adeedb479c5069fdf3">
     <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
 
 <!-- Setup Google Analytics -->
@@ -130,6 +130,7 @@ See the <a href="/libpotassium/docs/CONTRIB.html">Contrib documentation</a> for 
 <h2 id="build-and-test">Build and test</h2>
 
 <p>Use CMake 4.5 or newer, Ninja 1.11 or newer, development files for libsodium 1.0.22 or newer, and a C++26 toolchain whose <code class="language-plaintext highlighter-rouge">std</code> module exports <code class="language-plaintext highlighter-rouge">std::indirect</code> and whose compiler supports deleted functions with reasons.
+Use a libsodium build with page-backed secure allocations when relying on automatic wiping of guarded heap storage on release.
 The test suite requires Catch2 v3, which is available in the full Nix development shell.
 To configure without the test suite, pass <code class="language-plaintext highlighter-rouge">-DBUILD_TESTING=OFF</code>.
 See <a href="/libpotassium/HACKING.html">HACKING.md</a> for the pinned Nix development shell, toolchain details, and CLion setup.</p>

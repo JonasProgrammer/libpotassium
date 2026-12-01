@@ -21,12 +21,11 @@ var searchData=
   ['hash_5ftraits_3c_20sha3_5f512_20_3e_18',['hash_traits&lt; sha3_512 &gt;',['../structpotassium_1_1hash_1_1hash__traits_3_01sha3__512_01_4.html',1,'potassium::hash']]],
   ['hash_5ftraits_3c_20sha512_20_3e_19',['hash_traits&lt; sha512 &gt;',['../structpotassium_1_1hash_1_1hash__traits_3_01sha512_01_4.html',1,'potassium::hash']]],
   ['hasher_20',['hasher',['../classpotassium_1_1hash_1_1hasher.html',1,'potassium::hash']]],
-  ['hex_5fliteral_21',['hex_literal',['../structpotassium_1_1detail_1_1hex__literal.html',1,'potassium::detail']]],
-  ['hkdf_5fsha256_22',['hkdf_sha256',['../structpotassium_1_1kdf_1_1hkdf__sha256.html',1,'']]],
-  ['hkdf_5fsha512_23',['hkdf_sha512',['../structpotassium_1_1kdf_1_1hkdf__sha512.html',1,'']]],
-  ['hkdf_5ftraits_24',['hkdf_traits',['../structpotassium_1_1kdf_1_1hkdf__traits.html',1,'potassium::kdf']]],
-  ['hmac_5fkey_5ftag_25',['hmac_key_tag',['../structpotassium_1_1auth_1_1hmac__key__tag.html',1,'potassium::auth']]],
-  ['hmac_5fsha256_26',['hmac_sha256',['../structpotassium_1_1auth_1_1hmac__sha256.html',1,'']]],
-  ['hmac_5fsha512_27',['hmac_sha512',['../structpotassium_1_1auth_1_1hmac__sha512.html',1,'']]],
-  ['hmac_5fsha512256_28',['hmac_sha512256',['../structpotassium_1_1auth_1_1hmac__sha512256.html',1,'']]]
+  ['hkdf_5fsha256_21',['hkdf_sha256',['../structpotassium_1_1kdf_1_1hkdf__sha256.html',1,'']]],
+  ['hkdf_5fsha512_22',['hkdf_sha512',['../structpotassium_1_1kdf_1_1hkdf__sha512.html',1,'']]],
+  ['hkdf_5ftraits_23',['hkdf_traits',['../structpotassium_1_1kdf_1_1hkdf__traits.html',1,'potassium::kdf']]],
+  ['hmac_5fkey_5ftag_24',['hmac_key_tag',['../structpotassium_1_1auth_1_1hmac__key__tag.html',1,'potassium::auth']]],
+  ['hmac_5fsha256_25',['hmac_sha256',['../structpotassium_1_1auth_1_1hmac__sha256.html',1,'']]],
+  ['hmac_5fsha512_26',['hmac_sha512',['../structpotassium_1_1auth_1_1hmac__sha512.html',1,'']]],
+  ['hmac_5fsha512256_27',['hmac_sha512256',['../structpotassium_1_1auth_1_1hmac__sha512256.html',1,'']]]
 ];

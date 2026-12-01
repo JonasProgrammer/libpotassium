@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__potassi
 </div><!--header-->
 <div class="contents">
 
-<p>Guarded allocations, memory locking, and explicit wiping.  
+<p>Guarded allocations, page protection, memory locking, and explicit wiping.  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
@@ -138,14 +138,54 @@ Classes</h2></td></tr>
 <tr class="memitem:potassium_3A_3Amemory_5Fresource" id="r_potassium_3A_3Amemory_5Fresource"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classpotassium_1_1memory__resource.html">potassium::memory_resource</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guarded heap resource for PMR containers and other byte allocations. Allocation sizes are rounded up to the requested alignment. Supports alignments up to 1024 bytes. Throws std::bad_alloc if the requested alignment exceeds this limit. Each allocation has page-level overhead.  <a href="classpotassium_1_1memory__resource.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:gabc3b15d4bcb55d9bb147cf4814e862f4" id="r_gabc3b15d4bcb55d9bb147cf4814e862f4"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#gabc3b15d4bcb55d9bb147cf4814e862f4">potassium::memory_protection</a> { <a class="el" href="#ggabc3b15d4bcb55d9bb147cf4814e862f4a1f10cb8847408f7122a1c4bfdc2d85ee">potassium::memory_protection::no_access</a>
+, <a class="el" href="#ggabc3b15d4bcb55d9bb147cf4814e862f4abefe72871b2de8f4f0e20108517e31fe">potassium::memory_protection::read_only</a>
+, <a class="el" href="#ggabc3b15d4bcb55d9bb147cf4814e862f4a06ad287ea83b37a6f9db3d8d10d72c8f">potassium::memory_protection::read_write</a>
+ }</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ga14082badc715bd43bddf6e544859688a" id="r_ga14082badc715bd43bddf6e544859688a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga14082badc715bd43bddf6e544859688a">potassium::wipe</a> (std::span&lt; std::byte &gt; bytes) noexcept</td></tr>
 <tr class="memdesc:ga14082badc715bd43bddf6e544859688a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Securely overwrite a byte range with zeros.  <br /></td></tr>
+<tr class="memitem:ga5e9ded887729b41ebdd2d7cc5b038bbd" id="r_ga5e9ded887729b41ebdd2d7cc5b038bbd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga5e9ded887729b41ebdd2d7cc5b038bbd">potassium::wipe_stack</a> (std::size_t size) noexcept</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Guarded allocations, memory locking, and explicit wiping. </p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<div class="textblock"><p>Guarded allocations, page protection, memory locking, and explicit wiping. </p>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+<a id="gabc3b15d4bcb55d9bb147cf4814e862f4" name="gabc3b15d4bcb55d9bb147cf4814e862f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gabc3b15d4bcb55d9bb147cf4814e862f4">&#9670;&#160;</a></span>memory_protection</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#gabc3b15d4bcb55d9bb147cf4814e862f4">potassium::memory_protection</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel export">export</span><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Access permitted to a guarded heap allocation. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ggabc3b15d4bcb55d9bb147cf4814e862f4a1f10cb8847408f7122a1c4bfdc2d85ee" name="ggabc3b15d4bcb55d9bb147cf4814e862f4a1f10cb8847408f7122a1c4bfdc2d85ee"></a>no_access&#160;</td><td class="fielddoc"><p>Disallow both reads and writes. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggabc3b15d4bcb55d9bb147cf4814e862f4abefe72871b2de8f4f0e20108517e31fe" name="ggabc3b15d4bcb55d9bb147cf4814e862f4abefe72871b2de8f4f0e20108517e31fe"></a>read_only&#160;</td><td class="fielddoc"><p>Permit reads only. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ggabc3b15d4bcb55d9bb147cf4814e862f4a06ad287ea83b37a6f9db3d8d10d72c8f" name="ggabc3b15d4bcb55d9bb147cf4814e862f4a06ad287ea83b37a6f9db3d8d10d72c8f"></a>read_write&#160;</td><td class="fielddoc"><p>Permit reads and writes. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="ga14082badc715bd43bddf6e544859688a" name="ga14082badc715bd43bddf6e544859688a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga14082badc715bd43bddf6e544859688a">&#9670;&#160;</a></span>wipe()</h2>
 
@@ -176,6 +216,32 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="ga5e9ded887729b41ebdd2d7cc5b038bbd" name="ga5e9ded887729b41ebdd2d7cc5b038bbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga5e9ded887729b41ebdd2d7cc5b038bbd">&#9670;&#160;</a></span>wipe_stack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void potassium::wipe_stack </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>size</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Ask libsodium to overwrite bytes below the current stack frame on supported platforms. </p><dl class="section pre"><dt>Precondition</dt><dd>At least <code class="param">size</code> bytes are available on the stack. </dd></dl>
 
 </div>
 </div>

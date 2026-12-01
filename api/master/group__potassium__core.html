@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('group__potassi
 </div><!--header-->
 <div class="contents">
 
-<p>Initialization, errors, hexadecimal conversion, typed keys, and secure storage.  
+<p>Initialization, errors, binary codecs, byte helpers, random data, typed keys, and secure storage.  
 <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-groups" class="groupheader"><a id="groups" name="groups"></a>
@@ -133,26 +133,71 @@ Topics</h2></td></tr>
 <tr class="memitem:potassium_5Fencryption_5Ftypes" id="r_potassium_5Fencryption_5Ftypes"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__encryption__types.html">Encryption types</a></td></tr>
 <tr class="memdesc:group__potassium__encryption__types"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shared algorithm traits, public keys, nonce helpers, and detached results. <br /></td></tr>
 <tr class="memitem:potassium_5Fmemory" id="r_potassium_5Fmemory"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="group__potassium__memory.html">Secure memory</a></td></tr>
-<tr class="memdesc:group__potassium__memory"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guarded allocations, memory locking, and explicit wiping. <br /></td></tr>
+<tr class="memdesc:group__potassium__memory"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guarded allocations, page protection, memory locking, and explicit wiping. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:potassium_3A_3Acrypto_5Ferror" id="r_potassium_3A_3Acrypto_5Ferror"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classpotassium_1_1crypto__error.html">potassium::crypto_error</a></td></tr>
+<tr class="memitem:potassium_3A_3Akey_5Ftraits_3C_20random_5Fseed_5Ftag_20_3E" id="r_potassium_3A_3Akey_5Ftraits_3C_20random_5Fseed_5Ftag_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structpotassium_1_1key__traits_3_01random__seed__tag_01_4.html">potassium::key_traits&lt; random_seed_tag &gt;</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
+<tr class="memitem:ga399844e47ad8b64d1ee440e24c3451da" id="r_ga399844e47ad8b64d1ee440e24c3451da"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">potassium::base64_variant</a> : int { <a class="el" href="#gga399844e47ad8b64d1ee440e24c3451daa919c8b643b7133116b02fc0d9bb7df3f">potassium::base64_variant::original</a> = sodium_base64_VARIANT_ORIGINAL
+, <a class="el" href="#gga399844e47ad8b64d1ee440e24c3451daad04fa0eb8d37456bc394e872f2f3d307">potassium::base64_variant::original_no_padding</a> = sodium_base64_VARIANT_ORIGINAL_NO_PADDING
+, <a class="el" href="#gga399844e47ad8b64d1ee440e24c3451daa4d6ab26acb08e51ad97365ee0ffa5b17">potassium::base64_variant::urlsafe</a> = sodium_base64_VARIANT_URLSAFE
+, <a class="el" href="#gga399844e47ad8b64d1ee440e24c3451daadf0520cf61a32bfc908aeeb8efbe8607">potassium::base64_variant::urlsafe_no_padding</a> = sodium_base64_VARIANT_URLSAFE_NO_PADDING
+ }</td></tr>
 <tr class="memitem:ga66ae76a466284a0c8cb92accee64d069" id="r_ga66ae76a466284a0c8cb92accee64d069"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">potassium::errc</a> { <a class="el" href="#gga66ae76a466284a0c8cb92accee64d069a946393c497563fb913ea112bee06a0c3">potassium::errc::crypto_failed</a>
 , <a class="el" href="#gga66ae76a466284a0c8cb92accee64d069ab4c08943c8c4b605e233af8e495d8b42">potassium::errc::allocation_failed</a>
  }</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:ga008a4631f082bd14606f21adb0f4fdb8" id="r_ga008a4631f082bd14606f21adb0f4fdb8"><td class="memItemLeft">constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#ga008a4631f082bd14606f21adb0f4fdb8">potassium::base64_encoded_size</a> (std::size_t bin_size, <a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">base64_variant</a> variant=<a class="el" href="#gga399844e47ad8b64d1ee440e24c3451daa919c8b643b7133116b02fc0d9bb7df3f">base64_variant::original</a>) noexcept</td></tr>
+<tr class="memitem:ga65cecba1a63b47d190c6f09bea0e1966" id="r_ga65cecba1a63b47d190c6f09bea0e1966"><td class="memItemLeft">constexpr std::string_view&#160;</td><td class="memItemRight"><a class="el" href="#ga65cecba1a63b47d190c6f09bea0e1966">potassium::bin2base64</a> (std::span&lt; std::byte const &gt; bin, std::span&lt; char &gt; base64, <a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">base64_variant</a> variant=<a class="el" href="#gga399844e47ad8b64d1ee440e24c3451daa919c8b643b7133116b02fc0d9bb7df3f">base64_variant::original</a>) noexcept</td></tr>
+<tr class="memitem:ga1ba633d65aba064797afce27534fe3ca" id="r_ga1ba633d65aba064797afce27534fe3ca"><td class="memItemLeft">constexpr std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga1ba633d65aba064797afce27534fe3ca">potassium::base642bin</a> (std::string_view base64, std::span&lt; std::byte &gt; bin, <a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">base64_variant</a> variant, char const *ignore, char const **base64_end, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:gaf9b439fce329fd6028d49a5b3735414c" id="r_gaf9b439fce329fd6028d49a5b3735414c"><td class="memItemLeft">constexpr std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gaf9b439fce329fd6028d49a5b3735414c">potassium::base642bin</a> (std::string_view base64, std::span&lt; std::byte &gt; bin, char const *ignore, char const **base64_end, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:ga0aedf889e981f3e2db4614758f73cc46" id="r_ga0aedf889e981f3e2db4614758f73cc46"><td class="memItemLeft">constexpr std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga0aedf889e981f3e2db4614758f73cc46">potassium::base642bin</a> (std::string_view base64, std::span&lt; std::byte &gt; bin, <a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">base64_variant</a> variant, std::string const &amp;ignore, char const **base64_end, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:ga4d040164888779c5f42ad62367bf401b" id="r_ga4d040164888779c5f42ad62367bf401b"><td class="memItemLeft">constexpr std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga4d040164888779c5f42ad62367bf401b">potassium::base642bin</a> (std::string_view base64, std::span&lt; std::byte &gt; bin, std::string const &amp;ignore, char const **base64_end, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:gaa98e38496de76da754d126fba1c840dd" id="r_gaa98e38496de76da754d126fba1c840dd"><td class="memItemLeft">constexpr std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gaa98e38496de76da754d126fba1c840dd">potassium::base642bin</a> (std::string_view base64, std::span&lt; std::byte &gt; bin, <a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">base64_variant</a> variant, char const *ignore, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:ga343a086c41fee99fbd22f4ca70e906e2" id="r_ga343a086c41fee99fbd22f4ca70e906e2"><td class="memItemLeft">constexpr std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga343a086c41fee99fbd22f4ca70e906e2">potassium::base642bin</a> (std::string_view base64, std::span&lt; std::byte &gt; bin, <a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">base64_variant</a> variant, std::string const &amp;ignore, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:gae5be1c40627e8afb3c9e7b0f5239d7f9" id="r_gae5be1c40627e8afb3c9e7b0f5239d7f9"><td class="memItemLeft">constexpr std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gae5be1c40627e8afb3c9e7b0f5239d7f9">potassium::base642bin</a> (std::string_view base64, std::span&lt; std::byte &gt; bin, char const *ignore, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:ga0d439c81e5001b3e576b4cd83f8e4f0d" id="r_ga0d439c81e5001b3e576b4cd83f8e4f0d"><td class="memItemLeft">constexpr std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga0d439c81e5001b3e576b4cd83f8e4f0d">potassium::base642bin</a> (std::string_view base64, std::span&lt; std::byte &gt; bin, std::string const &amp;ignore, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:gaf275d9aafd95ba1d39d623246cbb6538" id="r_gaf275d9aafd95ba1d39d623246cbb6538"><td class="memItemLeft">constexpr std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gaf275d9aafd95ba1d39d623246cbb6538">potassium::base642bin</a> (std::string_view base64, std::span&lt; std::byte &gt; bin, <a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">base64_variant</a> variant, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:gad648afdbd09b247b5cb700fd99d046e5" id="r_gad648afdbd09b247b5cb700fd99d046e5"><td class="memItemLeft">constexpr std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gad648afdbd09b247b5cb700fd99d046e5">potassium::base642bin</a> (std::string_view base64, std::span&lt; std::byte &gt; bin, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:gacf0727599d059d3cee33bce7e9fa57ce" id="r_gacf0727599d059d3cee33bce7e9fa57ce"><td class="memItemLeft">constexpr std::span&lt; std::byte &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gacf0727599d059d3cee33bce7e9fa57ce">potassium::base642bin</a> (std::string_view base64, std::span&lt; std::byte &gt; bin, <a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">base64_variant</a> variant, char const *ignore=nullptr, char const **base64_end=nullptr)</td></tr>
+<tr class="memitem:gac47c77ecf3cc23167cd7f83d9c12bb60" id="r_gac47c77ecf3cc23167cd7f83d9c12bb60"><td class="memItemLeft">constexpr std::span&lt; std::byte &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gac47c77ecf3cc23167cd7f83d9c12bb60">potassium::base642bin</a> (std::string_view base64, std::span&lt; std::byte &gt; bin, char const *ignore=nullptr, char const **base64_end=nullptr)</td></tr>
+<tr class="memitem:gab1032612bb2a7d91f767a43154c91c91" id="r_gab1032612bb2a7d91f767a43154c91c91"><td class="memItemLeft">constexpr std::span&lt; std::byte &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gab1032612bb2a7d91f767a43154c91c91">potassium::base642bin</a> (std::string_view base64, std::span&lt; std::byte &gt; bin, <a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">base64_variant</a> variant, std::string const &amp;ignore, char const **base64_end=nullptr)</td></tr>
+<tr class="memitem:ga77f78f6a31857b2bb648976b1c502cc7" id="r_ga77f78f6a31857b2bb648976b1c502cc7"><td class="memItemLeft">constexpr std::span&lt; std::byte &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga77f78f6a31857b2bb648976b1c502cc7">potassium::base642bin</a> (std::string_view base64, std::span&lt; std::byte &gt; bin, std::string const &amp;ignore, char const **base64_end=nullptr)</td></tr>
+<tr class="memitem:gaf190793eb59941b14baf24d6481fa7ee" id="r_gaf190793eb59941b14baf24d6481fa7ee"><td class="memTemplParams" colspan="2">template&lt;detail::base64_literal Base64, <a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">base64_variant</a> Variant = base64_variant::original&gt; </td></tr>
+<tr class="memitem:gaf190793eb59941b14baf24d6481fa7ee template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><a class="el" href="#gaf190793eb59941b14baf24d6481fa7ee">potassium::base64_bytes</a> ()</td></tr>
+<tr class="memitem:ga1ae74d7029a2c0ce44a84ac844ef06be" id="r_ga1ae74d7029a2c0ce44a84ac844ef06be"><td class="memTemplParams" colspan="2"><a id="ga1ae74d7029a2c0ce44a84ac844ef06be" name="ga1ae74d7029a2c0ce44a84ac844ef06be"></a>
+template&lt;detail::base64_literal Base64&gt; </td></tr>
+<tr class="memitem:ga1ae74d7029a2c0ce44a84ac844ef06be template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><b>potassium::literals::operator&quot;&quot;_base64_bytes</b> ()</td></tr>
+<tr class="memitem:gad08de04477346c7a207845564ebf883d" id="r_gad08de04477346c7a207845564ebf883d"><td class="memTemplParams" colspan="2"><a id="gad08de04477346c7a207845564ebf883d" name="gad08de04477346c7a207845564ebf883d"></a>
+template&lt;detail::base64_literal Base64&gt; </td></tr>
+<tr class="memitem:gad08de04477346c7a207845564ebf883d template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><b>potassium::literals::operator&quot;&quot;_base64url_bytes</b> ()</td></tr>
 <tr class="memitem:gada2c29a21330399318f9932fe630aa11" id="r_gada2c29a21330399318f9932fe630aa11"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gada2c29a21330399318f9932fe630aa11">potassium::init</a> (std::nothrow_t const &amp;) noexcept</td></tr>
 <tr class="memitem:ga9b3a46297efeede33aa5434664f90a82" id="r_ga9b3a46297efeede33aa5434664f90a82"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga9b3a46297efeede33aa5434664f90a82">potassium::init</a> ()</td></tr>
 <tr class="memitem:gacc0bff4c6177e9e24b1b462914720a8f" id="r_gacc0bff4c6177e9e24b1b462914720a8f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gacc0bff4c6177e9e24b1b462914720a8f">potassium::throw_error</a> (<a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> error)</td></tr>
 <tr class="memdesc:gacc0bff4c6177e9e24b1b462914720a8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Throw the exception corresponding to a nonthrowing operation's error.  <br /></td></tr>
 <tr class="memitem:gadc7e430268e96e5f59558c4675bd8237" id="r_gadc7e430268e96e5f59558c4675bd8237"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gadc7e430268e96e5f59558c4675bd8237">potassium::random_fill</a> (std::span&lt; std::byte &gt; bytes) noexcept</td></tr>
 <tr class="memdesc:gadc7e430268e96e5f59558c4675bd8237"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill a byte range using the cryptographically secure random generator.  <br /></td></tr>
+<tr class="memitem:ga0f4a8c0cef77793bd799049bfacf07cf" id="r_ga0f4a8c0cef77793bd799049bfacf07cf"><td class="memItemLeft">std::uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ga0f4a8c0cef77793bd799049bfacf07cf">potassium::random_uint32</a> () noexcept</td></tr>
+<tr class="memitem:gaf6ee7a4b14b5bb3a94bddf45be4ac03d" id="r_gaf6ee7a4b14b5bb3a94bddf45be4ac03d"><td class="memItemLeft">std::uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#gaf6ee7a4b14b5bb3a94bddf45be4ac03d">potassium::random_uniform</a> (std::uint32_t upper_bound) noexcept</td></tr>
+<tr class="memitem:ga0e013466be15ddab8597afcdc7c75d0a" id="r_ga0e013466be15ddab8597afcdc7c75d0a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga0e013466be15ddab8597afcdc7c75d0a">potassium::random_stir</a> () noexcept</td></tr>
+<tr class="memitem:gae859341e901f2d9b2c81e7462e97b2f0" id="r_gae859341e901f2d9b2c81e7462e97b2f0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gae859341e901f2d9b2c81e7462e97b2f0">potassium::random_close</a> (std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:ga552481efd3e283ae8189a7485939c9bd" id="r_ga552481efd3e283ae8189a7485939c9bd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga552481efd3e283ae8189a7485939c9bd">potassium::random_fill</a> (std::span&lt; std::byte &gt; bytes, <a class="el" href="classpotassium_1_1key__ref.html">key_ref</a>&lt; random_seed_tag &gt; seed) noexcept</td></tr>
+<tr class="memitem:gaacc3df43ad30bb654c276c1df2f490e8" id="r_gaacc3df43ad30bb654c276c1df2f490e8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#gaacc3df43ad30bb654c276c1df2f490e8">potassium::constant_time_equal</a> (std::span&lt; std::byte const &gt; left, std::span&lt; std::byte const &gt; right) noexcept</td></tr>
+<tr class="memitem:gae449350e6c9e57b0790b113f3f38771f" id="r_gae449350e6c9e57b0790b113f3f38771f"><td class="memItemLeft">std::strong_ordering&#160;</td><td class="memItemRight"><a class="el" href="#gae449350e6c9e57b0790b113f3f38771f">potassium::compare_le</a> (std::span&lt; std::byte const &gt; left, std::span&lt; std::byte const &gt; right) noexcept</td></tr>
+<tr class="memitem:ga89dcfc86ce62460b832f9a1d8678d223" id="r_ga89dcfc86ce62460b832f9a1d8678d223"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ga89dcfc86ce62460b832f9a1d8678d223">potassium::increment_le</a> (std::span&lt; std::byte &gt; value) noexcept</td></tr>
+<tr class="memitem:gafadf5373738705884c12ae05523dcc45" id="r_gafadf5373738705884c12ae05523dcc45"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gafadf5373738705884c12ae05523dcc45">potassium::add_le</a> (std::span&lt; std::byte &gt; value, std::span&lt; std::byte const &gt; addend) noexcept</td></tr>
+<tr class="memitem:gafe8c6aaeb6ccabf86c22fc366150a55b" id="r_gafe8c6aaeb6ccabf86c22fc366150a55b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#gafe8c6aaeb6ccabf86c22fc366150a55b">potassium::sub_le</a> (std::span&lt; std::byte &gt; value, std::span&lt; std::byte const &gt; subtrahend) noexcept</td></tr>
+<tr class="memitem:ga6a0a29859987ac376bec2c8c01622411" id="r_ga6a0a29859987ac376bec2c8c01622411"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ga6a0a29859987ac376bec2c8c01622411">potassium::is_zero</a> (std::span&lt; std::byte const &gt; bytes) noexcept</td></tr>
+<tr class="memitem:ga0d5d294ea438ef8ae6db33320c37ae38" id="r_ga0d5d294ea438ef8ae6db33320c37ae38"><td class="memItemLeft">std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga0d5d294ea438ef8ae6db33320c37ae38">potassium::pad</a> (std::span&lt; std::byte &gt; buffer, std::size_t message_size, std::size_t block_size, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:ga22342aef2e3c1793d596b49448a99995" id="r_ga22342aef2e3c1793d596b49448a99995"><td class="memItemLeft">std::span&lt; std::byte &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga22342aef2e3c1793d596b49448a99995">potassium::pad</a> (std::span&lt; std::byte &gt; buffer, std::size_t message_size, std::size_t block_size)</td></tr>
+<tr class="memitem:ga71654cd2d488037b0a2469aad5d7689e" id="r_ga71654cd2d488037b0a2469aad5d7689e"><td class="memItemLeft">std::expected&lt; std::span&lt; std::byte const &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga71654cd2d488037b0a2469aad5d7689e">potassium::unpad</a> (std::span&lt; std::byte const &gt; padded, std::size_t block_size, std::nothrow_t) noexcept</td></tr>
+<tr class="memitem:ga602021878f19515fc194b49879207e70" id="r_ga602021878f19515fc194b49879207e70"><td class="memItemLeft">std::span&lt; std::byte const &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga602021878f19515fc194b49879207e70">potassium::unpad</a> (std::span&lt; std::byte const &gt; padded, std::size_t block_size)</td></tr>
 <tr class="memitem:ga3ed973b764c67f8039fa6a9dfefcca35" id="r_ga3ed973b764c67f8039fa6a9dfefcca35"><td class="memItemLeft">constexpr std::string_view&#160;</td><td class="memItemRight"><a class="el" href="#ga3ed973b764c67f8039fa6a9dfefcca35">potassium::bin2hex</a> (std::span&lt; std::byte const &gt; bin, std::span&lt; char &gt; hex) noexcept</td></tr>
 <tr class="memitem:ga0071c4b7bbd6c42c27daa8858e8ab62c" id="r_ga0071c4b7bbd6c42c27daa8858e8ab62c"><td class="memItemLeft">constexpr std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga0071c4b7bbd6c42c27daa8858e8ab62c">potassium::hex2bin</a> (std::string_view hex, std::span&lt; std::byte &gt; bin, char const *ignore, char const **hex_end, std::nothrow_t) noexcept</td></tr>
 <tr class="memitem:ga5e257e14e9a460e3e1d766a8555d2dc8" id="r_ga5e257e14e9a460e3e1d766a8555d2dc8"><td class="memItemLeft">constexpr std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ga5e257e14e9a460e3e1d766a8555d2dc8">potassium::hex2bin</a> (std::string_view hex, std::span&lt; std::byte &gt; bin, std::string const &amp;ignore, char const **hex_end, std::nothrow_t) noexcept</td></tr>
@@ -164,13 +209,46 @@ Functions</h2></td></tr>
 <tr class="memitem:gacc362a0ee7b2785bbff85d65998217b2" id="r_gacc362a0ee7b2785bbff85d65998217b2"><td class="memTemplParams" colspan="2">template&lt;std::size_t N&gt; </td></tr>
 <tr class="memitem:gacc362a0ee7b2785bbff85d65998217b2 template"><td class="memItemLeft">consteval std::array&lt; std::byte,(N - 1)/2 &gt;&#160;</td><td class="memItemRight"><a class="el" href="#gacc362a0ee7b2785bbff85d65998217b2">potassium::hex_bytes</a> (char const (&amp;hex)[N])</td></tr>
 <tr class="memitem:ga46b59b008129f103f7a57f471b027220" id="r_ga46b59b008129f103f7a57f471b027220"><td class="memTemplParams" colspan="2"><a id="ga46b59b008129f103f7a57f471b027220" name="ga46b59b008129f103f7a57f471b027220"></a>
-template&lt;<a class="el" href="structpotassium_1_1detail_1_1hex__literal.html">detail::hex_literal</a> Hex&gt; </td></tr>
+template&lt;detail::hex_literal Hex&gt; </td></tr>
 <tr class="memitem:ga46b59b008129f103f7a57f471b027220 template"><td class="memItemLeft">consteval auto&#160;</td><td class="memItemRight"><b>potassium::literals::operator&quot;&quot;_hex_bytes</b> ()</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Initialization, errors, hexadecimal conversion, typed keys, and secure storage. </p>
+<div class="textblock"><p>Initialization, errors, binary codecs, byte helpers, random data, typed keys, and secure storage. </p>
 <p>Import <code>potassium.core</code> or <code>potassium</code>. Call <a class="el" href="#ga9b3a46297efeede33aa5434664f90a82" title="potassium::init()">potassium::init()</a> before using the API. The version constants are available through <code>potassium</code>. </p>
 </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+<a id="ga399844e47ad8b64d1ee440e24c3451da" name="ga399844e47ad8b64d1ee440e24c3451da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga399844e47ad8b64d1ee440e24c3451da">&#9670;&#160;</a></span>base64_variant</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">potassium::base64_variant</a> : int</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel export">export</span><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Base64 alphabet and padding options. <a class="anchor" id="potassium_base64_variant"></a> </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="gga399844e47ad8b64d1ee440e24c3451daa919c8b643b7133116b02fc0d9bb7df3f" name="gga399844e47ad8b64d1ee440e24c3451daa919c8b643b7133116b02fc0d9bb7df3f"></a>original&#160;</td><td class="fielddoc"><p>Standard alphabet with '=' padding. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga399844e47ad8b64d1ee440e24c3451daad04fa0eb8d37456bc394e872f2f3d307" name="gga399844e47ad8b64d1ee440e24c3451daad04fa0eb8d37456bc394e872f2f3d307"></a>original_no_padding&#160;</td><td class="fielddoc"><p>Standard alphabet without padding. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga399844e47ad8b64d1ee440e24c3451daa4d6ab26acb08e51ad97365ee0ffa5b17" name="gga399844e47ad8b64d1ee440e24c3451daa4d6ab26acb08e51ad97365ee0ffa5b17"></a>urlsafe&#160;</td><td class="fielddoc"><p>URL-safe alphabet with '=' padding. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="gga399844e47ad8b64d1ee440e24c3451daadf0520cf61a32bfc908aeeb8efbe8607" name="gga399844e47ad8b64d1ee440e24c3451daadf0520cf61a32bfc908aeeb8efbe8607"></a>urlsafe_no_padding&#160;</td><td class="fielddoc"><p>URL-safe alphabet without padding. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
 <a id="ga66ae76a466284a0c8cb92accee64d069" name="ga66ae76a466284a0c8cb92accee64d069"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ga66ae76a466284a0c8cb92accee64d069">&#9670;&#160;</a></span>errc</h2>
 
@@ -201,6 +279,747 @@ template&lt;<a class="el" href="structpotassium_1_1detail_1_1hex__literal.html">
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="ga008a4631f082bd14606f21adb0f4fdb8" name="ga008a4631f082bd14606f21adb0f4fdb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga008a4631f082bd14606f21adb0f4fdb8">&#9670;&#160;</a></span>base64_encoded_size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::size_t potassium::base64_encoded_size </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>bin_size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">base64_variant</a></td>          <td class="paramname"><span class="paramname"><em>variant</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#gga399844e47ad8b64d1ee440e24c3451daa919c8b643b7133116b02fc0d9bb7df3f">base64_variant::original</a></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Size of the encoded text including its null terminator. <a class="anchor" id="potassium_base64_encoded_size"></a></p><dl class="section pre"><dt>Precondition</dt><dd>The result fits in std::size_t. </dd>
+<dd>
+<code class="param">variant</code> is a named <a class="el" href="#potassium_base64_variant" title="potassium_base64_variant">base64_variant</a> value. </dd></dl>
+
+</div>
+</div>
+<a id="ga65cecba1a63b47d190c6f09bea0e1966" name="ga65cecba1a63b47d190c6f09bea0e1966"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga65cecba1a63b47d190c6f09bea0e1966">&#9670;&#160;</a></span>bin2base64()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string_view potassium::bin2base64 </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>bin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; char &gt;</td>          <td class="paramname"><span class="paramname"><em>base64</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">base64_variant</a></td>          <td class="paramname"><span class="paramname"><em>variant</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#gga399844e47ad8b64d1ee440e24c3451daa919c8b643b7133116b02fc0d9bb7df3f">base64_variant::original</a></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Encode bytes as Base64 followed by a null terminator. </p><dl class="section pre"><dt>Precondition</dt><dd>The destination holds at least the number of characters returned by <a class="el" href="#potassium_base64_encoded_size" title="potassium_base64_encoded_size">base64_encoded_size</a> and does not overlap the input. </dd>
+<dd>
+<code class="param">variant</code> is a named <a class="el" href="#potassium_base64_variant" title="potassium_base64_variant">base64_variant</a> value. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>A view of the encoded characters excluding the terminator. </dd></dl>
+
+</div>
+</div>
+<a id="ga1ba633d65aba064797afce27534fe3ca" name="ga1ba633d65aba064797afce27534fe3ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga1ba633d65aba064797afce27534fe3ca">&#9670;&#160;</a></span>base642bin() <span class="overload">[1/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::base642bin </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>base64</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>bin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">base64_variant</a></td>          <td class="paramname"><span class="paramname"><em>variant</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char const *</td>          <td class="paramname"><span class="paramname"><em>ignore</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char const **</td>          <td class="paramname"><span class="paramname"><em>base64_end</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Decode Base64 into caller-owned storage. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir"></td><td class="paramname">base64</td><td>Encoded input. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">bin</td><td>Destination for decoded bytes. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">variant</td><td>Alphabet and padding mode. </td></tr>
+    <tr><td class="paramdir"></td><td class="paramname">ignore</td><td>Null or a null-terminated set of nonalphabet characters to skip. An embedded null in the input is never skipped. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">base64_end</td><td>Optional stopping position, also set on failure. Pass null to require the entire input to be consumed. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>The destination does not overlap the input or the ignore string. </dd>
+<dd>
+<code class="param">variant</code> is a named <a class="el" href="#potassium_base64_variant" title="potassium_base64_variant">base64_variant</a> value. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>A span of the bytes written, or errc::crypto_failed on invalid encoding, insufficient space, or unconsumed input when base64_end is null. Failure may leave a decoded prefix in the destination. </dd></dl>
+
+</div>
+</div>
+<a id="gaf9b439fce329fd6028d49a5b3735414c" name="gaf9b439fce329fd6028d49a5b3735414c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf9b439fce329fd6028d49a5b3735414c">&#9670;&#160;</a></span>base642bin() <span class="overload">[2/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::base642bin </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>base64</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>bin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char const *</td>          <td class="paramname"><span class="paramname"><em>ignore</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char const **</td>          <td class="paramname"><span class="paramname"><em>base64_end</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Decode Base64 with the standard padded alphabet. </p>
+
+</div>
+</div>
+<a id="ga0aedf889e981f3e2db4614758f73cc46" name="ga0aedf889e981f3e2db4614758f73cc46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0aedf889e981f3e2db4614758f73cc46">&#9670;&#160;</a></span>base642bin() <span class="overload">[3/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::base642bin </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>base64</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>bin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">base64_variant</a></td>          <td class="paramname"><span class="paramname"><em>variant</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string const &amp;</td>          <td class="paramname"><span class="paramname"><em>ignore</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char const **</td>          <td class="paramname"><span class="paramname"><em>base64_end</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Decode Base64 with a string of ignored characters. </p><dl class="section pre"><dt>Precondition</dt><dd><code class="param">variant</code> is a named <a class="el" href="#potassium_base64_variant" title="potassium_base64_variant">base64_variant</a> value. </dd></dl>
+
+</div>
+</div>
+<a id="ga4d040164888779c5f42ad62367bf401b" name="ga4d040164888779c5f42ad62367bf401b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga4d040164888779c5f42ad62367bf401b">&#9670;&#160;</a></span>base642bin() <span class="overload">[4/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::base642bin </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>base64</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>bin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string const &amp;</td>          <td class="paramname"><span class="paramname"><em>ignore</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char const **</td>          <td class="paramname"><span class="paramname"><em>base64_end</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Decode Base64 with a string of ignored characters using the standard padded alphabet. </p>
+
+</div>
+</div>
+<a id="gaa98e38496de76da754d126fba1c840dd" name="gaa98e38496de76da754d126fba1c840dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaa98e38496de76da754d126fba1c840dd">&#9670;&#160;</a></span>base642bin() <span class="overload">[5/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::base642bin </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>base64</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>bin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">base64_variant</a></td>          <td class="paramname"><span class="paramname"><em>variant</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char const *</td>          <td class="paramname"><span class="paramname"><em>ignore</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Decode the entire input with the selected variant and optional ignored characters. </p><dl class="section pre"><dt>Precondition</dt><dd><code class="param">variant</code> is a named <a class="el" href="#potassium_base64_variant" title="potassium_base64_variant">base64_variant</a> value. </dd></dl>
+
+</div>
+</div>
+<a id="ga343a086c41fee99fbd22f4ca70e906e2" name="ga343a086c41fee99fbd22f4ca70e906e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga343a086c41fee99fbd22f4ca70e906e2">&#9670;&#160;</a></span>base642bin() <span class="overload">[6/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::base642bin </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>base64</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>bin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">base64_variant</a></td>          <td class="paramname"><span class="paramname"><em>variant</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string const &amp;</td>          <td class="paramname"><span class="paramname"><em>ignore</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Decode the entire input with the selected variant and a string of ignored characters. </p><dl class="section pre"><dt>Precondition</dt><dd><code class="param">variant</code> is a named <a class="el" href="#potassium_base64_variant" title="potassium_base64_variant">base64_variant</a> value. </dd></dl>
+
+</div>
+</div>
+<a id="gae5be1c40627e8afb3c9e7b0f5239d7f9" name="gae5be1c40627e8afb3c9e7b0f5239d7f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae5be1c40627e8afb3c9e7b0f5239d7f9">&#9670;&#160;</a></span>base642bin() <span class="overload">[7/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::base642bin </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>base64</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>bin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char const *</td>          <td class="paramname"><span class="paramname"><em>ignore</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Decode the entire input with the standard padded alphabet and optional ignored characters. </p>
+
+</div>
+</div>
+<a id="ga0d439c81e5001b3e576b4cd83f8e4f0d" name="ga0d439c81e5001b3e576b4cd83f8e4f0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0d439c81e5001b3e576b4cd83f8e4f0d">&#9670;&#160;</a></span>base642bin() <span class="overload">[8/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::base642bin </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>base64</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>bin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string const &amp;</td>          <td class="paramname"><span class="paramname"><em>ignore</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Decode the entire input with the standard padded alphabet and a string of ignored characters. </p>
+
+</div>
+</div>
+<a id="gaf275d9aafd95ba1d39d623246cbb6538" name="gaf275d9aafd95ba1d39d623246cbb6538"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf275d9aafd95ba1d39d623246cbb6538">&#9670;&#160;</a></span>base642bin() <span class="overload">[9/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::base642bin </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>base64</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>bin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">base64_variant</a></td>          <td class="paramname"><span class="paramname"><em>variant</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Decode the entire input with the selected variant and no ignored characters. </p><dl class="section pre"><dt>Precondition</dt><dd><code class="param">variant</code> is a named <a class="el" href="#potassium_base64_variant" title="potassium_base64_variant">base64_variant</a> value. </dd></dl>
+
+</div>
+</div>
+<a id="gad648afdbd09b247b5cb700fd99d046e5" name="gad648afdbd09b247b5cb700fd99d046e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gad648afdbd09b247b5cb700fd99d046e5">&#9670;&#160;</a></span>base642bin() <span class="overload">[10/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::base642bin </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>base64</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>bin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Decode the entire input with the standard padded alphabet and no ignored characters. </p>
+
+</div>
+</div>
+<a id="gacf0727599d059d3cee33bce7e9fa57ce" name="gacf0727599d059d3cee33bce7e9fa57ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gacf0727599d059d3cee33bce7e9fa57ce">&#9670;&#160;</a></span>base642bin() <span class="overload">[11/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; std::byte &gt; potassium::base642bin </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>base64</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>bin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">base64_variant</a></td>          <td class="paramname"><span class="paramname"><em>variant</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char const *</td>          <td class="paramname"><span class="paramname"><em>ignore</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char const **</td>          <td class="paramname"><span class="paramname"><em>base64_end</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel export">export</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Decode Base64 into caller-owned storage with the selected variant. </p><dl class="section pre"><dt>Precondition</dt><dd><code class="param">variant</code> is a named <a class="el" href="#potassium_base64_variant" title="potassium_base64_variant">base64_variant</a> value. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd>The std::nothrow overload for buffer and parsing semantics. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">crypto_error</td><td>If decoding fails. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gac47c77ecf3cc23167cd7f83d9c12bb60" name="gac47c77ecf3cc23167cd7f83d9c12bb60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gac47c77ecf3cc23167cd7f83d9c12bb60">&#9670;&#160;</a></span>base642bin() <span class="overload">[12/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; std::byte &gt; potassium::base642bin </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>base64</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>bin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char const *</td>          <td class="paramname"><span class="paramname"><em>ignore</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char const **</td>          <td class="paramname"><span class="paramname"><em>base64_end</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel export">export</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Decode Base64 into caller-owned storage with the standard padded alphabet. </p><dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">crypto_error</td><td>If decoding fails. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gab1032612bb2a7d91f767a43154c91c91" name="gab1032612bb2a7d91f767a43154c91c91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gab1032612bb2a7d91f767a43154c91c91">&#9670;&#160;</a></span>base642bin() <span class="overload">[13/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; std::byte &gt; potassium::base642bin </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>base64</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>bin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">base64_variant</a></td>          <td class="paramname"><span class="paramname"><em>variant</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string const &amp;</td>          <td class="paramname"><span class="paramname"><em>ignore</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char const **</td>          <td class="paramname"><span class="paramname"><em>base64_end</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel export">export</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Decode Base64 with a string of ignored characters and the selected variant. </p><dl class="section pre"><dt>Precondition</dt><dd><code class="param">variant</code> is a named <a class="el" href="#potassium_base64_variant" title="potassium_base64_variant">base64_variant</a> value. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">crypto_error</td><td>If decoding fails. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga77f78f6a31857b2bb648976b1c502cc7" name="ga77f78f6a31857b2bb648976b1c502cc7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga77f78f6a31857b2bb648976b1c502cc7">&#9670;&#160;</a></span>base642bin() <span class="overload">[14/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; std::byte &gt; potassium::base642bin </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>base64</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>bin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string const &amp;</td>          <td class="paramname"><span class="paramname"><em>ignore</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char const **</td>          <td class="paramname"><span class="paramname"><em>base64_end</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span><span class="mlabel export">export</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Decode Base64 with a string of ignored characters and the standard padded alphabet. </p><dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">crypto_error</td><td>If decoding fails. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="gaf190793eb59941b14baf24d6481fa7ee" name="gaf190793eb59941b14baf24d6481fa7ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf190793eb59941b14baf24d6481fa7ee">&#9670;&#160;</a></span>base64_bytes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;detail::base64_literal Base64, <a class="el" href="#ga399844e47ad8b64d1ee440e24c3451da">base64_variant</a> Variant = base64_variant::original&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto potassium::base64_bytes </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel consteval">consteval</span><span class="mlabel export">export</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Decode a Base64 string literal into a fixed-size byte array at compile time. Invalid input for the selected variant is a compile-time error. </p><dl class="section pre"><dt>Precondition</dt><dd><code class="param">Base64</code> ends with a null terminator. </dd>
+<dd>
+<code class="param">Variant</code> is a named <a class="el" href="#potassium_base64_variant" title="potassium_base64_variant">base64_variant</a> value. </dd></dl>
+
+</div>
+</div>
 <a id="gada2c29a21330399318f9932fe630aa11" name="gada2c29a21330399318f9932fe630aa11"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#gada2c29a21330399318f9932fe630aa11">&#9670;&#160;</a></span>init() <span class="overload">[1/2]</span></h2>
 
@@ -299,7 +1118,7 @@ template&lt;<a class="el" href="structpotassium_1_1detail_1_1hex__literal.html">
 </div>
 </div>
 <a id="gadc7e430268e96e5f59558c4675bd8237" name="gadc7e430268e96e5f59558c4675bd8237"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#gadc7e430268e96e5f59558c4675bd8237">&#9670;&#160;</a></span>random_fill()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#gadc7e430268e96e5f59558c4675bd8237">&#9670;&#160;</a></span>random_fill() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -325,6 +1144,465 @@ template&lt;<a class="el" href="structpotassium_1_1detail_1_1hex__literal.html">
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[out]</td><td class="paramname">bytes</td><td>Destination for the random bytes. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga0f4a8c0cef77793bd799049bfacf07cf" name="ga0f4a8c0cef77793bd799049bfacf07cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0f4a8c0cef77793bd799049bfacf07cf">&#9670;&#160;</a></span>random_uint32()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint32_t potassium::random_uint32 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Generate a uniformly distributed 32-bit unsigned integer. </p>
+
+</div>
+</div>
+<a id="gaf6ee7a4b14b5bb3a94bddf45be4ac03d" name="gaf6ee7a4b14b5bb3a94bddf45be4ac03d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaf6ee7a4b14b5bb3a94bddf45be4ac03d">&#9670;&#160;</a></span>random_uniform()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::uint32_t potassium::random_uniform </td>
+          <td>(</td>
+          <td class="paramtype">std::uint32_t</td>          <td class="paramname"><span class="paramname"><em>upper_bound</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Generate an unbiased integer below <code class="param">upper_bound</code>. Returns zero for bounds of zero or one. </p>
+
+</div>
+</div>
+<a id="ga0e013466be15ddab8597afcdc7c75d0a" name="ga0e013466be15ddab8597afcdc7c75d0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0e013466be15ddab8597afcdc7c75d0a">&#9670;&#160;</a></span>random_stir()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void potassium::random_stir </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Reseed or reopen the process-wide generator if its implementation supports it. <a class="anchor" id="potassium_random_stir"></a></p><dl class="section pre"><dt>Precondition</dt><dd>No other thread is using the generator. </dd></dl>
+
+</div>
+</div>
+<a id="gae859341e901f2d9b2c81e7462e97b2f0" name="gae859341e901f2d9b2c81e7462e97b2f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae859341e901f2d9b2c81e7462e97b2f0">&#9670;&#160;</a></span>random_close()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool potassium::random_close </td>
+          <td>(</td>
+          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Release resources held by the process-wide generator. Call <a class="el" href="#potassium_random_stir" title="potassium_random_stir">random_stir</a> before resuming use of the generator. </p><dl class="section note"><dt>Note</dt><dd>This best-effort cleanup operation is an explicit exception to the paired error-overload rule. It has only a nonthrowing overload and returns a discardable status. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>No other thread is using the generator. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>True on success, or false if the generator reports failure. </dd></dl>
+
+</div>
+</div>
+<a id="ga552481efd3e283ae8189a7485939c9bd" name="ga552481efd3e283ae8189a7485939c9bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga552481efd3e283ae8189a7485939c9bd">&#9670;&#160;</a></span>random_fill() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void potassium::random_fill </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>bytes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classpotassium_1_1key__ref.html">key_ref</a>&lt; random_seed_tag &gt;</td>          <td class="paramname"><span class="paramname"><em>seed</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Fill a destination with deterministic pseudorandom bytes derived from a seed. Each call starts at the beginning of the sequence for that seed. </p><dl class="section pre"><dt>Precondition</dt><dd>The destination does not overlap the seed and holds at most 2^38 bytes. </dd></dl>
+
+</div>
+</div>
+<a id="gaacc3df43ad30bb654c276c1df2f490e8" name="gaacc3df43ad30bb654c276c1df2f490e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gaacc3df43ad30bb654c276c1df2f490e8">&#9670;&#160;</a></span>constant_time_equal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool potassium::constant_time_equal </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>right</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Test equality in constant time for a given input length. Spans of different lengths compare unequal. </p>
+
+</div>
+</div>
+<a id="gae449350e6c9e57b0790b113f3f38771f" name="gae449350e6c9e57b0790b113f3f38771f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gae449350e6c9e57b0790b113f3f38771f">&#9670;&#160;</a></span>compare_le()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::strong_ordering potassium::compare_le </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>right</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Compare unsigned little-endian integers in constant time for a given input length. </p><dl class="section pre"><dt>Precondition</dt><dd>Both spans have the same size. </dd></dl>
+
+</div>
+</div>
+<a id="ga89dcfc86ce62460b832f9a1d8678d223" name="ga89dcfc86ce62460b832f9a1d8678d223"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga89dcfc86ce62460b832f9a1d8678d223">&#9670;&#160;</a></span>increment_le()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void potassium::increment_le </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Increment an unsigned little-endian integer in place, wrapping at its fixed width. </p>
+
+</div>
+</div>
+<a id="gafadf5373738705884c12ae05523dcc45" name="gafadf5373738705884c12ae05523dcc45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafadf5373738705884c12ae05523dcc45">&#9670;&#160;</a></span>add_le()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void potassium::add_le </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>addend</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Add an unsigned little-endian integer to the destination, wrapping at its fixed width. </p><dl class="section pre"><dt>Precondition</dt><dd>Both spans have the same size and are disjoint or exactly coincide. </dd></dl>
+
+</div>
+</div>
+<a id="gafe8c6aaeb6ccabf86c22fc366150a55b" name="gafe8c6aaeb6ccabf86c22fc366150a55b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#gafe8c6aaeb6ccabf86c22fc366150a55b">&#9670;&#160;</a></span>sub_le()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void potassium::sub_le </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>subtrahend</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Subtract an unsigned little-endian integer from the destination, wrapping at its fixed width. </p><dl class="section pre"><dt>Precondition</dt><dd>Both spans have the same size and are disjoint or exactly coincide. </dd></dl>
+
+</div>
+</div>
+<a id="ga6a0a29859987ac376bec2c8c01622411" name="ga6a0a29859987ac376bec2c8c01622411"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga6a0a29859987ac376bec2c8c01622411">&#9670;&#160;</a></span>is_zero()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool potassium::is_zero </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>bytes</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Test whether all bytes are zero in constant time for a given input length. </p>
+
+</div>
+</div>
+<a id="ga0d5d294ea438ef8ae6db33320c37ae38" name="ga0d5d294ea438ef8ae6db33320c37ae38"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga0d5d294ea438ef8ae6db33320c37ae38">&#9670;&#160;</a></span>pad() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; std::span&lt; std::byte &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::pad </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>message_size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>block_size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Apply ISO/IEC 7816-4 padding in place, adding a block when the message is already aligned. The first <code class="param">message_size</code> bytes contain the message and the rest of <code class="param">buffer</code> is padding capacity. </p><dl class="section return"><dt>Returns</dt><dd>The padded prefix, or errc::crypto_failed if the sizes are invalid or the buffer is too small. </dd></dl>
+
+</div>
+</div>
+<a id="ga22342aef2e3c1793d596b49448a99995" name="ga22342aef2e3c1793d596b49448a99995"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga22342aef2e3c1793d596b49448a99995">&#9670;&#160;</a></span>pad() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; std::byte &gt; potassium::pad </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; std::byte &gt;</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>message_size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>block_size</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel export">export</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Apply ISO/IEC 7816-4 padding in place. </p><dl class="section see"><dt>See also</dt><dd>The std::nothrow overload for buffer and sizing semantics. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">crypto_error</td><td>If padding fails. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ga71654cd2d488037b0a2469aad5d7689e" name="ga71654cd2d488037b0a2469aad5d7689e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga71654cd2d488037b0a2469aad5d7689e">&#9670;&#160;</a></span>unpad() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::expected&lt; std::span&lt; std::byte const  &gt;, <a class="el" href="#ga66ae76a466284a0c8cb92accee64d069">errc</a> &gt; potassium::unpad </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>padded</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>block_size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::nothrow_t</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel export">export</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Validate ISO/IEC 7816-4 padding. The padded length must be a nonzero multiple of the block size. </p><dl class="section return"><dt>Returns</dt><dd>The message prefix, or errc::crypto_failed if the padding or block size is invalid. </dd></dl>
+
+</div>
+</div>
+<a id="ga602021878f19515fc194b49879207e70" name="ga602021878f19515fc194b49879207e70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga602021878f19515fc194b49879207e70">&#9670;&#160;</a></span>unpad() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; std::byte const  &gt; potassium::unpad </td>
+          <td>(</td>
+          <td class="paramtype">std::span&lt; std::byte const &gt;</td>          <td class="paramname"><span class="paramname"><em>padded</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>block_size</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel export">export</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Validate ISO/IEC 7816-4 padding and return the message prefix. </p><dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">crypto_error</td><td>If unpadding fails. </td></tr>
   </table>
   </dd>
 </dl>
@@ -405,6 +1683,8 @@ template&lt;<a class="el" href="structpotassium_1_1detail_1_1hex__literal.html">
 </div><div class="memdoc">
 <p>Decode hexadecimal into caller-owned storage, accepting either case. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
+    <tr><td class="paramdir"></td><td class="paramname">hex</td><td>Encoded input. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">bin</td><td>Destination for decoded bytes. </td></tr>
     <tr><td class="paramdir"></td><td class="paramname">ignore</td><td>Null or a null-terminated set of characters to skip between bytes and at either end. An embedded null in the input is never skipped. </td></tr>
     <tr><td class="paramdir">[out]</td><td class="paramname">hex_end</td><td>Optional stopping position. Pass null to require the entire input to be consumed. </td></tr>
   </table>
@@ -456,8 +1736,7 @@ template&lt;<a class="el" href="structpotassium_1_1detail_1_1hex__literal.html">
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p></p>
+<p>Decode hexadecimal with a string of ignored characters. </p><dl class="section see"><dt>See also</dt><dd><a class="el" href="#ga0071c4b7bbd6c42c27daa8858e8ab62c">potassium::hex2bin(std::string_view, std::span&lt;std::byte&gt;, char const*, char const**, std::nothrow_t)</a> for buffer and parsing semantics. </dd></dl>
 
 </div>
 </div>

@@ -22,7 +22,7 @@
 {"@context":"https://schema.org","@type":"WebPage","description":"WIP. Opinoinated libsodium wrapper in C++.","headline":"libpotassium","url":"https://jonasprogrammer.github.io/libpotassium/COMPARISON.html"}</script>
 <!-- End Jekyll SEO tag -->
 
-    <link rel="stylesheet" href="/libpotassium/assets/css/style.css?v=fb0a5ce0f65b94d07fc5ee502b4ee3e7b59b4e41">
+    <link rel="stylesheet" href="/libpotassium/assets/css/style.css?v=15cdd2e745b4a130be636d137833dde6f9b57b46">
     <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
 
 <!-- Setup Google Analytics -->
@@ -127,8 +127,8 @@ For the C++ build requirements and module imports, see the <a href="/libpotassiu
   <tbody>
     <tr>
       <td>Constant-time comparison</td>
-      <td>🟡 Partial</td>
-      <td>Digests and tags of matching type provide constant-time equality, with no general byte-span comparison API.</td>
+      <td>✅ Supported</td>
+      <td><code class="language-plaintext highlighter-rouge">constant_time_equal</code> compares byte spans, and digests and tags of matching type provide constant-time equality.</td>
     </tr>
     <tr>
       <td>Hexadecimal encoding and decoding</td>
@@ -136,14 +136,19 @@ For the C++ build requirements and module imports, see the <a href="/libpotassiu
       <td><code class="language-plaintext highlighter-rouge">bin2hex</code> and <code class="language-plaintext highlighter-rouge">hex2bin</code> convert caller-owned buffers at compile time or through libsodium at runtime.</td>
     </tr>
     <tr>
+      <td>Base64 encoding and decoding</td>
+      <td>✅ Supported</td>
+      <td><code class="language-plaintext highlighter-rouge">bin2base64</code> and <code class="language-plaintext highlighter-rouge">base642bin</code> convert caller-owned buffers at compile time or through libsodium at runtime, with all four variants.</td>
+    </tr>
+    <tr>
       <td>Other helpers</td>
-      <td>❌ Unwrapped</td>
-      <td>Base64 codecs, little-endian comparison, increment, addition, subtraction, zero testing and stack clearing.</td>
+      <td>✅ Supported</td>
+      <td><code class="language-plaintext highlighter-rouge">compare_le</code>, <code class="language-plaintext highlighter-rouge">increment_le</code>, <code class="language-plaintext highlighter-rouge">add_le</code>, <code class="language-plaintext highlighter-rouge">sub_le</code>, <code class="language-plaintext highlighter-rouge">is_zero</code> and <code class="language-plaintext highlighter-rouge">wipe_stack</code> expose the remaining helpers.</td>
     </tr>
     <tr>
       <td>Padding</td>
-      <td>❌ Unwrapped</td>
-      <td>No general-purpose block padding or unpadding (<code class="language-plaintext highlighter-rouge">sodium_pad</code>, <code class="language-plaintext highlighter-rouge">sodium_unpad</code>).</td>
+      <td>✅ Supported</td>
+      <td><code class="language-plaintext highlighter-rouge">pad</code> applies ISO/IEC 7816-4 padding in place and <code class="language-plaintext highlighter-rouge">unpad</code> validates it and returns the message prefix.</td>
     </tr>
     <tr>
       <td>Memory wiping and locking</td>
@@ -157,18 +162,18 @@ For the C++ build requirements and module imports, see the <a href="/libpotassiu
     </tr>
     <tr>
       <td>Page protection changes</td>
-      <td>❌ Unwrapped</td>
-      <td>No public transitions to read-only, read/write or inaccessible pages.</td>
+      <td>✅ Supported</td>
+      <td><code class="language-plaintext highlighter-rouge">raw_allocator::protect</code> changes the access mode of a guarded allocation.</td>
     </tr>
     <tr>
       <td>Random data</td>
-      <td>🟡 Partial</td>
-      <td><code class="language-plaintext highlighter-rouge">random_fill</code> fills a span, and typed key and nonce generation also draw secure bytes.</td>
+      <td>✅ Supported</td>
+      <td><code class="language-plaintext highlighter-rouge">random_fill</code> fills a span with secure random bytes or with deterministic bytes from a typed seed.</td>
     </tr>
     <tr>
       <td>Other RNG operations</td>
-      <td>❌ Unwrapped</td>
-      <td>Random integers, bounded uniform sampling, deterministic buffers and generator lifecycle controls.</td>
+      <td>✅ Supported</td>
+      <td><code class="language-plaintext highlighter-rouge">random_uint32</code> and <code class="language-plaintext highlighter-rouge">random_uniform</code> generate integers, and <code class="language-plaintext highlighter-rouge">random_stir</code> and <code class="language-plaintext highlighter-rouge">random_close</code> manage generator resources.</td>
     </tr>
   </tbody>
 </table>

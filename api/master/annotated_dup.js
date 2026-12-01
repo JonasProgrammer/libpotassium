@@ -65,9 +65,6 @@ var annotated_dup =
           [ "server_exchange", "classpotassium_1_1contrib_1_1scram__sha256_1_1server__exchange.html", "classpotassium_1_1contrib_1_1scram__sha256_1_1server__exchange" ]
         ] ]
       ] ],
-      [ "detail", null, [
-        [ "hex_literal", "structpotassium_1_1detail_1_1hex__literal.html", null ]
-      ] ],
       [ "hash", "namespacepotassium_1_1hash.html", [
         [ "detail", null, [
           [ "traits", "structpotassium_1_1hash_1_1detail_1_1traits.html", "structpotassium_1_1hash_1_1detail_1_1traits" ],
@@ -163,6 +160,7 @@ var annotated_dup =
       [ "key_traits&lt; kem::decapsulation_key_tag &gt;", "structpotassium_1_1key__traits_3_01kem_1_1decapsulation__key__tag_01_4.html", null ],
       [ "key_traits&lt; kem::seed_tag &gt;", "structpotassium_1_1key__traits_3_01kem_1_1seed__tag_01_4.html", "structpotassium_1_1key__traits_3_01kem_1_1seed__tag_01_4" ],
       [ "key_traits&lt; kem::shared_secret_tag &gt;", "structpotassium_1_1key__traits_3_01kem_1_1shared__secret__tag_01_4.html", null ],
+      [ "key_traits&lt; random_seed_tag &gt;", "structpotassium_1_1key__traits_3_01random__seed__tag_01_4.html", "structpotassium_1_1key__traits_3_01random__seed__tag_01_4" ],
       [ "key_traits&lt; secretbox::xchacha20poly1305 &gt;", "structpotassium_1_1key__traits_3_01secretbox_1_1xchacha20poly1305_01_4.html", "structpotassium_1_1key__traits_3_01secretbox_1_1xchacha20poly1305_01_4" ],
       [ "key_traits&lt; secretbox::xsalsa20poly1305 &gt;", "structpotassium_1_1key__traits_3_01secretbox_1_1xsalsa20poly1305_01_4.html", "structpotassium_1_1key__traits_3_01secretbox_1_1xsalsa20poly1305_01_4" ],
       [ "key_traits&lt; secretstream::key_tag &gt;", "structpotassium_1_1key__traits_3_01secretstream_1_1key__tag_01_4.html", "structpotassium_1_1key__traits_3_01secretstream_1_1key__tag_01_4" ],

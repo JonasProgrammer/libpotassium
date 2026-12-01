@@ -27,5 +27,11 @@ var group__potassium__memory =
       [ "address", "classpotassium_1_1mlock__guard.html#aca7d1d12ee9b307ac06b7caa1f446694", null ]
     ] ],
     [ "potassium::memory_resource", "classpotassium_1_1memory__resource.html", null ],
-    [ "potassium::wipe", "group__potassium__memory.html#ga14082badc715bd43bddf6e544859688a", null ]
+    [ "potassium::memory_protection", "group__potassium__memory.html#gabc3b15d4bcb55d9bb147cf4814e862f4", [
+      [ "potassium::memory_protection::no_access", "group__potassium__memory.html#ggabc3b15d4bcb55d9bb147cf4814e862f4a1f10cb8847408f7122a1c4bfdc2d85ee", null ],
+      [ "potassium::memory_protection::read_only", "group__potassium__memory.html#ggabc3b15d4bcb55d9bb147cf4814e862f4abefe72871b2de8f4f0e20108517e31fe", null ],
+      [ "potassium::memory_protection::read_write", "group__potassium__memory.html#ggabc3b15d4bcb55d9bb147cf4814e862f4a06ad287ea83b37a6f9db3d8d10d72c8f", null ]
+    ] ],
+    [ "potassium::wipe", "group__potassium__memory.html#ga14082badc715bd43bddf6e544859688a", null ],
+    [ "potassium::wipe_stack", "group__potassium__memory.html#ga5e9ded887729b41ebdd2d7cc5b038bbd", null ]
 ];

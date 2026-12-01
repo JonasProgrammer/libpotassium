@@ -67,6 +67,30 @@ public:
 /// @brief Fill a byte range using the cryptographically secure random generator.
 /// @param[out] bytes Destination for the random bytes.
 void random_fill(std::span<std::byte> bytes) noexcept;
+
+/// @ingroup potassium_core
+/// Generate a uniformly distributed 32-bit unsigned integer.
+std::uint32_t random_uint32() noexcept;
+
+/// @ingroup potassium_core
+/// Generate an unbiased integer below @p upper_bound. Returns zero for bounds of zero or one.
+std::uint32_t random_uniform(std::uint32_t upper_bound) noexcept;
+
+/// @ingroup potassium_core
+/// Reseed or reopen the process-wide generator if its implementation supports it.
+/// @anchor potassium_random_stir
+/// @pre No other thread is using the generator.
+void random_stir() noexcept;
+
+/// @ingroup potassium_core
+/// Release resources held by the process-wide generator.
+/// Call @ref potassium_random_stir "random_stir" before resuming use of the generator.
+/// @note This best-effort cleanup operation is an explicit exception to the paired error-overload rule.
+/// It has only a nonthrowing overload and returns a discardable status.
+/// @pre No other thread is using the generator.
+/// @return True on success, or false if the generator reports failure.
+bool random_close(std::nothrow_t) noexcept;
+
 /// @ingroup potassium_memory
 /// @brief Securely overwrite a byte range with zeros.
 /// @param[out] bytes Storage to overwrite.
@@ -147,6 +171,21 @@ struct random_key_generator
     void operator()(std::span<std::byte> out) const noexcept { random_fill(out); }
 };
 
+/// @ingroup potassium_core
+/// Confidential seed purpose for deterministic random data.
+struct random_seed_tag;
+
+/// @ingroup potassium_core
+/// Storage extent and random generator for a deterministic random seed.
+template <>
+struct key_traits<random_seed_tag>
+{
+    /// Generates a fresh seed.
+    using generator = random_key_generator;
+    /// Seed length in bytes.
+    static constexpr std::size_t size = 32;
+};
+
 /// @ingroup potassium_keys
 /// Read-only borrowed key. @pre The source storage outlives every use.
 template <class KeyTag>
@@ -176,6 +215,12 @@ public:
 private:
     span_type bytes_;
 };
+
+/// @ingroup potassium_core
+/// Fill a destination with deterministic pseudorandom bytes derived from a seed.
+/// Each call starts at the beginning of the sequence for that seed.
+/// @pre The destination does not overlap the seed and holds at most 2^38 bytes.
+void random_fill(std::span<std::byte> bytes, key_ref<random_seed_tag> seed) noexcept;
 
 /// @ingroup potassium_encryption_types
 /// Read-only borrowed nonce. @pre The source storage outlives every use.

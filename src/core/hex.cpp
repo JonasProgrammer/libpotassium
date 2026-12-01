@@ -10,6 +10,7 @@ namespace potassium::detail
 void bin2hex_runtime(std::span<std::byte const> bin, std::span<char> hex) noexcept;
 std::expected<std::span<std::byte>, errc> hex2bin_runtime(std::string_view hex, std::span<std::byte> bin, char const* ignore, char const** hex_end) noexcept;
 
+/// @cond INTERNAL
 template <std::size_t N>
 struct hex_literal
 {
@@ -17,6 +18,7 @@ struct hex_literal
 
     consteval hex_literal(char const (&literal)[N]) noexcept { std::ranges::copy(literal, text); }
 };
+/// @endcond
 
 consteval void bin2hex_consteval(std::span<std::byte const> bin, std::span<char> hex) noexcept
 {
@@ -96,6 +98,8 @@ constexpr std::string_view bin2hex(std::span<std::byte const> bin, std::span<cha
 
 /// @ingroup potassium_core
 /// Decode hexadecimal into caller-owned storage, accepting either case.
+/// @param hex Encoded input.
+/// @param[out] bin Destination for decoded bytes.
 /// @param ignore Null or a null-terminated set of characters to skip between bytes and at either end.
 /// An embedded null in the input is never skipped.
 /// @param[out] hex_end Optional stopping position. Pass null to require the entire input to be consumed.
@@ -115,7 +119,8 @@ constexpr std::expected<std::span<std::byte>, errc> hex2bin(std::string_view hex
 }
 
 /// @ingroup potassium_core
-/// @copydoc hex2bin(std::string_view, std::span<std::byte>, char const*, char const**, std::nothrow_t)
+/// Decode hexadecimal with a string of ignored characters.
+/// @see potassium::hex2bin(std::string_view, std::span<std::byte>, char const*, char const**, std::nothrow_t) for buffer and parsing semantics.
 constexpr std::expected<std::span<std::byte>, errc> hex2bin(std::string_view hex, std::span<std::byte> bin, std::string const& ignore, char const** hex_end, std::nothrow_t) noexcept
 {
     return hex2bin(hex, bin, ignore.c_str(), hex_end, std::nothrow);

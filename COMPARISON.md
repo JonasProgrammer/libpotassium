@@ -31,15 +31,16 @@ The [core design](docs/design/core.md) describes ownership and wiping, and the [
 
 | Upstream topic | Coverage | C++ interface or gap |
 | --- | --- | --- |
-| Constant-time comparison | 🟡 Partial | Digests and tags of matching type provide constant-time equality, with no general byte-span comparison API. |
+| Constant-time comparison | ✅ Supported | `constant_time_equal` compares byte spans, and digests and tags of matching type provide constant-time equality. |
 | Hexadecimal encoding and decoding | ✅ Supported | `bin2hex` and `hex2bin` convert caller-owned buffers at compile time or through libsodium at runtime. |
-| Other helpers | ❌ Unwrapped | Base64 codecs, little-endian comparison, increment, addition, subtraction, zero testing and stack clearing. |
-| Padding | ❌ Unwrapped | No general-purpose block padding or unpadding (`sodium_pad`, `sodium_unpad`). |
+| Base64 encoding and decoding | ✅ Supported | `bin2base64` and `base642bin` convert caller-owned buffers at compile time or through libsodium at runtime, with all four variants. |
+| Other helpers | ✅ Supported | `compare_le`, `increment_le`, `add_le`, `sub_le`, `is_zero` and `wipe_stack` expose the remaining helpers. |
+| Padding | ✅ Supported | `pad` applies ISO/IEC 7816-4 padding in place and `unpad` validates it and returns the message prefix. |
 | Memory wiping and locking | ✅ Supported | `wipe` erases a byte span and `mlock_guard` locks caller-owned storage and wipes it on release. |
 | Guarded heap | ✅ Supported | `raw_allocator`, `allocator<T>` and the PMR `memory_resource` expose guarded allocation, also used by confidential owners. |
-| Page protection changes | ❌ Unwrapped | No public transitions to read-only, read/write or inaccessible pages. |
-| Random data | 🟡 Partial | `random_fill` fills a span, and typed key and nonce generation also draw secure bytes. |
-| Other RNG operations | ❌ Unwrapped | Random integers, bounded uniform sampling, deterministic buffers and generator lifecycle controls. |
+| Page protection changes | ✅ Supported | `raw_allocator::protect` changes the access mode of a guarded allocation. |
+| Random data | ✅ Supported | `random_fill` fills a span with secure random bytes or with deterministic bytes from a typed seed. |
+| Other RNG operations | ✅ Supported | `random_uint32` and `random_uniform` generate integers, and `random_stir` and `random_close` manage generator resources. |
 
 ## Secret-key cryptography
 

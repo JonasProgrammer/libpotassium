@@ -7,7 +7,7 @@ import std;
 
 /// @defgroup potassium_memory Secure memory
 /// @ingroup potassium_core
-/// @brief Guarded allocations, memory locking, and explicit wiping.
+/// @brief Guarded allocations, page protection, memory locking, and explicit wiping.
 
 namespace potassium
 {
@@ -16,6 +16,17 @@ namespace detail
 {
 inline constexpr std::size_t safe_alignment = 1024;
 }
+
+/// @ingroup potassium_memory
+/// Access permitted to a guarded heap allocation.
+export enum class memory_protection {
+    /// Disallow both reads and writes.
+    no_access,
+    /// Permit reads only.
+    read_only,
+    /// Permit reads and writes.
+    read_write,
+};
 
 /// @ingroup potassium_memory
 /// @brief Guarded heap storage for sensitive data.
@@ -57,6 +68,11 @@ export struct raw_allocator
     /// @param element_size Number of bytes per element.
     /// @see deallocate(void*, size_type)
     [[nodiscard]] static void* allocate_raw(size_type count, size_type element_size, std::nothrow_t const&) noexcept;
+
+    /// Change page protection for the entire allocation.
+    /// @pre @p ptr is the non-null base address of a live allocation from @c allocate_raw.
+    /// @return True on success, or false if protection could not be changed.
+    [[nodiscard]] static bool protect(void* ptr, memory_protection protection) noexcept;
 
     /// @brief Wipes and releases storage.
     /// @param ptr Pointer to release, or null.

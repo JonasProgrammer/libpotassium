@@ -80,7 +80,7 @@ var NAVTREEINDEX1 =
 "conceptpotassium_1_1contrib_1_1noise_1_1HashFunction.html":[2,3,1,1,2],
 "conceptpotassium_1_1contrib_1_1noise_1_1valid__pattern.html":[2,3,1,0,0],
 "conceptpotassium_1_1detail_1_1AuthenticatedEncryptionTraits.html":[5,0,2,0],
-"conceptpotassium_1_1detail_1_1HasDefaultKeyGenerator.html":[3,0,5,29],
+"conceptpotassium_1_1detail_1_1HasDefaultKeyGenerator.html":[3,0,5,30],
 "conceptpotassium_1_1detail_1_1HasDefaultKeyGenerator.html":[5,0,2,2],
 "conceptpotassium_1_1detail_1_1HasPublicKeySize.html":[5,0,2,1],
 "conceptpotassium_1_1hash_1_1Hasher.html":[3,0,7,38],

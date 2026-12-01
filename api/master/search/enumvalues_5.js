@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['push_0',['push',['../group__potassium__secretstream.html#gga08ae4c0da1bccf0dda80b0c4fafe4554a21a361d96e3e13f5f109748c2a9d2434',1,'potassium::secretstream']]]
+  ['no_5faccess_0',['no_access',['../group__potassium__memory.html#ggabc3b15d4bcb55d9bb147cf4814e862f4a1f10cb8847408f7122a1c4bfdc2d85ee',1,'potassium']]]
 ];

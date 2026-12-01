@@ -26,6 +26,16 @@
       }
     },
     {
+      "name": "clion-sanitizers",
+      "displayName": "CLion Debug with ASan and UBSan",
+      "inherits": "sanitizers",
+      "vendor": {
+        "jetbrains.com/clion": {
+          "toolchain": "libpotassium"
+        }
+      }
+    },
+    {
       "name": "clion-docs",
       "displayName": "CLion Doxygen documentation",
       "inherits": "docs",
@@ -48,9 +58,21 @@
       "configurePreset": "clion-release"
     },
     {
+      "name": "clion-sanitizers",
+      "inherits": "sanitizers",
+      "configurePreset": "clion-sanitizers"
+    },
+    {
       "name": "clion-docs",
       "inherits": "docs",
       "configurePreset": "clion-docs"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "clion-sanitizers",
+      "inherits": "sanitizers",
+      "configurePreset": "clion-sanitizers"
     }
   ]
 }

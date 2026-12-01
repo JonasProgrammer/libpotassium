@@ -58,10 +58,10 @@ struct backend<hmac_sha512256>
     static constexpr auto final = crypto_auth_hmacsha512256_final;
 };
 
-unsigned char const* message_data(std::span<std::byte const> message) noexcept
+unsigned char const* input_data(std::span<std::byte const> input) noexcept
 {
     static constexpr unsigned char empty{};
-    return message.empty() ? &empty : sodium_bytes(message.data());
+    return input.empty() ? &empty : sodium_bytes(input.data());
 }
 
 }  // namespace
@@ -71,13 +71,13 @@ namespace detail
 template <hmac_algorithm A>
 void hmac_ops<A>::init(state_type& state, std::span<std::byte const> key) noexcept
 {
-    check_status(backend<A>::init(&state, sodium_bytes(key.data()), key.size()));
+    check_status(backend<A>::init(&state, input_data(key), key.size()));
 }
 
 template <hmac_algorithm A>
 void hmac_ops<A>::update(state_type& state, std::span<std::byte const> message) noexcept
 {
-    check_status(backend<A>::update(&state, message_data(message), message.size()));
+    check_status(backend<A>::update(&state, input_data(message), message.size()));
 }
 
 template <hmac_algorithm A>
@@ -89,13 +89,13 @@ void hmac_ops<A>::final(state_type& state, output_type tag) noexcept
 template <hmac_algorithm A>
 void hmac_ops<A>::authenticate(key_type key, std::span<std::byte const> message, output_type tag) noexcept
 {
-    check_status(backend<A>::authenticate(sodium_bytes(tag.data()), message_data(message), message.size(), sodium_bytes(key.bytes().data())));
+    check_status(backend<A>::authenticate(sodium_bytes(tag.data()), input_data(message), message.size(), sodium_bytes(key.bytes().data())));
 }
 
 template <hmac_algorithm A>
 bool hmac_ops<A>::verify(key_type key, std::span<std::byte const> message, std::span<std::byte const, auth_traits<A>::tag_size> tag) noexcept
 {
-    return backend<A>::verify(sodium_bytes(tag.data()), message_data(message), message.size(), sodium_bytes(key.bytes().data())) == 0;
+    return backend<A>::verify(sodium_bytes(tag.data()), input_data(message), message.size(), sodium_bytes(key.bytes().data())) == 0;
 }
 
 template struct hmac_ops<hmac_sha256>;

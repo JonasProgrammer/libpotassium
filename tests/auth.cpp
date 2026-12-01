@@ -86,7 +86,8 @@ template <class State, class Init, class Update, class Final>
 void reference_stream(Init init, Update update, Final final, std::span<unsigned char const> key, std::span<unsigned char const> message, std::span<unsigned char> tag)
 {
     State state;
-    REQUIRE(init(&state, key.data(), key.size()) == 0);
+    constexpr unsigned char empty{};
+    REQUIRE(init(&state, key.empty() ? &empty : key.data(), key.size()) == 0);
     REQUIRE(update(&state, message.data(), message.size()) == 0);
     REQUIRE(final(&state, tag.data()) == 0);
 }

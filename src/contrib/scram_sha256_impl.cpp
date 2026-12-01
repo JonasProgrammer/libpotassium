@@ -28,10 +28,9 @@ void xor_into(key_destination out, key_bytes bytes) noexcept
 void derive_salted_password(std::span<std::byte const> password, std::span<std::byte const> salt, std::uint32_t iterations, key_destination out) noexcept
 {
     constexpr std::array block_number{std::byte{0}, std::byte{0}, std::byte{0}, std::byte{1}};
-    constexpr std::array empty_key{std::byte{0}};
     hmac_state keyed;
     hmac_state work;
-    hmac::init(keyed.get(), password.empty() ? std::span{empty_key}.first(0) : password);
+    hmac::init(keyed.get(), password);
 
     // PBKDF2 needs one block of SHA-256 output for a SCRAM salted password.
     key_buffer_storage<hmac_key> block{for_overwrite};

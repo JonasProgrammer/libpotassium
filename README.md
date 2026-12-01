@@ -41,6 +41,7 @@ See the [Contrib documentation](docs/CONTRIB.md) for usage details.
 ## Build and test
 
 Use CMake 4.5 or newer, Ninja 1.11 or newer, development files for libsodium 1.0.22 or newer, and a C++26 toolchain whose `std` module exports `std::indirect` and whose compiler supports deleted functions with reasons.
+Use a libsodium build with page-backed secure allocations when relying on automatic wiping of guarded heap storage on release.
 The test suite requires Catch2 v3, which is available in the full Nix development shell.
 To configure without the test suite, pass `-DBUILD_TESTING=OFF`.
 See [HACKING.md](HACKING.md) for the pinned Nix development shell, toolchain details, and CLion setup.

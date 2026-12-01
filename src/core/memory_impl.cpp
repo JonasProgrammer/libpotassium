@@ -74,16 +74,20 @@ mlock_guard::~mlock_guard()
 void* memory_resource::do_allocate(std::size_t bytes, std::size_t alignment)
 {
     assert(std::has_single_bit(alignment));
-    if (alignment > detail::safe_alignment) [[unlikely]]
+    if (alignment > detail::resource_alignment_limit) [[unlikely]]
         throw std::bad_alloc{};
 
-    // Libsodium places the end of the allocation at a page boundary.
+    // Libsodium's page-backed allocator places the end of the allocation at a page boundary.
     auto const remainder = bytes % alignment;
     auto const padding = remainder == 0 ? 0 : alignment - remainder;
     if (bytes > std::numeric_limits<std::size_t>::max() - padding) throw std::bad_alloc{};
 
     auto* ptr = raw_allocator::allocate_raw(bytes + padding);
-    assert(reinterpret_cast<std::uintptr_t>(ptr) % alignment == 0);
+    if (reinterpret_cast<std::uintptr_t>(ptr) % alignment != 0) [[unlikely]]
+    {
+        raw_allocator::deallocate(ptr, bytes + padding);
+        throw std::bad_alloc{};
+    }
     return ptr;
 }
 

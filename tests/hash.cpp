@@ -330,10 +330,12 @@ TEST_CASE("Hash stream factories report allocation failure", "[hash]")
     auto failed_unkeyed = h::make_hasher<default_hash, failing_storage>(std::nothrow);
     REQUIRE_FALSE(failed_unkeyed.has_value());
     CHECK(failed_unkeyed.error() == potassium::errc::allocation_failed);
+    CHECK_THROWS_AS((h::make_hasher<default_hash, failing_storage>()), std::bad_alloc);
 }
 
 TEST_CASE("Unkeyed hashing supports guarded state storage", "[hash]")
 {
+    CHECK(h::make_hasher<default_hash>().finalize() == h::hash<default_hash>({}));
     auto guarded = h::make_hasher<default_hash, h::guarded_hash_state<State>>(std::nothrow);
     REQUIRE(guarded.has_value());
     CHECK(std::move(*guarded).finalize() == h::hash<default_hash>({}));

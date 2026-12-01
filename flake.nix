@@ -48,6 +48,8 @@
 
         buildInputs = [
           pkgs.catch2_3
+          # ASan and UBSan runtimes from the selected GCC.
+          selectedStdenv.cc.cc.lib
         ];
       };
     in

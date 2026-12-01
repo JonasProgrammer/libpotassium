@@ -34,6 +34,16 @@
       }
     },
     {
+      "name": "sanitizers",
+      "displayName": "Debug with ASan and UBSan",
+      "inherits": "debug",
+      "cacheVariables": {
+        "BUILD_TESTING": true,
+        "LIBPOTASSIUM_BUILD_EXAMPLES": true,
+        "CMAKE_CXX_FLAGS": "-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=undefined"
+      }
+    },
+    {
       "name": "docs",
       "displayName": "Doxygen documentation",
       "inherits": "debug",
@@ -52,12 +62,21 @@
       "configurePreset": "release"
     },
     {
+      "name": "sanitizers",
+      "configurePreset": "sanitizers"
+    },
+    {
       "name": "docs",
       "configurePreset": "docs",
       "targets": ["potassium_docs"]
     }
   ],
   "testPresets": [
+    {
+      "name": "sanitizers",
+      "inherits": "debug",
+      "configurePreset": "sanitizers"
+    },
     {
       "name": "debug",
       "configurePreset": "debug",

@@ -13,11 +13,19 @@ See the [CMake 4.5 release notes](https://cmake.org/cmake/help/v4.5/release/4.5.
 
 The repository flake provides GCC 16 with libstdc++, CMake 4.5, Ninja, and libsodium for x86_64 Linux.
 The flake takes CMake from the pinned nixpkgs staging input.
-The full shell also provides Catch2 v3 for the test suite and Doxygen for the documentation.
+The full shell also provides Catch2 v3 for the test suite, Doxygen for the documentation, and the GCC runtimes for ASan and UBSan.
 Use the checked-in `flake.lock` to reproduce the development environment.
 
 ```sh
 nix --extra-experimental-features 'nix-command flakes' develop .#full
+```
+
+Run the tests and examples with ASan and UBSan from the full shell.
+
+```sh
+cmake --preset sanitizers
+cmake --build --preset sanitizers
+ctest --preset sanitizers
 ```
 
 In a Git checkout, Nix only sees tracked files when it evaluates the Git-backed flake.
@@ -59,7 +67,7 @@ See [CLion toolchain setup](https://www.jetbrains.com/help/clion/how-to-create-t
 
 ### Example presets for a custom CLion toolchain
 
-The [CMakeUserPresets.example.json](CMakeUserPresets.example.json) example extends the shared `debug`, `release`, and `docs` presets with profiles that select a CLion toolchain named `libpotassium`.
+The [CMakeUserPresets.example.json](CMakeUserPresets.example.json) example extends the shared `debug`, `release`, `sanitizers`, and `docs` presets with profiles that select a CLion toolchain named `libpotassium`.
 Name the toolchain you configured above `libpotassium`, or change each `toolchain` value in your local copy to match your toolchain's name in CLion.
 The toolchain must make Doxygen available to build the `clion-docs` preset.
 
@@ -69,7 +77,7 @@ If you do not have a `CMakeUserPresets.json` in the project root, copy the examp
 cp CMakeUserPresets.example.json CMakeUserPresets.json
 ```
 
-If you already have a `CMakeUserPresets.json`, merge the example's configure and build presets into it and use schema version 10.
+If you already have a `CMakeUserPresets.json`, merge the example's presets into it and use schema version 10.
 Git ignores `CMakeUserPresets.json` so you can keep your toolchain settings local.
 Reload the CMake project in CLion and enable the desired `clion-*` profile under **Settings > Build, Execution, Deployment > CMake**.
 See [CLion's CMake presets documentation](https://www.jetbrains.com/help/clion/cmake-presets.html).

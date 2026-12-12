@@ -54,6 +54,96 @@ ctest --preset debug
 
 Use `release` in the same commands for an optimized build in `build/release`.
 
+## Using libpotassium
+
+Choose one integration method per build.
+All methods expose the same targets to C++ applications.
+
+- Link `potassium::potassium` for `import potassium;` or individual modules.
+  Application sources need no sodium headers.
+  The library still depends on libsodium, and static builds propagate the required link dependency.
+- Link `potassium::sodium` to also include `<sodium.h>` and call libsodium directly.
+  This target exposes the same sodium dependency used by the library.
+- Link `potassium::noise` for `import potassium.contrib.noise;`.
+  This separate library links the core library publicly.
+
+### Install and find the package
+
+After building, install to a prefix and pass that prefix to the consuming project.
+
+```sh
+cmake --install build/debug --prefix "$PWD/prefix"
+cmake -S tests/consumer -B build/consumer -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="$PWD/prefix"
+cmake --build build/consumer
+```
+
+In a consumer using CMake 4.5 or newer with CXX enabled, link the desired target.
+
+```cmake
+find_package(libpotassium CONFIG REQUIRED)
+target_link_libraries(application PRIVATE potassium::potassium)
+```
+
+All three targets are available without selecting components.
+Use `find_package(libpotassium CONFIG REQUIRED COMPONENTS sodium)` to request interoperability explicitly.
+Use `find_package(libpotassium CONFIG REQUIRED COMPONENTS noise)` to request Noise explicitly.
+Versioned requests require the same release, for example `find_package(libpotassium 0.1.0 EXACT CONFIG REQUIRED)`.
+There is no cross-release ABI guarantee or shared library version suffix.
+
+Use relative GNUInstallDirs paths to retain relocatability.
+CMake installs module sources under `CMAKE_INSTALL_INCLUDEDIR/potassium/modules` and package files under `CMAKE_INSTALL_LIBDIR/cmake/libpotassium`.
+Use the same module-capable toolchain and compatible build configuration as the library (tested with GCC 16, libstdc++ and Ninja).
+Keep C++ module scanning enabled.
+CMake rebuilds binary module interfaces (BMIs) from installed sources using the consumer toolchain.
+That step requires sodium development files even for core-only applications.
+The installed `potassium.internal` module supplies public interfaces with implementation details and is unsupported for application use.
+
+### Build from a parent project
+
+With a source checkout inside the parent project, use either a subdirectory
+
+```cmake
+add_subdirectory(external/libpotassium)
+target_link_libraries(application PRIVATE potassium::potassium)
+```
+
+or FetchContent with a local source directory.
+
+```cmake
+include(FetchContent)
+FetchContent_Declare(libpotassium SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/external/libpotassium")
+FetchContent_MakeAvailable(libpotassium)
+target_link_libraries(application PRIVATE potassium::sodium)
+```
+
+All three targets require C++26 for consumers.
+The independent project in `tests/consumer` accepts `-DCONSUMER_MODE=subdirectory` or `-DCONSUMER_MODE=fetch` to test these paths with this checkout.
+
+### Selecting libsodium
+
+Before adding or finding libpotassium, set `LIBPOTASSIUM_SODIUM_TARGET` to the name of an existing compatible target to override discovery.
+The caller certifies libsodium 1.0.22 or newer and ABI compatibility when using this override.
+CMake target names alone provide no reliable version check.
+Otherwise discovery tries versioned CMake configs for `libsodium` (`libsodium::libsodium`) and `unofficial-sodium` (`unofficial-sodium::sodium`), then pkg-config for `libsodium>=1.0.22`.
+No sodium sources are downloaded or bundled.
+Installed packages repeat discovery locally, so supply the override again if a custom installation requires it.
+
+### Build options
+
+| Option | Standalone default | Embedded default |
+| --- | --- | --- |
+| `LIBPOTASSIUM_BUILD_EXAMPLES` | ON | OFF |
+| `LIBPOTASSIUM_BUILD_TESTS` | `BUILD_TESTING` | OFF |
+| `LIBPOTASSIUM_BUILD_DOCS` | OFF | OFF |
+| `LIBPOTASSIUM_INSTALL` | ON | OFF |
+| `LIBPOTASSIUM_HASH_ASSERTS` | OFF (ON in the debug preset) | OFF |
+
+Set options before the first configuration.
+For embedded test discovery, enable testing in the top-level parent and set `LIBPOTASSIUM_BUILD_TESTS=ON`.
+Hash assertions propagate through the public targets to keep module builds consistent.
+Use `BUILD_SHARED_LIBS=ON` for shared builds or OFF for static builds (the default).
+Windows support is best-effort and static builds are recommended there.
+
 ## Examples
 
 Each example builds as `potassium_example_<topic>` and runs as part of CTest when tests are enabled.

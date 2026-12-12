@@ -9,15 +9,39 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_CXX_SCAN_FOR_MODULES ON)
 
-find_package(PkgConfig REQUIRED)
-pkg_check_modules(libsodium REQUIRED IMPORTED_TARGET libsodium libsodium>=1.0.22)
+if (TARGET potassium::potassium OR TARGET potassium::sodium)
+    message(FATAL_ERROR "Another libpotassium instance is already available")
+endif ()
+
+set(_potassium_tests_default OFF)
+if (PROJECT_IS_TOP_LEVEL)
+    include(CTest)
+    set(_potassium_tests_default "${BUILD_TESTING}")
+endif ()
+option(LIBPOTASSIUM_BUILD_TESTS "Enable tests" "${_potassium_tests_default}")
+option(LIBPOTASSIUM_BUILD_EXAMPLES "Enable the examples" "${PROJECT_IS_TOP_LEVEL}")
+option(LIBPOTASSIUM_BUILD_DOCS "Enable the Doxygen documentation target" OFF)
+option(LIBPOTASSIUM_INSTALL "Install the library and CMake package" "${PROJECT_IS_TOP_LEVEL}")
+option(LIBPOTASSIUM_HASH_ASSERTS "Enable hash assertions" OFF)
+
+include(cmake/PotassiumDependencies.cmake)
+_libpotassium_find_sodium()
+if (NOT TARGET libpotassium::sodium_dependency)
+    message(FATAL_ERROR "Expected libsodium >= 1.0.22 or a valid LIBPOTASSIUM_SODIUM_TARGET")
+endif ()
 
 configure_file(src/base.cpp.in generated/base.cpp @ONLY)
 
 add_library(potassium)
+add_library(potassium_sodium INTERFACE)
+add_library(potassium::potassium ALIAS potassium)
+add_library(potassium::sodium ALIAS potassium_sodium)
+set_target_properties(potassium_sodium PROPERTIES EXPORT_NAME sodium)
+
 target_compile_features(potassium PUBLIC cxx_std_26)
 target_sources(potassium PUBLIC
         FILE_SET CXX_MODULES
+        BASE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/src"
         FILES
         # entry
         src/libpotassium.cpp
@@ -36,6 +60,7 @@ target_sources(potassium PUBLIC
         src/core/memory.cpp
         src/dh/dh.cpp
         src/hash/hash.cpp
+        # Imported by public interfaces, but not a supported API.
         src/internal/internal.cpp
         src/kdf/kdf.cpp
         src/kem/kem.cpp
@@ -63,7 +88,10 @@ target_sources(potassium PUBLIC
         src/secretstream/secretstream_impl.cpp
         src/sign/sign_impl.cpp
 )
-target_link_libraries(potassium PUBLIC PkgConfig::libsodium)
+target_link_libraries(potassium PRIVATE libpotassium::sodium_dependency)
+target_link_libraries(potassium_sodium INTERFACE potassium libpotassium::sodium_dependency)
+# CMake 4.5 needs a direct dependency to generate imported module BMIs.
+set_property(TARGET potassium_sodium PROPERTY INTERFACE_LINK_LIBRARIES_DIRECT potassium::potassium)
 
 add_subdirectory(src/contrib/noise)
 
@@ -71,28 +99,23 @@ if (LIBPOTASSIUM_HASH_ASSERTS)
     target_compile_definitions(potassium PUBLIC POTASSIUM_HASH_ASSERTS)
 endif ()
 
-option(LIBPOTASSIUM_BUILD_DOCS "Enable the Doxygen documentation target" OFF)
 if (LIBPOTASSIUM_BUILD_DOCS)
     include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/DoxygenSetup.cmake")
 endif ()
 
-option(LIBPOTASSIUM_BUILD_EXAMPLES "Enable the examples" "${PROJECT_IS_TOP_LEVEL}")
 if (LIBPOTASSIUM_BUILD_EXAMPLES)
     set(LIBPOTASSIUM_EXAMPLE_TOPICS init core aead auth box hash kem scram_sha256 scram_sha256_plus secretbox secretstream sign)
     foreach (topic IN LISTS LIBPOTASSIUM_EXAMPLE_TOPICS)
         add_executable(potassium_example_${topic} examples/${topic}.cpp)
-        target_link_libraries(potassium_example_${topic} PRIVATE potassium)
+        target_link_libraries(potassium_example_${topic} PRIVATE potassium::potassium)
     endforeach ()
-endif()
-
-option(LIBPOTASSIUM_BUILD_TESTS "Enable tests" OFF)
-if (PROJECT_IS_TOP_LEVEL)
-    # make BUILD_TESTING variable available
-    include(CTest)
-    #  prevent double inclusion
-    set(LIBPOTASSIUM_CTEST_INCLUDED ON)
 endif ()
 
-if ((PROJECT_IS_TOP_LEVEL AND BUILD_TESTING) OR LIBPOTASSIUM_BUILD_TESTS)
+if (LIBPOTASSIUM_BUILD_TESTS)
+    enable_testing()
     add_subdirectory(tests)
+endif ()
+
+if (LIBPOTASSIUM_INSTALL)
+    include(cmake/PotassiumInstall.cmake)
 endif ()

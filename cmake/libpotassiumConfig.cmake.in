@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 libpotassium team
+# SPDX-License-Identifier: BSL-1.0
+
+@PACKAGE_INIT@
+
+if (TARGET potassium::potassium)
+    get_target_property(_potassium_config potassium::potassium LIBPOTASSIUM_CONFIG)
+    if (NOT _potassium_config STREQUAL CMAKE_CURRENT_LIST_FILE)
+        set(libpotassium_FOUND FALSE)
+        set(libpotassium_NOT_FOUND_MESSAGE "Another libpotassium instance is already available")
+        return()
+    endif ()
+endif ()
+
+include("${CMAKE_CURRENT_LIST_DIR}/PotassiumDependencies.cmake")
+_libpotassium_find_sodium()
+if (NOT TARGET libpotassium::sodium_dependency)
+    set(libpotassium_FOUND FALSE)
+    set(libpotassium_NOT_FOUND_MESSAGE "Expected libsodium >= 1.0.22 or a valid LIBPOTASSIUM_SODIUM_TARGET")
+    return()
+endif ()
+
+include("${CMAKE_CURRENT_LIST_DIR}/libpotassiumTargets.cmake")
+set_property(TARGET potassium::potassium PROPERTY LIBPOTASSIUM_CONFIG "${CMAKE_CURRENT_LIST_FILE}")
+set(libpotassium_sodium_FOUND TRUE)
+set(libpotassium_noise_FOUND TRUE)
+check_required_components(libpotassium)

@@ -22,7 +22,7 @@
 {"@context":"https://schema.org","@type":"WebPage","description":"WIP. Opinoinated libsodium wrapper in C++.","headline":"libpotassium","url":"https://jonasprogrammer.github.io/libpotassium/docs/design/noise.html"}</script>
 <!-- End Jekyll SEO tag -->
 
-    <link rel="stylesheet" href="/libpotassium/assets/css/style.css?v=6ae4889a0b8e7e729f61b376ecb59ca6c74ef44e">
+    <link rel="stylesheet" href="/libpotassium/assets/css/style.css?v=31f018651748fc4006abc38d0ade961be3e33f05">
     <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
 
 <!-- Setup Google Analytics -->
@@ -56,13 +56,11 @@ The protocol baseline is <a href="https://noiseprotocol.org/noise_rev34.pdf">The
 <h2 id="module-and-build-boundary">Module and build boundary</h2>
 
 <p>The public API is in the named module <code class="language-plaintext highlighter-rouge">potassium.contrib.noise</code>, namespace <code class="language-plaintext highlighter-rouge">potassium::contrib::noise</code>, with sources under <code class="language-plaintext highlighter-rouge">src/contrib/noise/</code>.
-The module has its own <code class="language-plaintext highlighter-rouge">potassium_noise</code> CMake library with a public <code class="language-plaintext highlighter-rouge">CXX_MODULES</code> file set, public C++26 compile feature, and <code class="language-plaintext highlighter-rouge">target_link_libraries(potassium_noise PUBLIC potassium)</code>.
-A consumer links <code class="language-plaintext highlighter-rouge">potassium_noise</code> and writes <code class="language-plaintext highlighter-rouge">import potassium.contrib.noise;</code>.
-Keep imports from <code class="language-plaintext highlighter-rouge">potassium</code> and <code class="language-plaintext highlighter-rouge">potassium.contrib</code> to Noise out of the dependency graph so the existing target can build alone and Noise can build against its public interfaces.
+The separate <code class="language-plaintext highlighter-rouge">potassium::noise</code> library links publicly to <code class="language-plaintext highlighter-rouge">potassium::potassium</code>.
+A consumer links <code class="language-plaintext highlighter-rouge">potassium::noise</code> and writes <code class="language-plaintext highlighter-rouge">import potassium.contrib.noise;</code>.
+Neither <code class="language-plaintext highlighter-rouge">potassium</code> nor <code class="language-plaintext highlighter-rouge">potassium.contrib</code> imports Noise.
 Noise imports <code class="language-plaintext highlighter-rouge">std</code> and public potassium primitive modules by name.
-Only libpotassium’s primitive implementations call the backend.
-A downstream target needs only <code class="language-plaintext highlighter-rouge">target_link_libraries(app PRIVATE potassium_noise)</code> to consume the module.
-Moving this source directory and target to a separate project would require a discoverable libpotassium target and compatible module toolchain.</p>
+Only libpotassium’s primitive implementations call the backend.</p>
 
 <h2 id="message-boundary">Message boundary</h2>
 
@@ -452,8 +450,8 @@ Verify that a failure in a late field cannot publish a successful step or leave 
   <tbody>
     <tr>
       <td>D1</td>
-      <td>Give Noise a separate target and explicit import from the outset.</td>
-      <td>Extraction preserves the import path and existing consumers do not acquire a reverse dependency, at the cost of an extra link target.</td>
+      <td>Give Noise a separate target and explicit import.</td>
+      <td>Core consumers can use the library without linking Noise.</td>
     </tr>
     <tr>
       <td>D2</td>

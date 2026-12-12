@@ -2,7 +2,7 @@
 
 ## Noise
 
-Link `potassium_noise` and import `potassium.contrib.noise` for experimental Noise handshakes and ordered transport.
+Link `potassium::noise` and import `potassium.contrib.noise` for experimental Noise handshakes and ordered transport.
 Choose a pattern such as `potassium::contrib::noise::xx` explicitly and supply one span per public-key or payload field.
 The default suite is `25519_ChaChaPoly_SHA256`.
 The [Noise design](design/noise.md) describes custom patterns, provider contracts, peer identity checks and storage reuse.

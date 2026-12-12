@@ -13,13 +13,11 @@ The protocol baseline is [The Noise Protocol Framework, revision 34](https://noi
 ## Module and build boundary
 
 The public API is in the named module `potassium.contrib.noise`, namespace `potassium::contrib::noise`, with sources under `src/contrib/noise/`.
-The module has its own `potassium_noise` CMake library with a public `CXX_MODULES` file set, public C++26 compile feature, and `target_link_libraries(potassium_noise PUBLIC potassium)`.
-A consumer links `potassium_noise` and writes `import potassium.contrib.noise;`.
-Keep imports from `potassium` and `potassium.contrib` to Noise out of the dependency graph so the existing target can build alone and Noise can build against its public interfaces.
+The separate `potassium::noise` library links publicly to `potassium::potassium`.
+A consumer links `potassium::noise` and writes `import potassium.contrib.noise;`.
+Neither `potassium` nor `potassium.contrib` imports Noise.
 Noise imports `std` and public potassium primitive modules by name.
 Only libpotassium's primitive implementations call the backend.
-A downstream target needs only `target_link_libraries(app PRIVATE potassium_noise)` to consume the module.
-Moving this source directory and target to a separate project would require a discoverable libpotassium target and compatible module toolchain.
 
 ## Message boundary
 
@@ -307,7 +305,7 @@ bool run_xx(auto const& parameters, auto const& expected_responder, auto send_fi
 
 | ID | Choice | Reason and cost |
 | --- | --- | --- |
-| D1 | Give Noise a separate target and explicit import from the outset. | Extraction preserves the import path and existing consumers do not acquire a reverse dependency, at the cost of an extra link target. |
+| D1 | Give Noise a separate target and explicit import. | Core consumers can use the library without linking Noise. |
 | D2 | Require an explicit pattern and default the three algorithms. | Choosing a pattern determines peer authentication and the safety of early payloads, while the exact suite can have a stable interoperable default. |
 | D3 | Describe patterns and suites at compile time. | Both roles can use one validated description and fixed-size storage, while applications negotiating several suites must dispatch among compiled choices. |
 | D4 | Ship the base one-way and fundamental interactive patterns first. | These exercise pre-messages, both directions and the full base DH token set, while PSKs and fallback each need additional state and validation. |

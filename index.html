@@ -22,7 +22,7 @@
 {"@context":"https://schema.org","@type":"WebSite","description":"WIP. Opinoinated libsodium wrapper in C++.","headline":"libpotassium","name":"libpotassium","url":"https://jonasprogrammer.github.io/libpotassium/"}</script>
 <!-- End Jekyll SEO tag -->
 
-    <link rel="stylesheet" href="/libpotassium/assets/css/style.css?v=6ae4889a0b8e7e729f61b376ecb59ca6c74ef44e">
+    <link rel="stylesheet" href="/libpotassium/assets/css/style.css?v=31f018651748fc4006abc38d0ade961be3e33f05">
     <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
 
 <!-- Setup Google Analytics -->
@@ -141,6 +141,123 @@ ctest <span class="nt">--preset</span> debug
 </code></pre></div></div>
 
 <p>Use <code class="language-plaintext highlighter-rouge">release</code> in the same commands for an optimized build in <code class="language-plaintext highlighter-rouge">build/release</code>.</p>
+
+<h2 id="using-libpotassium">Using libpotassium</h2>
+
+<p>Choose one integration method per build.
+All methods expose the same targets to C++ applications.</p>
+
+<ul>
+  <li>Link <code class="language-plaintext highlighter-rouge">potassium::potassium</code> for <code class="language-plaintext highlighter-rouge">import potassium;</code> or individual modules.
+Application sources need no sodium headers.
+The library still depends on libsodium, and static builds propagate the required link dependency.</li>
+  <li>Link <code class="language-plaintext highlighter-rouge">potassium::sodium</code> to also include <code class="language-plaintext highlighter-rouge">&lt;sodium.h&gt;</code> and call libsodium directly.
+This target exposes the same sodium dependency used by the library.</li>
+  <li>Link <code class="language-plaintext highlighter-rouge">potassium::noise</code> for <code class="language-plaintext highlighter-rouge">import potassium.contrib.noise;</code>.
+This separate library links the core library publicly.</li>
+</ul>
+
+<h3 id="install-and-find-the-package">Install and find the package</h3>
+
+<p>After building, install to a prefix and pass that prefix to the consuming project.</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>cmake <span class="nt">--install</span> build/debug <span class="nt">--prefix</span> <span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/prefix"</span>
+cmake <span class="nt">-S</span> tests/consumer <span class="nt">-B</span> build/consumer <span class="nt">-G</span> Ninja <span class="nt">-DCMAKE_BUILD_TYPE</span><span class="o">=</span>Debug <span class="nt">-DCMAKE_PREFIX_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/prefix"</span>
+cmake <span class="nt">--build</span> build/consumer
+</code></pre></div></div>
+
+<p>In a consumer using CMake 4.5 or newer with CXX enabled, link the desired target.</p>
+
+<div class="language-cmake highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">find_package</span><span class="p">(</span>libpotassium CONFIG REQUIRED<span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span>application PRIVATE potassium::potassium<span class="p">)</span>
+</code></pre></div></div>
+
+<p>All three targets are available without selecting components.
+Use <code class="language-plaintext highlighter-rouge">find_package(libpotassium CONFIG REQUIRED COMPONENTS sodium)</code> to request interoperability explicitly.
+Use <code class="language-plaintext highlighter-rouge">find_package(libpotassium CONFIG REQUIRED COMPONENTS noise)</code> to request Noise explicitly.
+Versioned requests require the same release, for example <code class="language-plaintext highlighter-rouge">find_package(libpotassium 0.1.0 EXACT CONFIG REQUIRED)</code>.
+There is no cross-release ABI guarantee or shared library version suffix.</p>
+
+<p>Use relative GNUInstallDirs paths to retain relocatability.
+CMake installs module sources under <code class="language-plaintext highlighter-rouge">CMAKE_INSTALL_INCLUDEDIR/potassium/modules</code> and package files under <code class="language-plaintext highlighter-rouge">CMAKE_INSTALL_LIBDIR/cmake/libpotassium</code>.
+Use the same module-capable toolchain and compatible build configuration as the library (tested with GCC 16, libstdc++ and Ninja).
+Keep C++ module scanning enabled.
+CMake rebuilds binary module interfaces (BMIs) from installed sources using the consumer toolchain.
+That step requires sodium development files even for core-only applications.
+The installed <code class="language-plaintext highlighter-rouge">potassium.internal</code> module supplies public interfaces with implementation details and is unsupported for application use.</p>
+
+<h3 id="build-from-a-parent-project">Build from a parent project</h3>
+
+<p>With a source checkout inside the parent project, use either a subdirectory</p>
+
+<div class="language-cmake highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">add_subdirectory</span><span class="p">(</span>external/libpotassium<span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span>application PRIVATE potassium::potassium<span class="p">)</span>
+</code></pre></div></div>
+
+<p>or FetchContent with a local source directory.</p>
+
+<div class="language-cmake highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">include</span><span class="p">(</span>FetchContent<span class="p">)</span>
+<span class="nf">FetchContent_Declare</span><span class="p">(</span>libpotassium SOURCE_DIR <span class="s2">"</span><span class="si">${</span><span class="nv">CMAKE_CURRENT_SOURCE_DIR</span><span class="si">}</span><span class="s2">/external/libpotassium"</span><span class="p">)</span>
+<span class="nf">FetchContent_MakeAvailable</span><span class="p">(</span>libpotassium<span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span>application PRIVATE potassium::sodium<span class="p">)</span>
+</code></pre></div></div>
+
+<p>All three targets require C++26 for consumers.
+The independent project in <code class="language-plaintext highlighter-rouge">tests/consumer</code> accepts <code class="language-plaintext highlighter-rouge">-DCONSUMER_MODE=subdirectory</code> or <code class="language-plaintext highlighter-rouge">-DCONSUMER_MODE=fetch</code> to test these paths with this checkout.</p>
+
+<h3 id="selecting-libsodium">Selecting libsodium</h3>
+
+<p>Before adding or finding libpotassium, set <code class="language-plaintext highlighter-rouge">LIBPOTASSIUM_SODIUM_TARGET</code> to the name of an existing compatible target to override discovery.
+The caller certifies libsodium 1.0.22 or newer and ABI compatibility when using this override.
+CMake target names alone provide no reliable version check.
+Otherwise discovery tries versioned CMake configs for <code class="language-plaintext highlighter-rouge">libsodium</code> (<code class="language-plaintext highlighter-rouge">libsodium::libsodium</code>) and <code class="language-plaintext highlighter-rouge">unofficial-sodium</code> (<code class="language-plaintext highlighter-rouge">unofficial-sodium::sodium</code>), then pkg-config for <code class="language-plaintext highlighter-rouge">libsodium&gt;=1.0.22</code>.
+No sodium sources are downloaded or bundled.
+Installed packages repeat discovery locally, so supply the override again if a custom installation requires it.</p>
+
+<h3 id="build-options">Build options</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Option</th>
+      <th>Standalone default</th>
+      <th>Embedded default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">LIBPOTASSIUM_BUILD_EXAMPLES</code></td>
+      <td>ON</td>
+      <td>OFF</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">LIBPOTASSIUM_BUILD_TESTS</code></td>
+      <td><code class="language-plaintext highlighter-rouge">BUILD_TESTING</code></td>
+      <td>OFF</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">LIBPOTASSIUM_BUILD_DOCS</code></td>
+      <td>OFF</td>
+      <td>OFF</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">LIBPOTASSIUM_INSTALL</code></td>
+      <td>ON</td>
+      <td>OFF</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">LIBPOTASSIUM_HASH_ASSERTS</code></td>
+      <td>OFF (ON in the debug preset)</td>
+      <td>OFF</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Set options before the first configuration.
+For embedded test discovery, enable testing in the top-level parent and set <code class="language-plaintext highlighter-rouge">LIBPOTASSIUM_BUILD_TESTS=ON</code>.
+Hash assertions propagate through the public targets to keep module builds consistent.
+Use <code class="language-plaintext highlighter-rouge">BUILD_SHARED_LIBS=ON</code> for shared builds or OFF for static builds (the default).
+Windows support is best-effort and static builds are recommended there.</p>
 
 <h2 id="examples">Examples</h2>
 

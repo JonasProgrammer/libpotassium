@@ -5,31 +5,22 @@
   description = "Development shell for libpotassium";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-  # For CMake 4.5
-  inputs.nixpkgs-staging = {
-    url = "github:NixOS/nixpkgs/staging";
-    flake = false;
-  };
-
   outputs =
-    { nixpkgs, nixpkgs-staging, ... }:
+    { nixpkgs, ... }:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs { inherit system; };
-      pkgs-staging = import nixpkgs-staging { inherit system; };
       selectedStdenv = pkgs.gcc16Stdenv;
-
-      cmake45 = pkgs.callPackage "${nixpkgs-staging}/pkgs/by-name/cm/cmake/package.nix" { };
 
       mkDevShell = pkgs.mkShell.override {
         stdenv = selectedStdenv;
       };
 
       baseShell = mkDevShell {
-        packages = [
-          cmake45
-          pkgs.ninja
-          pkgs.pkg-config
+        packages = with pkgs; [
+          cmake
+          ninja
+          pkg-config
         ];
 
         buildInputs = [ pkgs.libsodium ];

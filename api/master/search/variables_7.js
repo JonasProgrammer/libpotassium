@@ -1,5 +1,6 @@
 var searchData=
 [
   ['key_5fsize_0',['key_size',['../structpotassium_1_1auth_1_1auth__traits.html#ac6b6ba5e75159ebb885b5b295ae8c2b2',1,'potassium::auth::auth_traits::key_size'],['../structpotassium_1_1algorithm__traits_3_01secretbox_1_1xsalsa20poly1305_01_4.html#a89a1ecd94f82595497c67b656aceb9b6',1,'potassium::algorithm_traits&lt; secretbox::xsalsa20poly1305 &gt;::key_size'],['../structpotassium_1_1algorithm__traits_3_01secretbox_1_1xchacha20poly1305_01_4.html#ae341a9034068c2975fdc6cc3f7398119',1,'potassium::algorithm_traits&lt; secretbox::xchacha20poly1305 &gt;::key_size'],['../structpotassium_1_1contrib_1_1noise_1_1cipher__traits_3_01potassium_1_1aead_1_1chacha20poly1305__ietf_01_4.html#a95f1dfb5bf0e0ef8d8802dd40928f519',1,'potassium::contrib::noise::cipher_traits&lt; potassium::aead::chacha20poly1305_ietf &gt;::key_size'],['../group__potassium__scram__credentials.html#ga8fe88b45a0245373fcd183b2093abcbf',1,'potassium::contrib::scram_sha256::key_size']]],
-  ['kind_1',['kind',['../structpotassium_1_1contrib_1_1noise_1_1public__key__field.html#a7fc6aff1c827518ef923817783210579',1,'potassium::contrib::noise::public_key_field']]]
+  ['key_5fsize_5fv_1',['key_size_v',['../group__potassium__keys.html#ga3b76e3292704396c6cf0d147a811e4d7',1,'potassium']]],
+  ['kind_2',['kind',['../structpotassium_1_1contrib_1_1noise_1_1public__key__field.html#a7fc6aff1c827518ef923817783210579',1,'potassium::contrib::noise::public_key_field']]]
 ];

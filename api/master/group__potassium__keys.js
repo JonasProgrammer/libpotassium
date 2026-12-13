@@ -36,6 +36,7 @@ var group__potassium__keys =
       [ "operator key_ref< KeyTag >", "classpotassium_1_1key__buffer__storage.html#a98a39d5d1b2d8a49c16fd2b00317ff9e", null ]
     ] ],
     [ "potassium::secret_key&lt; KeyTag &gt;", "classpotassium_1_1secret__key.html", [
+      [ "key_tag", "classpotassium_1_1secret__key.html#ab92a9a6b9874605244ecb90cce8306be", null ],
       [ "secret_key", "classpotassium_1_1secret__key.html#a9a184fadb4c6cd97a2cc5d788322729c", null ],
       [ "secret_key", "classpotassium_1_1secret__key.html#ae431c2cb5aa58437bcba18520f108ec2", null ],
       [ "secret_key", "classpotassium_1_1secret__key.html#a6bc746e5f9f9453b3b4fbe33682dcdfd", null ],
@@ -61,6 +62,7 @@ var group__potassium__keys =
     ] ],
     [ "potassium::make_secret_key", "group__potassium__keys.html#gad15446ed0818f2edf770293aad574f33", null ],
     [ "potassium::make_secret_key", "group__potassium__keys.html#ga6232edcdbb9eef9a5a3deb5a1e56c199", null ],
+    [ "potassium::key_size_v", "group__potassium__keys.html#ga3b76e3292704396c6cf0d147a811e4d7", null ],
     [ "potassium::zero", "group__potassium__keys.html#ga8741967ea455a8877b197111a558f3e4", null ],
     [ "potassium::for_overwrite", "group__potassium__keys.html#ga4d455310561137d10ca7c8fc64d486d5", null ]
 ];

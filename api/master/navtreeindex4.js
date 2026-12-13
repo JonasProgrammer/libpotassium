@@ -1,5 +1,7 @@
 var NAVTREEINDEX4 =
 {
+"namespacemembers_func_c.html":[4,1,1,2],
+"namespacemembers_func_d.html":[4,1,1,3],
 "namespacemembers_func_e.html":[4,1,1,4],
 "namespacemembers_func_g.html":[4,1,1,5],
 "namespacemembers_func_h.html":[4,1,1,6],
@@ -31,9 +33,9 @@ var NAVTREEINDEX4 =
 "namespacemembers_x.html":[4,1,0,19],
 "namespacemembers_z.html":[4,1,0,20],
 "namespacepotassium.html":[4,0,0],
-"namespacepotassium.html#a01b2720e52aaef04b22080b38e7e9518":[4,0,0,136],
-"namespacepotassium.html#a5d034d3581ed04078d6d7563b937d350":[4,0,0,138],
-"namespacepotassium.html#aa82017c3a34aa9805812a6266f767450":[4,0,0,137],
+"namespacepotassium.html#a01b2720e52aaef04b22080b38e7e9518":[4,0,0,137],
+"namespacepotassium.html#a5d034d3581ed04078d6d7563b937d350":[4,0,0,139],
+"namespacepotassium.html#aa82017c3a34aa9805812a6266f767450":[4,0,0,138],
 "namespacepotassium_1_1aead.html":[4,0,0,0],
 "namespacepotassium_1_1aead.html#a454cfbd683015cc728d93b1c2e480c0b":[4,0,0,0,4],
 "namespacepotassium_1_1auth.html":[4,0,0,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX4 =
 "structpotassium_1_1hash_1_1keyed__hash__traits_3_01A_01_4.html":[2,6,2,6],
 "structpotassium_1_1hash_1_1keyed__hash__traits_3_01A_01_4.html#a3055805c0b8daf340821eb793256b542":[2,6,2,6,0],
 "structpotassium_1_1hash_1_1keyed__hash__traits_3_01A_01_4.html#a4cb24094a9d869c448715c49f9af685a":[2,6,2,6,1],
-"structpotassium_1_1hash_1_1keyed__hash__traits_3_01A_01_4.html#a6c7973eab7e0c0bf257e46617b7dd76e":[2,6,2,6,2],
-"structpotassium_1_1hash_1_1keyed__hash__traits_3_01blake2b_3_01N_01_4_01_4.html":[2,6,2,7],
-"structpotassium_1_1hash_1_1keyed__hash__traits_3_01blake2b_3_01N_01_4_01_4.html#a4096e3b7d832feb77f9adbae0332c243":[2,6,2,7,1]
+"structpotassium_1_1hash_1_1keyed__hash__traits_3_01A_01_4.html#a6c7973eab7e0c0bf257e46617b7dd76e":[2,6,2,6,2]
 };

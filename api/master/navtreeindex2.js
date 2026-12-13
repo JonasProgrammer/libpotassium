@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"group__potassium__box__xchacha__combined__precomputed.html#ga61b5e83f99f847bd46c414b2feda13d4":[2,2,2,2,8],
 "group__potassium__box__xchacha__combined__precomputed.html#ga62a2e821adccc95d66725be63aea1146":[2,2,2,2,12],
 "group__potassium__box__xchacha__combined__precomputed.html#ga6a50d2c3bf8393acf5d9d8fb8d497f3f":[2,2,2,2,7],
 "group__potassium__box__xchacha__combined__precomputed.html#ga80e2bea9bdb72147fa8b13fae695a649":[2,2,2,2,6],
@@ -228,9 +229,10 @@ var NAVTREEINDEX2 =
 "group__potassium__kem.html#gace6bedac5dc99e834a17cf2aba7be7a8":[2,8,18],
 "group__potassium__kem.html#gad550e50952b90ed228cebfcced431753":[2,8,17],
 "group__potassium__keys.html":[2,4,0],
-"group__potassium__keys.html#ga4d455310561137d10ca7c8fc64d486d5":[2,4,0,13],
+"group__potassium__keys.html#ga3b76e3292704396c6cf0d147a811e4d7":[2,4,0,12],
+"group__potassium__keys.html#ga4d455310561137d10ca7c8fc64d486d5":[2,4,0,14],
 "group__potassium__keys.html#ga6232edcdbb9eef9a5a3deb5a1e56c199":[2,4,0,11],
-"group__potassium__keys.html#ga8741967ea455a8877b197111a558f3e4":[2,4,0,12],
+"group__potassium__keys.html#ga8741967ea455a8877b197111a558f3e4":[2,4,0,13],
 "group__potassium__keys.html#gad15446ed0818f2edf770293aad574f33":[2,4,0,10],
 "group__potassium__memory.html":[2,4,2],
 "group__potassium__memory.html#ga14082badc715bd43bddf6e544859688a":[2,4,2,6],
@@ -247,7 +249,5 @@ var NAVTREEINDEX2 =
 "group__potassium__noise__handshake.html#ga1d496a43cf001dcfb79245b61709f3a4":[2,3,1,3,9],
 "group__potassium__noise__handshake.html#ga2dbba4fbcd0b0ce1b722622dcff631ec":[2,3,1,3,10],
 "group__potassium__noise__handshake.html#ga3012b3700ce40ea1894c20643ee2341d":[2,3,1,3,16],
-"group__potassium__noise__handshake.html#ga57e29d3aeb4d622d2d91e1f0f91431d9":[2,3,1,3,14],
-"group__potassium__noise__handshake.html#ga5d65bf668b0eff98eedf32821b048fb5":[2,3,1,3,19],
-"group__potassium__noise__handshake.html#ga760c7e58a0812a7f14ea745896d32d89":[2,3,1,3,7]
+"group__potassium__noise__handshake.html#ga57e29d3aeb4d622d2d91e1f0f91431d9":[2,3,1,3,14]
 };

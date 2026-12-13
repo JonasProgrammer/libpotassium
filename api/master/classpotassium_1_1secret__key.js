@@ -1,5 +1,6 @@
 var classpotassium_1_1secret__key =
 [
+    [ "key_tag", "classpotassium_1_1secret__key.html#ab92a9a6b9874605244ecb90cce8306be", null ],
     [ "secret_key", "classpotassium_1_1secret__key.html#a9a184fadb4c6cd97a2cc5d788322729c", null ],
     [ "secret_key", "classpotassium_1_1secret__key.html#ae431c2cb5aa58437bcba18520f108ec2", null ],
     [ "secret_key", "classpotassium_1_1secret__key.html#a6bc746e5f9f9453b3b4fbe33682dcdfd", null ],

@@ -157,6 +157,7 @@ var namespacepotassium =
     [ "hex2bin", "group__potassium__core.html#ga64cab8e0acf94626d7bab4c4d63f294f", null ],
     [ "hex2bin", "group__potassium__core.html#gab62f25201cde3837299e4fc06b9bd235", null ],
     [ "hex_bytes", "group__potassium__core.html#gacc362a0ee7b2785bbff85d65998217b2", null ],
+    [ "key_size_v", "group__potassium__keys.html#ga3b76e3292704396c6cf0d147a811e4d7", null ],
     [ "zero", "group__potassium__keys.html#ga8741967ea455a8877b197111a558f3e4", null ],
     [ "for_overwrite", "group__potassium__keys.html#ga4d455310561137d10ca7c8fc64d486d5", null ],
     [ "potassium_version_string", "namespacepotassium.html#a01b2720e52aaef04b22080b38e7e9518", null ],

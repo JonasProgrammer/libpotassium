@@ -244,10 +244,10 @@ var NAVTREEINDEX0 =
 "classpotassium_1_1public__key__ref.html#aee466f620b8cdbb9afaaa07840b2be49":[2,4,1,11,4],
 "classpotassium_1_1public__key__ref.html#af50706f276eb796766cdd3caab42b018":[2,4,1,11,0],
 "classpotassium_1_1secret__key.html":[2,4,0,8],
-"classpotassium_1_1secret__key.html#a0a68aebe3267ef2f77fb5f22555fe0fe":[2,4,0,8,10],
-"classpotassium_1_1secret__key.html#a2076382b62ed20014509c1a7c1f6085e":[2,4,0,8,13],
-"classpotassium_1_1secret__key.html#a22939d50b4306d559988a99fe59c01a9":[2,4,0,8,5],
-"classpotassium_1_1secret__key.html#a55cf068af20a8f59e354fbedff069fa2":[2,4,0,8,14],
-"classpotassium_1_1secret__key.html#a59060c3bc5c59264ffa92373945daf88":[2,4,0,8,7],
-"classpotassium_1_1secret__key.html#a6bc746e5f9f9453b3b4fbe33682dcdfd":[2,4,0,8,2]
+"classpotassium_1_1secret__key.html#a0a68aebe3267ef2f77fb5f22555fe0fe":[2,4,0,8,11],
+"classpotassium_1_1secret__key.html#a2076382b62ed20014509c1a7c1f6085e":[2,4,0,8,14],
+"classpotassium_1_1secret__key.html#a22939d50b4306d559988a99fe59c01a9":[2,4,0,8,6],
+"classpotassium_1_1secret__key.html#a55cf068af20a8f59e354fbedff069fa2":[2,4,0,8,15],
+"classpotassium_1_1secret__key.html#a59060c3bc5c59264ffa92373945daf88":[2,4,0,8,8],
+"classpotassium_1_1secret__key.html#a6bc746e5f9f9453b3b4fbe33682dcdfd":[2,4,0,8,3]
 };

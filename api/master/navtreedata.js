@@ -67,10 +67,10 @@ var NAVTREEINDEX =
 [
 "annotated.html",
 "classpotassium_1_1secret__key.html#a8d23e663d7e892b6b61b2261cad021b8",
-"group__potassium__box__xchacha__combined__precomputed.html#ga62a2e821adccc95d66725be63aea1146",
-"group__potassium__noise__handshake.html#ga892accf27dcfb65034a3d0fc79172fc5",
-"namespacemembers_func_e.html",
-"structpotassium_1_1hash_1_1keyed__hash__traits_3_01blake2b_3_01N_01_4_01_4.html#a7071eb1e9ac17fb87231c0761851a449"
+"group__potassium__box__xchacha__combined__precomputed.html#ga61b5e83f99f847bd46c414b2feda13d4",
+"group__potassium__noise__handshake.html#ga5d65bf668b0eff98eedf32821b048fb5",
+"namespacemembers_func_c.html",
+"structpotassium_1_1hash_1_1keyed__hash__traits_3_01blake2b_3_01N_01_4_01_4.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

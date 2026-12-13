@@ -1,14 +1,15 @@
 var NAVTREEINDEX1 =
 {
-"classpotassium_1_1secret__key.html#a8d23e663d7e892b6b61b2261cad021b8":[2,4,0,8,12],
-"classpotassium_1_1secret__key.html#a9a184fadb4c6cd97a2cc5d788322729c":[2,4,0,8,0],
-"classpotassium_1_1secret__key.html#ab0f46c4738cdad0e400483f8a44e4ea2":[2,4,0,8,9],
-"classpotassium_1_1secret__key.html#ac1075d7e174d72f20eb997895bd59229":[2,4,0,8,8],
-"classpotassium_1_1secret__key.html#ad163d18bf30c71d702648a91ccf6be64":[2,4,0,8,6],
-"classpotassium_1_1secret__key.html#ad3d27b7d4d77f17f0e03c7f5eebb5453":[2,4,0,8,3],
-"classpotassium_1_1secret__key.html#ae431c2cb5aa58437bcba18520f108ec2":[2,4,0,8,1],
-"classpotassium_1_1secret__key.html#ae9e900ebd0c2ed98b6dec2c18d3c9a26":[2,4,0,8,11],
-"classpotassium_1_1secret__key.html#af950b65cfd5eb29dde838ed2e576e70f":[2,4,0,8,4],
+"classpotassium_1_1secret__key.html#a8d23e663d7e892b6b61b2261cad021b8":[2,4,0,8,13],
+"classpotassium_1_1secret__key.html#a9a184fadb4c6cd97a2cc5d788322729c":[2,4,0,8,1],
+"classpotassium_1_1secret__key.html#ab0f46c4738cdad0e400483f8a44e4ea2":[2,4,0,8,10],
+"classpotassium_1_1secret__key.html#ab92a9a6b9874605244ecb90cce8306be":[2,4,0,8,0],
+"classpotassium_1_1secret__key.html#ac1075d7e174d72f20eb997895bd59229":[2,4,0,8,9],
+"classpotassium_1_1secret__key.html#ad163d18bf30c71d702648a91ccf6be64":[2,4,0,8,7],
+"classpotassium_1_1secret__key.html#ad3d27b7d4d77f17f0e03c7f5eebb5453":[2,4,0,8,4],
+"classpotassium_1_1secret__key.html#ae431c2cb5aa58437bcba18520f108ec2":[2,4,0,8,2],
+"classpotassium_1_1secret__key.html#ae9e900ebd0c2ed98b6dec2c18d3c9a26":[2,4,0,8,12],
+"classpotassium_1_1secret__key.html#af950b65cfd5eb29dde838ed2e576e70f":[2,4,0,8,5],
 "classpotassium_1_1secretstream_1_1inplace__state.html":[2,10,0],
 "classpotassium_1_1secretstream_1_1inplace__state.html#a25787ec5ae733d5056c6b8173607b203":[2,10,0,1],
 "classpotassium_1_1secretstream_1_1inplace__state.html#a8e09467be5d383ea3cff3cf8b0696382":[2,10,0,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "group__potassium__box__xchacha__combined__precomputed.html":[2,2,2,2],
 "group__potassium__box__xchacha__combined__precomputed.html#ga30138d751669e463a8b78e76641356b7":[2,2,2,2,3],
 "group__potassium__box__xchacha__combined__precomputed.html#ga3b657a9a3ef33e8f6d223c62e0ea79e2":[2,2,2,2,0],
-"group__potassium__box__xchacha__combined__precomputed.html#ga439b5c6a7a1dbbd21b1ebc8979a985ba":[2,2,2,2,9],
-"group__potassium__box__xchacha__combined__precomputed.html#ga61b5e83f99f847bd46c414b2feda13d4":[2,2,2,2,8]
+"group__potassium__box__xchacha__combined__precomputed.html#ga439b5c6a7a1dbbd21b1ebc8979a985ba":[2,2,2,2,9]
 };

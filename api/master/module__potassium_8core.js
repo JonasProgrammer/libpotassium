@@ -99,6 +99,7 @@ var module__potassium_8core =
     [ "potassium::pad", "module__potassium_8core.html#ga22342aef2e3c1793d596b49448a99995", null ],
     [ "potassium::unpad", "module__potassium_8core.html#ga71654cd2d488037b0a2469aad5d7689e", null ],
     [ "potassium::unpad", "module__potassium_8core.html#ga602021878f19515fc194b49879207e70", null ],
+    [ "potassium::key_size_v", "module__potassium_8core.html#ga3b76e3292704396c6cf0d147a811e4d7", null ],
     [ "potassium::zero", "module__potassium_8core.html#ga8741967ea455a8877b197111a558f3e4", null ],
     [ "potassium::for_overwrite", "module__potassium_8core.html#ga4d455310561137d10ca7c8fc64d486d5", null ]
 ];

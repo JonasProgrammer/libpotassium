@@ -1,5 +1,7 @@
 var NAVTREEINDEX3 =
 {
+"group__potassium__noise__handshake.html#ga5d65bf668b0eff98eedf32821b048fb5":[2,3,1,3,19],
+"group__potassium__noise__handshake.html#ga760c7e58a0812a7f14ea745896d32d89":[2,3,1,3,7],
 "group__potassium__noise__handshake.html#ga892accf27dcfb65034a3d0fc79172fc5":[2,3,1,3,6],
 "group__potassium__noise__handshake.html#ga9723a4c27d0f7a82f0f5852a4257cbd1":[2,3,1,3,15],
 "group__potassium__noise__handshake.html#gac2a04b5117b674fe5a68de1c0b77e0b7":[2,3,1,3,17],
@@ -247,7 +249,5 @@ var NAVTREEINDEX3 =
 "namespacemembers_f.html":[4,1,0,5],
 "namespacemembers_func.html":[4,1,1],
 "namespacemembers_func.html":[4,1,1,0],
-"namespacemembers_func_b.html":[4,1,1,1],
-"namespacemembers_func_c.html":[4,1,1,2],
-"namespacemembers_func_d.html":[4,1,1,3]
+"namespacemembers_func_b.html":[4,1,1,1]
 };

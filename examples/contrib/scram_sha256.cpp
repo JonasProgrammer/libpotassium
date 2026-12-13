@@ -16,20 +16,19 @@ int main()
     constexpr auto iterations = scram::recommended_min_iterations;
     auto verifier = scram::make_server_verifier("pencil", salt, iterations);
 
-    // This demo uses a fixture for the exporter bytes each peer obtains independently from TLS.
-    constexpr std::array<std::byte, 32> demo_exporter{};
-    scram::channel_binding binding{"tls-exporter", demo_exporter};
-    constexpr scram::mechanism_offer offered{.sha256 = true, .sha256_plus = true};
-
     scram::client_exchange client;
     scram::server_exchange server;
-    auto client_first = client.start("user", {.offered = offered, .binding = binding, .require_channel_binding = true});
-    auto username = server.receive_client_first(client_first.message, {.selected = client_first.selected, .advertised = offered, .binding = binding});
+    auto client_first = client.start("user");
+    std::println("client_first: {}", client_first);
+    auto username = server.receive_client_first(client_first);
     if (username != "user") return 1;
 
     auto server_first = server.challenge(verifier, salt, iterations);
+    std::println("server_first: {}", server_first);
     auto client_final = client.respond(server_first, u8"pencil");
+    std::println("client_final: {}", client_final);
     auto server_final = server.finish(client_final);
+    std::println("server_final: {}", server_final);
     client.finish(server_final);
-    std::println("{} authenticated the client and server", scram::mechanism_name(client_first.selected));
+    std::println("SCRAM-SHA-256 authenticated the client and server");
 }

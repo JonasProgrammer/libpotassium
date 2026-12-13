@@ -159,8 +159,8 @@ The caller-owned variants show how to avoid dynamic allocation for keys, cryptog
 | [Box](examples/box.cpp) | Random and seeded key pairs, direct and precomputed encryption, anonymous sealed boxes, and caller-owned keys and outputs |
 | [Hash](examples/hash.cpp) | One-shot and incremental digests, keyed BLAKE2b, active reset with key replacement, and state reuse after finalization |
 | [KEM](examples/kem.cpp) | X-Wing encapsulation and decapsulation with guarded results or reusable caller buffers |
-| [SCRAM-SHA-256](examples/scram_sha256.cpp) | Server verifier enrollment and mutual authentication |
-| [SCRAM-SHA-256-PLUS](examples/scram_sha256_plus.cpp) | Mechanism selection and mutual authentication with channel binding |
+| [SCRAM-SHA-256](examples/contrib/scram_sha256.cpp) | Server verifier enrollment and mutual authentication |
+| [SCRAM-SHA-256-PLUS](examples/contrib/scram_sha256_plus.cpp) | Mechanism selection and mutual authentication with channel binding |
 | [SecretBox](examples/secretbox.cpp) | Combined and detached ciphertext, generated and explicit nonces, caller buffers, and authentication failure |
 | [Secretstream](examples/secretstream.cpp) | Record streams, rekeying, final record verification, and reuse of guarded state, caller-owned state, and record buffers |
 | [Sign](examples/sign.cpp) | Signed messages, detached signatures, key extraction, and Ed25519ph with reusable guarded or inline state |

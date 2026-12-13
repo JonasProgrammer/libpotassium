@@ -161,6 +161,7 @@ The caller-owned variants show how to avoid dynamic allocation for keys, cryptog
 | [KEM](examples/kem.cpp) | X-Wing encapsulation and decapsulation with guarded results or reusable caller buffers |
 | [SCRAM-SHA-256](examples/contrib/scram_sha256.cpp) | Server verifier enrollment and mutual authentication |
 | [SCRAM-SHA-256-PLUS](examples/contrib/scram_sha256_plus.cpp) | Mechanism selection and mutual authentication with channel binding |
+| [Cached SCRAM credentials](examples/contrib/scram_sha256_cached.cpp) | Reuse client keys and a server verifier with and without channel binding |
 | [SecretBox](examples/secretbox.cpp) | Combined and detached ciphertext, generated and explicit nonces, caller buffers, and authentication failure |
 | [Secretstream](examples/secretstream.cpp) | Record streams, rekeying, final record verification, and reuse of guarded state, caller-owned state, and record buffers |
 | [Sign](examples/sign.cpp) | Signed messages, detached signatures, key extraction, and Ed25519ph with reusable guarded or inline state |

@@ -105,7 +105,7 @@ endif ()
 
 if (LIBPOTASSIUM_BUILD_EXAMPLES)
     set(_libpotassium_example_topics init core aead auth box hash kem secretbox secretstream sign
-            contrib/scram_sha256 contrib/scram_sha256_plus
+            contrib/scram_sha256 contrib/scram_sha256_plus contrib/scram_sha256_cached
     )
     foreach (scoped_topic IN LISTS _libpotassium_example_topics)
         string(REGEX MATCH "[^/]+$" topic "${scoped_topic}")

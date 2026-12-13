@@ -132,6 +132,12 @@ template <class KeyTag>
 struct key_traits;
 
 /// @ingroup potassium_keys
+/// Shortcut for the size in bytes of a key purpose. @c key_traits<KeyTag>::size
+/// @tparam KeyTag Tag identifying the purpose of the key.
+template <class KeyTag>
+constexpr inline auto key_size_v = key_traits<KeyTag>::size;
+
+/// @ingroup potassium_keys
 /// Select all-zero key bytes.
 struct zero_t
 {
@@ -514,6 +520,9 @@ class secret_key
     std::indirect<key_bytes, allocator<key_bytes>> storage_;
 
 public:
+    /// The tag type of the key.
+    using key_tag = KeyTag;
+
     /// Generate directly in guarded storage using the key purpose's generator.
     secret_key()
         requires detail::HasDefaultKeyGenerator<KeyTag>
